@@ -5,18 +5,26 @@
 
 ## Project Structure
 
+**IMPORTANT: Content lives in TWO locations:**
+
 ```
+# LIVE SITE CONTENT (write new content here)
+src/content/docs/
+├── index.mdx                          # Site homepage
+├── module-01/                         # Module folders
+│   ├── index.mdx                      # Module overview
+│   ├── 01-what-is-asd.mdx            # Numbered pages (MDX format)
+│   ├── 02-defining-asd.mdx
+│   └── 13-exercise.mdx
+└── module-02/
+    └── ...
+
+# PLANNING & REFERENCE (do not write content here)
 .agents/writer/
 ├── AGENTS.md                          # This file
 ├── queue.jsonl                        # Task queue
 └── tasks/asd-course/
-    ├── content/                       # All written content (Gatsby-ready)
-    │   ├── module-01/                 # Module folders (hyphens)
-    │   │   ├── page-01.md             # Individual pages with frontmatter
-    │   │   ├── ...
-    │   │   ├── page-12.md
-    │   │   └── exercise.md            # Module exercise
-    │   └── ... (through module-12)
+    ├── content/                       # DEPRECATED - old drafts, use src/content/docs/ instead
     ├── outline/
     │   ├── overview.md                # Project overview, goals, audience
     │   └── structure.md               # Full outline/table of contents
@@ -32,17 +40,18 @@
 
 | Action | Method |
 |--------|--------|
-| Word count | `wc -w .agents/writer/tasks/asd-course/content/**/*.md` |
-| Find placeholders | `rg "TODO\|TBD\|PLACEHOLDER" .agents/writer/tasks/asd-course/content/` |
-| Check terminology | Compare against style/terminology.md |
-| Verify facts | Cross-reference research/notes.md |
+| Word count | `wc -w src/content/docs/**/*.mdx` |
+| Find placeholders | `rg "TODO\|TBD\|PLACEHOLDER" src/content/docs/` |
+| Check terminology | Compare against .agents/writer/tasks/asd-course/style/terminology.md |
+| Verify facts | Cross-reference .agents/writer/tasks/asd-course/research/notes.md |
 
 ## Content Conventions
 
-**File naming (Gatsby-compatible):**
-- Module folders: `module-01/`, `module-02/`, etc. (hyphens, not underscores)
-- Page files: `page-01.md`, `page-02.md`, etc.
-- Exercise files: `exercise.md`
+**File naming (in src/content/docs/):**
+- Module folders: `module-01/`, `module-02/`, etc.
+- Page files: `01-topic-name.mdx`, `02-topic-name.mdx`, etc. (numbered, hyphenated, MDX extension)
+- Module index: `index.mdx` in each module folder
+- Exercise files: `13-exercise.mdx` (numbered as last page)
 
 **Every file starts with YAML frontmatter:**
 ```yaml
@@ -55,8 +64,8 @@ topic: "The spectrum from autocomplete to autonomous agents"
 ---
 ```
 
-**Page structure:**
-```markdown
+**Page structure (MDX format):**
+```mdx
 ---
 title: "Page Title"
 module: 1
