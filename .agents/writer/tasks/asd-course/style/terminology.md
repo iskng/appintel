@@ -88,7 +88,7 @@
 | GitHub | CamelCase | Platform name |
 | Git | Capitalized | Version control system |
 | CLAUDE.md | All caps for CLAUDE, .md lowercase | Project documentation file |
-| agents.md | Lowercase | Alternative project doc format |
+| AGENTS.md | All caps for AGENTS, .md lowercase | Cross-tool agent documentation standard |
 
 ## Technical Terms
 

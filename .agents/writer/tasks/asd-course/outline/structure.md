@@ -6,7 +6,7 @@
 ## Overview
 
 ```
-Total target: ~36,000 words (~144 pages at 250 words/page)
+Total target: ~144,000 words (~144 pages at 1000 words/page)
 Modules: 12 (one per session)
 Duration: 4 weeks, 3 sessions per week
 Pages per module: 12
@@ -21,7 +21,7 @@ Exercise per module: 1 (15-30 minutes)
 
 **Purpose:** Establish what ASD is, how it differs from traditional development, and set up both Claude Code and Codex. Students leave with working tools and first successful interactions.
 
-**Target length:** 12 pages (~3,000 words)
+**Target length:** 12 pages (~12,000 words)
 
 **Key points:**
 - Define Agentic Software Development and distinguish from autocomplete/copilot-style tools
@@ -62,7 +62,7 @@ Exercise per module: 1 (15-30 minutes)
 
 **Purpose:** Teach how AI coding agents perceive projects and how to structure projects for agent success. Introduce CLAUDE.md/agents.md files and project configuration.
 
-**Target length:** 12 pages (~3,000 words)
+**Target length:** 12 pages (~12,000 words)
 
 **Key points:**
 - How agents "see" a codebase - what they can and cannot perceive
@@ -103,7 +103,7 @@ Exercise per module: 1 (15-30 minutes)
 
 **Purpose:** Introduce context engineering as the core competency of ASD. Cover the basics of how to provide, manage, and optimize context for agent interactions.
 
-**Target length:** 12 pages (~3,000 words)
+**Target length:** 12 pages (~12,000 words)
 
 **Key points:**
 - Context engineering defined and distinguished from "prompting"
@@ -146,7 +146,7 @@ Exercise per module: 1 (15-30 minutes)
 
 **Purpose:** Advanced context engineering techniques including conversation management, context windows, and optimization strategies.
 
-**Target length:** 12 pages (~3,000 words)
+**Target length:** 12 pages (~12,000 words)
 
 **Key points:**
 - Managing context across long sessions
@@ -187,7 +187,7 @@ Exercise per module: 1 (15-30 minutes)
 
 **Purpose:** Teach critical evaluation of agent output and effective iteration patterns. Build the judgment needed to accept, reject, or refine agent-generated code.
 
-**Target length:** 12 pages (~3,000 words)
+**Target length:** 12 pages (~12,000 words)
 
 **Key points:**
 - Reading and evaluating AI-generated code
@@ -229,7 +229,7 @@ Exercise per module: 1 (15-30 minutes)
 
 **Purpose:** Adapt version control practices for agentic development. Cover worktrees, branching strategies, and how Git workflows change when AI generates significant code.
 
-**Target length:** 12 pages (~3,000 words)
+**Target length:** 12 pages (~12,000 words)
 
 **Key points:**
 - Why traditional Git workflows need adaptation
@@ -272,7 +272,7 @@ Exercise per module: 1 (15-30 minutes)
 
 **Purpose:** Address enterprise concerns head-on. Cover what can and cannot be sent to AI tools, data handling, IP implications, and compliance frameworks.
 
-**Target length:** 12 pages (~3,000 words)
+**Target length:** 12 pages (~12,000 words)
 
 **Key points:**
 - Data classification and handling
@@ -313,7 +313,7 @@ Exercise per module: 1 (15-30 minutes)
 
 **Purpose:** Integrate AI tools into code review and quality assurance workflows. Cover how review practices change and how to use agents for testing.
 
-**Target length:** 12 pages (~3,000 words)
+**Target length:** 12 pages (~12,000 words)
 
 **Key points:**
 - Code review when AI wrote the code
@@ -354,7 +354,7 @@ Exercise per module: 1 (15-30 minutes)
 
 **Purpose:** Apply ASD to real-world legacy and existing codebases. Cover techniques for understanding, navigating, and modifying code you didn't write.
 
-**Target length:** 12 pages (~3,000 words)
+**Target length:** 12 pages (~12,000 words)
 
 **Key points:**
 - Using agents to understand unfamiliar code
@@ -397,7 +397,7 @@ Exercise per module: 1 (15-30 minutes)
 
 **Purpose:** Introduce the Model Context Protocol and how MCP servers extend agent capabilities. Cover setup, usage, and custom server development.
 
-**Target length:** 12 pages (~3,000 words)
+**Target length:** 12 pages (~12,000 words)
 
 **Key points:**
 - What MCP servers are and how they work
@@ -438,7 +438,7 @@ Exercise per module: 1 (15-30 minutes)
 
 **Purpose:** Cover advanced agent capabilities including custom skills, automation patterns, and orchestrating complex workflows.
 
-**Target length:** 12 pages (~3,000 words)
+**Target length:** 12 pages (~12,000 words)
 
 **Key points:**
 - Understanding and using agent skills
@@ -479,7 +479,7 @@ Exercise per module: 1 (15-30 minutes)
 
 **Purpose:** Build mature judgment about when and how to use ASD. Cover limitations honestly, develop personal workflow patterns, and establish ongoing learning practices.
 
-**Target length:** 12 pages (~3,000 words)
+**Target length:** 12 pages (~12,000 words)
 
 **Key points:**
 - When NOT to use agentic tools

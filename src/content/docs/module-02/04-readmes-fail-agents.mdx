@@ -1,0 +1,109 @@
+---
+title: "Why READMEs Fail Agents"
+description: "Human-oriented documentation gaps; what agents miss without agent-specific guidance"
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+README files represent decades of documentation convention. For human developers, a well-written README provides enough orientation to get started, with the implicit understanding that questions can be asked and knowledge will accumulate over time.
+
+<Aside type="caution">
+Agents don't work this way. They cannot ask clarifying questions unless prompted. They don't accumulate knowledge across sessions. They interpret instructions literally.
+</Aside>
+
+## The audience mismatch
+
+READMEs are written for humans who read between the lines:
+
+```markdown
+## Getting Started
+
+1. Clone the repository
+2. Set up your environment
+3. Run the usual tests
+```
+
+A human understands "set up your environment" as shorthand for installing dependencies, configuring environment variables, and ensuring required services are running.
+
+An agent interpreting these instructions literally has no "usual" to reference. Without explicit commands, agents may install wrong dependencies, skip configuration, or attempt commands that fail silently.
+
+<Aside type="note">
+The 2025 Stack Overflow Developer Survey found that 66% of developers cite code that is "almost right, but not quite" as their most common frustration with coding agents. Much of this gap traces to documentation that assumes human-level inference.
+</Aside>
+
+## Ambiguity agents cannot resolve
+
+- **Informal language** — "Fire up the server" might mean `npm start`, `docker-compose up`, or `python manage.py runserver`. The README doesn't say.
+- **Implicit prerequisites** — READMEs assume readers know Node.js projects need Node.js, or that migrations must run before the app starts.
+- **Selective emphasis** — 500 words on philosophy, 50 on build commands. This inverts agent priorities.
+- **Version assumptions** — "Install React" doesn't specify 17 or 18, but the distinction affects behavior.
+
+## The tribal knowledge problem
+
+Every codebase contains knowledge that exists nowhere in documentation:
+
+- "We avoid that library because of a licensing issue discovered two years ago"
+- "Authentication changes require security team review before merging"
+- "This module uses an unusual pattern because of a vendor API limitation"
+- "Don't touch the legacy payment code—it works, nobody knows exactly how"
+
+<Aside type="caution">
+When agents encounter code affected by tribal knowledge, they apply generic best practices. Sometimes generic advice matches team practice. Often it conflicts with decisions made for reasons never recorded.
+</Aside>
+
+## Documentation fragmentation
+
+Teams fragment documentation across README files, wiki pages, Confluence, Notion, Slack threads, Jira tickets, PR descriptions, code comments, and verbal agreements.
+
+Research found that agents spent approximately **40% of their time** attempting to reconcile conflicting documentation sources. Agents cannot:
+- Weigh a recent Slack message against an outdated README
+- Recognize that the contribution guide contradicts the PR template
+- Resolve conflicts between sources
+
+## The stateless session problem
+
+Human developers onboard once and accumulate knowledge indefinitely. Corrections persist. Lessons learned in January still apply in December.
+
+Agents reset to baseline with every new session. The correction made yesterday has no effect today. Each session begins as if a new developer—one with zero institutional history—has joined the team.
+
+As Pete Hodgson noted: "The state of the art with coding agents today is that every time you start a new chat session your agent is reset to the same knowledge as a brand new hire."
+
+## The boundaries problem
+
+READMEs tell developers what to do. They rarely tell agents what **not** to do.
+
+Effective agent guidance requires explicit boundaries:
+- Files that should never be modified
+- Directories excluded from search
+- Commands that require human approval
+- Patterns that are deprecated but not yet removed
+
+## What agents need instead
+
+The limitations of READMEs have driven agent-specific documentation formats:
+
+| Format | Tool |
+|--------|------|
+| `CLAUDE.md` | Claude Code |
+| `AGENTS.md` | Cross-tool standard |
+| `.cursorrules` | Cursor |
+| `.github/copilot-instructions.md` | GitHub Copilot |
+
+These formats share common characteristics:
+
+- **Executable specificity** — Instead of "run the tests," specify `npm test --coverage` with exact flags.
+- **Hierarchical authority** — When rules conflict, the hierarchy determines which wins.
+- **Boundary definitions** — "Never modify files in `vendor/`" provides guardrails READMEs assume readers will infer.
+- **Session persistence** — CLAUDE.md loads at every session start, ensuring corrections persist.
+
+## The documentation revelation
+
+<Aside type="tip">
+An observation from teams adopting agent documentation: the content of a good CLAUDE.md looks remarkably like the documentation that should have been in the README all along.
+</Aside>
+
+After explaining project context to AI agents dozens of times, developers finally wrote the explicit, precise, assumption-free documentation they had been avoiding for years.
+
+Rather than viewing agent documentation as additional overhead, teams can treat it as an opportunity to improve documentation quality overall. Clear, explicit, well-organized documentation serves both human developers and AI agents.

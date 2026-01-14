@@ -1,0 +1,77 @@
+---
+interface Props {
+  left: string;
+  right: string;
+}
+
+const { left, right } = Astro.props;
+---
+
+<div class="compare">
+  <div class="column left">
+    <h4>{left}</h4>
+    <slot name="left" />
+  </div>
+  <div class="column right">
+    <h4>{right}</h4>
+    <slot name="right" />
+  </div>
+</div>
+
+<style>
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  @media (min-width: 640px) {
+    .compare {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .column {
+    padding: 1.25rem 1.5rem;
+    border-radius: 6px;
+  }
+
+  .left {
+    background: rgba(34, 197, 94, 0.06);
+    border: 1px solid rgba(34, 197, 94, 0.15);
+  }
+
+  .right {
+    background: rgba(239, 68, 68, 0.06);
+    border: 1px solid rgba(239, 68, 68, 0.15);
+  }
+
+  h4 {
+    margin: 0 0 0.75rem 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--sl-color-gray-2);
+  }
+
+  .column :global(ul) {
+    margin: 0;
+    padding-left: 1.25rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--sl-color-gray-2);
+  }
+
+  .column :global(li) {
+    margin: 0.35rem 0;
+  }
+
+  .column :global(code) {
+    font-size: 0.85em;
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.2);
+  }
+</style>

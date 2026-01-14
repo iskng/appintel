@@ -1,0 +1,63 @@
+---
+title: "First Codex Session"
+description: "Launching Codex, understanding modes, first task execution"
+sidebar:
+  order: 11
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Starting a Codex session follows a similar pattern to Claude Code.
+
+## Starting a session
+
+1. Navigate to your project directory:
+   ```bash
+   cd ~/projects/myapp
+   ```
+2. Launch Codex:
+   ```bash
+   codex
+   ```
+
+This opens a full-screen terminal UI—a distinct visual style from Claude Code's inline interface.
+
+Alternatively, pass an initial prompt directly:
+
+```bash
+codex "explain this codebase to me"
+```
+
+Codex reads your project structure, analyzes relevant files, and presents its understanding in the terminal.
+
+## Understanding the three modes
+
+- **Suggest Mode** (`--suggest`) — Requires approval for every action. Shows proposed edits and commands, prompting `"Allow? [y/N/e/a]"` before proceeding. Best for learning or sensitive codebases.
+
+- **Auto-Edit Mode** (`--auto-edit`) — Allows automatic file modifications but still prompts before shell commands. Balances speed with safety for active development.
+
+- **Full-Auto Mode** (`--full-auto`) — Handles everything autonomously: file edits, commands, and iteration. Reserve for well-defined tasks in isolated environments.
+
+<Aside type="note">
+Switch modes mid-session using the `/approvals` slash command.
+</Aside>
+
+## First task execution
+
+A productive first session follows this pattern:
+
+```bash
+codex --suggest "add input validation to the login function"
+```
+
+Codex reads the relevant files, proposes a diff showing exact changes, and waits for approval:
+
+- `y` — Apply the change
+- `e` — Open an editor to modify the proposal
+- `N` — Reject it
+
+<Aside type="tip">
+Create a Git commit before experimenting with auto modes. This provides an easy revert path if results are unexpected.
+</Aside>
+
+The interaction is more transactional than Claude Code's conversational flow. Codex presents discrete actions for approval rather than extended dialogue—a design reflecting its sandbox-first security philosophy.

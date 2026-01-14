@@ -1,0 +1,76 @@
+---
+title: "First Claude Code Session"
+description: "Starting a session, basic interaction patterns, understanding the feedback loop"
+sidebar:
+  order: 10
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+With installation and authentication complete, launching Claude Code is straightforward.
+
+## Starting a session
+
+1. Navigate to a project directory:
+   ```bash
+   cd ~/projects/myapp
+   ```
+2. Launch Claude Code:
+   ```bash
+   claude
+   ```
+
+Alternatively, seed the session with an initial prompt:
+
+```bash
+claude "explain what this project does"
+```
+
+Claude Code reads the project structure, any `CLAUDE.md` files, and relevant source files to build context. The first interaction often takes a few seconds as the agent indexes the codebase.
+
+## Basic interaction patterns
+
+Effective first sessions follow a predictable rhythm: **explore, then act**.
+
+Before requesting changes, ask Claude to read and understand the relevant code:
+
+```text
+> read the authentication module and explain how sessions are managed
+```
+
+Once context is established, request specific changes:
+
+```text
+> add a logout endpoint that invalidates the current session
+```
+
+<Aside type="tip">
+This two-step pattern—understand first, modify second—produces better results than jumping directly to implementation requests.
+</Aside>
+
+## The feedback loop
+
+Claude Code operates in continuous cycles: gather context, take action, verify results, correct errors.
+
+When implementing a feature, the agent:
+
+1. Reads files
+2. Writes code
+3. Runs tests
+4. Iterates based on failures
+
+Each cycle adds information and refines the solution.
+
+The developer's role in this loop is directorial. Provide clear objectives, let the agent iterate, and intervene when it drifts off course.
+
+<Aside type="note">
+Press `Escape` to interrupt mid-execution and preserve context for redirection.
+</Aside>
+
+## Managing context
+
+Use `/clear` between unrelated tasks to reset conversation history. This prevents **context pollution**—accumulated irrelevant information that degrades agent performance.
+
+<Aside type="tip">
+A fresh context often produces better results than extending an overloaded session.
+</Aside>

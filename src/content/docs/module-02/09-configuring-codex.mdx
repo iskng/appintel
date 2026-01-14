@@ -1,0 +1,193 @@
+---
+title: "Configuring Codex"
+description: "config.toml; sandbox modes; approval policies; AGENTS.md discovery; enterprise requirements"
+sidebar:
+  order: 9
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Where Claude Code uses JSON settings files, Codex configures through TOML—a format designed for human readability with explicit typing. The primary configuration file lives at `~/.codex/config.toml`.
+
+Codex's security model separates into two distinct layers: **sandbox modes** that define technical capabilities, and **approval policies** that control human oversight. Sandbox mode determines what Codex *can* do, while approval policy determines when it *must ask*.
+
+## Configuration file structure
+
+```toml
+# Model Configuration
+model = "gpt-5.2-codex"
+model_reasoning_effort = "medium"
+
+# Security Configuration
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+# Project Documentation
+project_doc_max_bytes = 32768
+
+# Feature Flags
+[features]
+shell_tool = true
+undo = true
+web_search_request = false
+
+# Sandbox Settings
+[sandbox_workspace_write]
+network_access = false
+```
+
+Project-level configuration uses `.codex/config.toml` at the project root.
+
+## Sandbox modes
+
+- **Read-only mode** — Most restrictive. Codex can read files and answer questions but cannot modify anything or run commands without explicit approval. Default for non-version-controlled directories.
+- **Workspace-write mode** — Permits modifications within the active workspace. Can edit files, run commands, and create new files—but only within the current directory. Default for version-controlled projects.
+- **Danger-full-access** — Removes all sandbox restrictions. Full filesystem access, network capabilities, and unrestricted command execution. Only for isolated environments.
+
+```bash
+codex --sandbox read-only
+codex --sandbox workspace-write
+codex --sandbox danger-full-access  # Or: codex --yolo
+```
+
+<Aside type="caution">
+Three critical restrictions apply even in workspace-write mode:
+1. `.git/` remains read-only—Codex cannot commit without escalation
+2. `.codex/` remains read-only—configuration cannot be modified by the agent
+3. Network access is disabled by default
+</Aside>
+
+## Approval policies
+
+Independent of sandbox mode, approval policies control when Codex pauses for human confirmation:
+
+| Policy | Behavior |
+|--------|----------|
+| **Untrusted** | Most conservative. Only known-safe read-only commands run automatically. |
+| **On-failure** | Runs operations automatically but escalates when commands fail. |
+| **On-request** | Codex decides when to ask. Balanced default for typical development. |
+| **Never** | Skips all approval prompts. Reserve for fully automated pipelines. |
+
+<Aside type="tip">
+The `--full-auto` flag combines on-request approval with workspace-write sandbox:
+```bash
+codex --full-auto
+```
+</Aside>
+
+## AGENTS.md discovery
+
+Codex discovers AGENTS.md files through a three-level hierarchy.
+
+**Global scope** checks `~/.codex/` first:
+1. `AGENTS.override.md` (if present)
+2. `AGENTS.md` (fallback)
+
+**Project scope** walks from the Git root down to the current working directory, checking at each level:
+1. `AGENTS.override.md`
+2. `AGENTS.md`
+3. Fallback filenames like `TEAM_GUIDE.md` or `.agents.md`
+
+Files concatenate with blank lines separating them, with closer directories taking precedence.
+
+<Aside type="note">
+Size limits prevent context bloat. The `project_doc_max_bytes` setting caps combined AGENTS.md content at 32 KiB by default. When the limit is reached, earlier files get truncated.
+</Aside>
+
+Verify discovered instructions with:
+
+```bash
+codex --ask-for-approval never "Summarize your current instructions"
+```
+
+## Enterprise requirements
+
+Organizations can enforce configuration constraints through `requirements.toml` files:
+
+- **UNIX/Linux**: `/etc/codex/requirements.toml`
+- **macOS**: MDM preferences under `com.openai.codex`
+
+```toml
+# Prevent "never" approval policy and full sandbox access
+allowed_approval_policies = ["untrusted", "on-failure", "on-request"]
+allowed_sandbox_modes = ["read-only", "workspace-write"]
+```
+
+<Aside type="caution">
+With these requirements active, users attempting to set `approval_policy = "never"` receive an error, and the `--yolo` flag becomes unavailable. The UI indicates constrained settings with a lock icon.
+</Aside>
+
+## Configuration profiles
+
+Profiles provide named configuration presets for different workflows:
+
+```toml
+[profiles.secure]
+approval_policy = "untrusted"
+sandbox_mode = "read-only"
+
+[profiles.dev]
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[profiles.ci]
+approval_policy = "never"
+sandbox_mode = "workspace-write"
+```
+
+Switch profiles at launch:
+
+```bash
+codex --profile secure
+```
+
+## Network access configuration
+
+Network access is disabled by default. Enable it in config:
+
+```toml
+[sandbox_workspace_write]
+network_access = true
+```
+
+Or enable web search only:
+
+```toml
+[features]
+web_search_request = true
+```
+
+Or via CLI flag:
+
+```bash
+codex --search
+```
+
+<Aside type="caution">
+Network access introduces security considerations: prompt injection from untrusted web content, potential data exfiltration, and exposure to malicious downloads. Enterprise deployments can configure domain allowlists restricting which hosts Codex can contact.
+</Aside>
+
+## Practical configuration pattern
+
+A development team's project configuration:
+
+```toml
+# .codex/config.toml
+
+model = "gpt-5.2-codex"
+model_reasoning_effort = "medium"
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+project_doc_max_bytes = 32768
+
+[features]
+shell_tool = true
+undo = true
+web_search_request = false
+
+[sandbox_workspace_write]
+network_access = false
+```
+
+The fundamental difference from Claude Code: Codex separates the *what* (AGENTS.md instructions) from the *how* (config.toml settings) more explicitly, with sandbox modes providing technical boundaries independent of approval policies.

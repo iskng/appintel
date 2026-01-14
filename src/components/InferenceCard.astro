@@ -1,0 +1,84 @@
+---
+interface Props {
+  title: string;
+  type?: 'can' | 'cannot';
+}
+
+const { title, type = 'can' } = Astro.props;
+---
+
+<div class:list={['inference-card', type]}>
+  <h4>{title}</h4>
+  <div class="content">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .inference-card {
+    padding: 1.25rem 1.5rem;
+    border-radius: 6px;
+    margin: 0;
+  }
+
+  .inference-card.can {
+    background: rgba(34, 197, 94, 0.06);
+    border: 1px solid rgba(34, 197, 94, 0.15);
+  }
+
+  .inference-card.cannot {
+    background: rgba(239, 68, 68, 0.06);
+    border: 1px solid rgba(239, 68, 68, 0.15);
+  }
+
+  h4 {
+    margin: 0 0 0.75rem 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+
+  .can h4::before {
+    content: '✓ ';
+    color: rgb(34, 197, 94);
+  }
+
+  .cannot h4::before {
+    content: '✗ ';
+    color: rgb(239, 68, 68);
+  }
+
+  .content {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--sl-color-gray-2);
+  }
+
+  .content :global(p) {
+    margin: 0.5rem 0;
+  }
+
+  .content :global(p:first-child) {
+    margin-top: 0;
+  }
+
+  .content :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .content :global(code) {
+    font-size: 0.85em;
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .content :global(ul), .content :global(ol) {
+    margin: 0.5rem 0;
+    padding-left: 1.25rem;
+  }
+
+  .content :global(li) {
+    margin: 0.25rem 0;
+  }
+</style>
