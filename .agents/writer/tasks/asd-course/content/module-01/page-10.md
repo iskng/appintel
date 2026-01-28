@@ -40,7 +40,7 @@ Once context is established, request specific changes:
 > add a logout endpoint that invalidates the current session
 ```
 
-This two-step pattern—understand first, modify second—produces better results than jumping directly to implementation requests.
+This two-step pattern understand first, modify second produces better results than jumping directly to implementation requests.
 
 ### The feedback loop
 
@@ -53,5 +53,5 @@ Provide clear objectives, let the agent iterate, and intervene when it drifts of
 Press `Escape` to interrupt mid-execution and preserve context for redirection.
 
 Use `/clear` between unrelated tasks to reset conversation history.
-This prevents context pollution—accumulated irrelevant information that degrades agent performance.
+This prevents context pollution accumulated irrelevant information that degrades agent performance.
 A fresh context often produces better results than extending an overloaded session.

@@ -1,0 +1,304 @@
+---
+title: "Strategic Conversation Resets"
+module: 4
+page: 2
+section: "4.1"
+topic: "When to reset vs continue; proactive compaction; natural breakpoints; preserving context across resets"
+---
+
+## The reset decision
+
+Every long session eventually faces a choice: continue accumulating context or start fresh.
+The decision is not merely about token counts.
+It is about recognizing when continued effort in a degrading context costs more than the overhead of restarting.
+
+Many developers default to continuing until forced to stop by tool-imposed limits or obvious failure.
+This approach treats conversation resets as failures interruptions to be avoided.
+Effective context engineering treats resets as strategic tools to be deployed deliberately.
+
+The question is not whether to reset, but when.
+The answer depends on recognizing the difference between productive accumulation and destructive accumulation.
+
+## Productive versus destructive accumulation
+
+Not all context accumulation is harmful.
+
+**Productive accumulation** builds understanding.
+The agent learns your architecture through exploration.
+It internalizes patterns from code it has read.
+It develops a working model of your domain.
+Each interaction refines its ability to contribute meaningfully.
+
+**Destructive accumulation** degrades performance.
+Failed debugging attempts clutter the context.
+Irrelevant tangents dilute the signal.
+Outdated information conflicts with current state.
+Error messages from problems long since fixed persist in the conversation history.
+
+The challenge: productive and destructive accumulation happen simultaneously.
+A session cannot selectively retain only the useful parts.
+Valuable context and noise mix together, both consuming tokens and competing for attention.
+
+This is why timing matters.
+Reset too early, and valuable accumulated understanding is lost.
+Reset too late, and the agent has already begun producing degraded output that compounds into larger problems.
+
+## The 70% rule
+
+Research and practitioner experience converge on a guideline: plan interventions around 70% context utilization rather than waiting for 95% auto-compaction triggers.
+
+At 70%, performance degradation has begun but remains manageable.
+The agent still has enough working memory to help with context transitions.
+You retain enough runway to complete a logical unit of work before intervening.
+
+Waiting until 90-95% creates multiple problems:
+
+**Rushed transitions.**
+At high utilization, any intervention requires immediate action.
+There is no room for careful handoff preparation.
+Context must be compressed or cleared before the next response, not at a natural breakpoint.
+
+**Mid-task interruptions.**
+Auto-compaction activates without regard to your workflow.
+It might trigger mid-implementation, mid-debug, or mid-refactor wherever you happened to be when the threshold was crossed.
+
+**Degraded handoff quality.**
+An agent working in overloaded context produces lower-quality summaries.
+Asking it to capture critical information for a handoff while simultaneously struggling with context overload yields incomplete or inaccurate preservation.
+
+The 70% rule creates space for deliberate transitions.
+At this utilization level, you can finish current work, prepare a proper handoff, and reset with intention.
+
+## Natural breakpoints
+
+Strategic resets align with natural points in development workflows where context accumulation provides diminishing returns and fresh context provides maximum benefit.
+
+### Task boundaries
+
+The most natural reset point is between tasks.
+Completing a feature, fixing a bug, or finishing a refactor creates a clear boundary.
+The context accumulated during that task served its purpose.
+Carrying it into the next task provides limited benefit while consuming valuable space.
+
+```text
+Task 1: Implement authentication → Complete → Reset
+Task 2: Add email notifications → Start fresh
+```
+
+The authentication context all the decisions, explorations, and debugging has little relevance for implementing notifications.
+Starting fresh for the new task provides full context capacity where it matters.
+
+### After successful milestones
+
+Successful test runs, passing CI builds, merged pull requests these milestones mark points where accumulated context can be safely released.
+The work encoded in that context now exists in the codebase itself.
+The files, tests, and commits preserve the decisions.
+The conversation history becomes redundant.
+
+A common pattern:
+
+1. Complete implementation
+2. Run tests
+3. Create commit
+4. If proceeding to related work, consider `/compact`
+5. If proceeding to unrelated work, use `/clear` or start new session
+
+### Before complex operations
+
+Some operations benefit from maximum available context.
+Large refactors, cross-cutting changes, or complex architectural modifications may require significant working memory.
+
+Resetting before such operations even if utilization is moderate ensures the agent has full capacity for the demanding work ahead.
+Better to lose some context by resetting early than to hit capacity limits mid-refactor.
+
+### After debugging sessions
+
+Extended debugging sessions accumulate substantial noise.
+Failed hypotheses, incorrect fixes, stack traces from superseded errors all remain in context after the bug is fixed.
+
+This accumulated debris creates specific risks:
+
+**Anchoring bias.**
+The agent remembers its failed attempts and may unconsciously avoid similar (but now correct) approaches.
+
+**Phantom problems.**
+Error messages from earlier in the session may influence reasoning about current issues, even when those errors are long resolved.
+
+**Context contamination.**
+Debugging discourse uses different patterns than implementation discourse.
+Carrying debugging context into fresh implementation work can shift the agent's mode inappropriately.
+
+After resolving a significant bug, a reset clears the accumulated noise and allows fresh implementation work without debugging-mode contamination.
+
+### When patterns repeat
+
+Recognizing that the agent is cycling through the same failed approaches signals destructive accumulation.
+Each iteration adds more context without adding new information.
+The repeated failures themselves become context that biases toward continued failure.
+
+The "Corollary of Compounding Contextual Error" describes this phenomenon: each additional interaction without resolution decreases the probability of success.
+The context is not just full it is actively harmful.
+
+When you notice this pattern, reset immediately rather than hoping the next iteration will succeed.
+A fresh start often solves problems that a polluted context could not.
+
+## Recognizing reset triggers
+
+Beyond the 70% threshold, specific signals indicate when resets provide value:
+
+**The agent defends earlier decisions.**
+Rather than evaluating your feedback objectively, the agent argues for approaches it has already tried.
+The accumulated context creates investment in prior work that clouds judgment.
+
+**Generic responses replace specific ones.**
+As covered in the previous page, when responses shift from your project's patterns to textbook solutions, accumulated context is diluting project-specific information.
+
+**Repeated correction patterns.**
+If you find yourself making the same correction multiple times in a session, the agent is not retaining the guidance.
+More corrections add more context without solving the retention problem.
+
+**Topic switching.**
+Moving from one area of a codebase to an unrelated area rarely benefits from carrying prior context.
+A conversation about authentication middleware provides limited value when pivoting to database migrations.
+
+**Session duration.**
+Practitioners report that sessions lasting more than 15-20 messages often benefit from strategic resets, regardless of token utilization.
+The volume of accumulated discussion creates noise even when total tokens remain moderate.
+
+## Preserving context across resets
+
+Resetting sacrifices accumulated understanding.
+The techniques that follow minimize what is lost.
+
+### CLAUDE.md for durable context
+
+Information that should survive any reset belongs in project documentation rather than conversation history.
+CLAUDE.md files persist across sessions, providing consistent starting context regardless of when or how a reset occurred.
+
+After discovering important patterns during a session, extract them to CLAUDE.md before resetting:
+
+**Discovered conventions:**
+```markdown
+## Conventions
+- All API responses use camelCase
+- Error codes follow HTTP status conventions
+- Timestamps are ISO 8601 in UTC
+```
+
+**Architectural decisions:**
+```markdown
+## Architecture Decisions
+- Authentication uses JWT with refresh tokens
+- Rate limiting handled at API gateway, not application level
+- Cache invalidation uses pub/sub pattern
+```
+
+**Known gotchas:**
+```markdown
+## Gotchas
+- Legacy User model uses snake_case; new models use camelCase
+- Test database requires manual seeding before integration tests
+- Mock server must be started before running e2e tests
+```
+
+This pattern converts ephemeral conversation context into persistent project context.
+The reset loses the discussion, but the conclusions survive.
+
+### Handoff summaries
+
+When a reset cannot be avoided but work is not complete, handoff summaries bridge sessions.
+The goal is capturing enough context to resume productively without recreating the entire conversation.
+
+A structured handoff summary includes:
+
+```markdown
+## Session Handoff
+
+**Goal:** Implement user profile editing with validation
+
+**Completed:**
+- Profile component structure
+- Form fields for basic info (name, email, bio)
+- Client-side validation for email format
+
+**Current state:**
+- Working on server-side validation
+- Validation logic is in `/src/validators/profile.ts`
+- Unit tests started but not passing
+
+**Key decisions:**
+- Using Zod for validation (consistent with auth module)
+- Validation errors return structured objects, not strings
+- Email uniqueness check happens at service layer, not validator
+
+**Files modified:**
+- src/components/ProfileEditor.tsx
+- src/validators/profile.ts
+- tests/validators/profile.test.ts
+
+**Next steps:**
+1. Fix failing validation tests
+2. Add uniqueness check for email
+3. Connect validated data to profile service
+```
+
+This summary can be:
+- Stored in a `.claude/handoff.md` file and referenced after reset
+- Passed directly to a new session as starting context
+- Reviewed and edited before continuing work
+
+### The thread fold technique
+
+Before resetting, ask the agent to summarize the session from the perspective of someone continuing the work:
+
+> "I need to hand this work to another developer. Summarize what we accomplished, what decisions we made, what is still pending, and any context they would need to continue effectively."
+
+This prompt typically produces a more useful summary than asking generically for "a summary."
+The framing as a handoff to another person encourages including practical context rather than narrative recap.
+
+### Pre-compaction preservation
+
+When using `/compact` rather than full reset, explicitly state what must survive:
+
+```text
+/compact preserve: 1) We decided to use WebSocket for real-time updates, not polling.
+2) The notification service must handle reconnection gracefully.
+3) Current implementation is in feature/notifications branch.
+```
+
+Without explicit guidance, compaction retains what the model determines is important which may not align with what you need preserved.
+
+## Tools for reset management
+
+### Claude Code
+
+- `/status` - Check current token utilization
+- `/compact` - Summarize and compress while preserving specified context
+- `/compact [instructions]` - Targeted preservation during compression
+- `/clear` - Complete reset, removes all conversation history
+- `claude --continue` - Resume most recent session in current directory
+- `claude --resume [id]` - Resume specific session
+
+### Codex
+
+- Context percentage shown in UI
+- Native compaction at high utilization
+- Session logs for review and continuation
+- Config options for auto-compaction thresholds
+
+The commands differ, but the patterns apply universally: monitor utilization, intervene proactively at 70%, preserve critical context through documentation and handoffs, and treat resets as tools rather than failures.
+
+## Costs of resetting versus continuing
+
+| Factor | Reset cost | Continue cost |
+|:-------|:-----------|:--------------|
+| Time | Transition overhead, handoff prep | Fixing degraded output |
+| Accuracy | Possible loss of nuanced context | Degraded attention, forgotten decisions |
+| Cognitive load | Reviewing handoff, re-establishing flow | Verifying increasingly unreliable output |
+| Token usage | New session overhead | Exponential growth in input tokens |
+
+The calculation favors resets earlier than intuition suggests.
+Developers tend to overvalue accumulated context and undervalue fresh starts.
+The overhead of a well-prepared reset is typically less than the cost of continued work in a degrading context.
+
+Strategic resets are not interruptions to avoid they are tools for maintaining the productivity that makes agentic development valuable.

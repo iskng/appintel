@@ -8,7 +8,7 @@ topic: "What to include (commands, conventions, gotchas); what to exclude; templ
 
 ## Writing effective CLAUDE.md content
 
-Understanding the mechanics of CLAUDE.md—the hierarchy, the token budget, the instruction limits—is necessary but insufficient.
+Understanding the mechanics of CLAUDE.md the hierarchy, the token budget, the instruction limits is necessary but insufficient.
 The harder question is what to actually write in these files.
 Given a budget of roughly 150-200 instructions before cognitive saturation sets in, every line must earn its place.
 This section examines what content maximizes agent effectiveness and what content wastes precious tokens.
@@ -21,13 +21,13 @@ Effective CLAUDE.md files organize around three questions: what the project is, 
 This includes the framework, language, and critical dependencies with their versions.
 An agent cannot reliably generate Next.js 14 App Router code if it assumes Pages Router conventions, or produce valid TypeScript if it does not know the tsconfig strictness settings.
 
-**WHY** provides architectural rationale—the context that falls squarely in the inference boundary explored earlier.
+**WHY** provides architectural rationale the context that falls squarely in the inference boundary explored earlier.
 Why does the API layer use a specific authentication pattern?
 Why are certain directories structured the way they are?
 This context prevents agents from making technically valid changes that violate unstated architectural decisions.
 
 **HOW** documents the workflows that matter: build commands, test commands, development servers, and deployment patterns.
-Agents cannot discover that `pnpm run build:staging` exists by reading code—they need explicit instruction.
+Agents cannot discover that `pnpm run build:staging` exists by reading code they need explicit instruction.
 
 ### What to include
 
@@ -50,7 +50,7 @@ Agents running verification loops should target specific tests rather than execu
 
 **Critical code patterns.**
 Document conventions that differ from defaults or common assumptions.
-This is not about documenting everything—it is about documenting the surprising.
+This is not about documenting everything it is about documenting the surprising.
 
 ```markdown
 # Code patterns
@@ -144,7 +144,7 @@ For detailed guidance, see:
 This progressive disclosure pattern keeps the always-present CLAUDE.md lean while making detailed guidance available on demand.
 
 **Redundant context.**
-Information that Claude Code already knows—general programming best practices, language syntax, well-documented framework behavior—wastes tokens.
+Information that Claude Code already knows general programming best practices, language syntax, well-documented framework behavior wastes tokens.
 Focus on what is specific to this project.
 
 ### Template: minimal effective CLAUDE.md
@@ -232,7 +232,7 @@ The "document at the point of confusion" principle from earlier applies directly
 Periodically audit the file.
 Are instructions being followed?
 Some teams run their CLAUDE.md through Claude itself to identify ambiguities or contradictions.
-Remove guidance that no longer applies or that agents consistently ignore despite clear wording—the latter suggests the instruction may be too vague or conflicting with other guidance.
+Remove guidance that no longer applies or that agents consistently ignore despite clear wording the latter suggests the instruction may be too vague or conflicting with other guidance.
 
 ### Practical implications
 
@@ -241,6 +241,6 @@ The goal is not comprehensive coverage but high-signal guidance that shifts agen
 
 A well-crafted CLAUDE.md transforms every agent session.
 Rather than starting with generic knowledge and gradually discovering project conventions through trial and error, the agent begins with curated context that reflects accumulated team knowledge.
-This is the practical implementation of crossing the inference boundary—explicitly providing what cannot be inferred.
+This is the practical implementation of crossing the inference boundary explicitly providing what cannot be inferred.
 
 The next section examines AGENTS.md and the emerging cross-tool conventions that enable similar benefits across different AI coding tools.

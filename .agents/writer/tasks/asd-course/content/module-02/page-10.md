@@ -9,7 +9,7 @@ topic: "Session management; the feedback loop; when to provide context vs let ag
 ## The collaborative nature of agent interaction
 
 Configuration files and project documentation establish the foundation, but productive agent work unfolds through conversation.
-The interaction between developer and agent is not command-and-response—it resembles collaboration between colleagues where both parties contribute to outcomes.
+The interaction between developer and agent is not command-and-response it resembles collaboration between colleagues where both parties contribute to outcomes.
 Understanding this collaborative dynamic transforms how developers approach agent work.
 
 The conversation itself is a medium with properties that affect results.
@@ -28,16 +28,16 @@ Both tools start with a baseline understanding of the project before processing 
 
 **Active conversation** builds shared understanding through turns.
 Each exchange adds to context: code files read, commands executed, decisions made, corrections applied.
-This accumulation is both asset and liability—valuable context enables sophisticated multi-step work, but irrelevant history consumes capacity and can distract the agent.
+This accumulation is both asset and liability valuable context enables sophisticated multi-step work, but irrelevant history consumes capacity and can distract the agent.
 
 **Session degradation** occurs as context windows fill.
 The "lost in the middle" effect means information positioned between the beginning and end of context receives less attention.
 Long sessions accumulate contradictory instructions, superseded decisions, and resolved problems that continue to influence agent behavior.
-Performance degradation is gradual, then sudden—accuracy may decline slowly before collapsing when compaction triggers.
+Performance degradation is gradual, then sudden accuracy may decline slowly before collapsing when compaction triggers.
 
 **Session termination** can be intentional or forced.
 Intentional resets preserve momentum by capturing decisions and continuing in a fresh context.
-Forced termination—from compaction or session timeout—risks losing ephemeral context that was never documented.
+Forced termination from compaction or session timeout risks losing ephemeral context that was never documented.
 
 ### Session commands
 
@@ -52,7 +52,7 @@ claude --continue
 ```
 
 The continue flag restores full context: messages, code changes, and checkpoint history.
-Session state is directory-scoped—continuing in different directories loads different histories.
+Session state is directory-scoped continuing in different directories loads different histories.
 
 **Resuming specific sessions** uses session IDs:
 
@@ -86,7 +86,7 @@ Clearing is appropriate when switching topics within a session or when accumulat
 
 Rather than clearing completely, compaction produces a summary of the session and preloads it as new context.
 Architectural decisions, unresolved issues, and key implementation details survive in compressed form.
-Manual compaction is preferable to waiting for automatic compaction—choosing when to compress provides control over what survives.
+Manual compaction is preferable to waiting for automatic compaction choosing when to compress provides control over what survives.
 
 **Rewinding sessions** restores previous states:
 
@@ -96,7 +96,7 @@ Manual compaction is preferable to waiting for automatic compaction—choosing w
 
 Or press Escape twice to access the checkpoint menu.
 Rewind offers three options: restore conversation only (keep code changes), restore code only (keep conversation context), or restore both to a previous checkpoint.
-This enables safe experimentation—try an approach, and if it fails, roll back cleanly.
+This enables safe experimentation try an approach, and if it fails, roll back cleanly.
 
 ### The feedback loop
 
@@ -107,7 +107,7 @@ The basic pattern: **request → response → evaluation → feedback → refine
 
 Effective feedback is specific.
 "This is wrong" provides no actionable information.
-"The authentication middleware should run before the rate limiter, not after—check the order in routes/api.ts" gives the agent exactly what it needs to correct course.
+"The authentication middleware should run before the rate limiter, not after check the order in routes/api.ts" gives the agent exactly what it needs to correct course.
 
 **Successful corrections** typically share characteristics:
 
@@ -134,7 +134,7 @@ Verification transforms subjective assessment into objective testing.
 A persistent question in agent interaction: should you provide context upfront, or let the agent discover what it needs?
 
 **Upfront context** accelerates initial responses but risks overwhelming the agent or including irrelevant information.
-Front-loading works well for stable project knowledge—architecture patterns, coding conventions, key file locations.
+Front-loading works well for stable project knowledge architecture patterns, coding conventions, key file locations.
 CLAUDE.md and AGENTS.md serve this purpose, providing persistent context without consuming conversational space.
 
 **Autonomous exploration** lets the agent navigate the codebase using its search and read tools.
@@ -148,7 +148,7 @@ Use subagents for investigation to preserve main context space.
 
 The research supports this hybrid approach.
 Anthropic's guidance emphasizes that "most effective agents retrieve some data up front for speed, then pursue autonomous exploration at discretion."
-Neither extreme—everything upfront or nothing upfront—optimizes outcomes.
+Neither extreme everything upfront or nothing upfront optimizes outcomes.
 
 Practical heuristics:
 
@@ -204,7 +204,7 @@ Tasks complete independently, producing reviewable results that can be merged or
 
 Task isolation means context does not accumulate across tasks.
 Each new task starts from repository state plus AGENTS.md context, without conversational history.
-This design trades continuity for consistency—every task sees a clean environment.
+This design trades continuity for consistency every task sees a clean environment.
 
 For sustained work, Codex supports task continuation through explicit task IDs and result review.
 The developer reviews completed task results, merges wanted changes, and initiates follow-up tasks that build on the updated repository.
@@ -213,5 +213,5 @@ The philosophical difference: Claude Code treats sessions as extended collaborat
 Both approaches are valid for different workflows.
 Long exploratory sessions favor Claude Code's model; batched independent tasks favor Codex's isolation.
 
-Understanding conversation as collaboration—with lifecycle awareness, feedback discipline, and strategic context management—transforms agent interaction from frustrating command-issuing to productive partnership.
+Understanding conversation as collaboration with lifecycle awareness, feedback discipline, and strategic context management transforms agent interaction from frustrating command-issuing to productive partnership.
 The next section examines multi-turn strategies that build on these foundations for complex, extended work.

@@ -9,13 +9,13 @@ topic: "Plan mode usage; building context through dialogue; strategic resets; th
 ## Multi-turn conversation strategies
 
 Single-turn interactions suffice for simple tasks.
-Complex development work requires extended dialogue—multiple exchanges that build toward sophisticated outcomes.
+Complex development work requires extended dialogue multiple exchanges that build toward sophisticated outcomes.
 Multi-turn strategies determine whether extended sessions produce compounding value or accumulating confusion.
 
 ### Plan mode for structured discovery
 
 Plan mode separates research and planning from execution.
-The agent can observe, analyze, and propose—but cannot modify files or run commands.
+The agent can observe, analyze, and propose but cannot modify files or run commands.
 This constraint transforms interaction from trial-and-error into deliberate design.
 
 **Accessing plan mode:**
@@ -66,7 +66,7 @@ Modern models comply reliably with explicit constraints, making this appropriate
 - Middle of active development where momentum matters
 
 Many experienced practitioners now use plan mode almost exclusively when starting new features.
-The planning phase produces structured output—typically a `plan.md` file—with task breakdown, dependencies, and execution order.
+The planning phase produces structured output typically a `plan.md` file with task breakdown, dependencies, and execution order.
 Review and adjust the plan, then toggle to edit mode for execution.
 
 ### Building context through dialogue
@@ -97,7 +97,7 @@ Each refinement adds context and constraints.
 Turn 1: "Add user authentication to the API"
 Turn 2: "Use JWT tokens with RS256 signing, not HS256"
 Turn 3: "Store refresh tokens in Redis, not the database"
-Turn 4: "Add rate limiting on the token refresh endpoint—10 requests per minute"
+Turn 4: "Add rate limiting on the token refresh endpoint 10 requests per minute"
 ```
 
 This progression builds a clear specification through dialogue.
@@ -116,13 +116,13 @@ This preserves main conversation capacity for implementation details.
 
 ### Strategic context resets
 
-Context resets are not failures—they are tools.
+Context resets are not failures they are tools.
 Strategic resets maintain quality across extended work.
 
 **Signals that a reset is needed:**
 
 - Agent suggestions become nonsensical or repetitive
-- Corrections fail to stick—the agent reverts to old patterns
+- Corrections fail to stick the agent reverts to old patterns
 - Tool calls no longer correspond to requests
 - Quality noticeably declines compared to session start
 - Error messages and debugging attempts fill the context
@@ -271,4 +271,4 @@ Update CLAUDE.md, AGENTS.md, or architecture documentation during sessions so le
 Agents reading git history inherit understanding from past work.
 
 Multi-turn conversation strategies transform agent interaction from isolated requests into continuous collaboration.
-The final section addresses session transitions—recognizing when to reset, executing handoffs cleanly, and managing parallel work streams.
+The final section addresses session transitions recognizing when to reset, executing handoffs cleanly, and managing parallel work streams.

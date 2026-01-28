@@ -1,0 +1,226 @@
+---
+title: "The changing landscape"
+module: 12
+page: 12
+section: "12.4"
+topic: "Expert predictions, market evolution, and the path forward for agentic software development"
+sidebar:
+  order: 12
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## The changing landscape
+
+The agentic AI market will grow from $7.8 billion to over $52 billion by 2030.
+Gartner predicts 40% of enterprise applications will feature task-specific AI agents by end of 2026, up from less than 5% in 2025.
+Deloitte surveys find three-quarters of companies plan to deploy agentic AI within two years.
+
+These projections get quoted a lot.
+What actually matters: most organizations remain stuck in pilot mode, deployment is harder than anyone expected, and the developers who learned disciplined practices in 2025 have a substantial head start.
+
+## Most organizations are still piloting
+
+Despite two years of AI coding tool availability, production deployment remains rare.
+
+**Current deployment status (Deloitte 2026):**
+
+| Stage | Percentage |
+|-------|------------|
+| Actively using in production | 11% |
+| Deployment-ready solutions | 14% |
+| Piloting solutions | 38% |
+| Exploring options | 30% |
+| No formal strategy | 35% |
+
+The gap between exploration (68%) and production deployment (11%) is striking.
+Quality remains the primary blocker: 32% cite it as their top barrier, same as last year.
+For large enterprises, the specific concerns are confabulations and inconsistent output.
+65% of leaders report complexity barriers for two consecutive quarters.
+
+LangChain's State of Agent Engineering finds 57% of organizations claim agents in production, but only 16% of enterprise deployments and 27% of startup deployments qualify as "true agents" where the LLM plans, executes, and adapts autonomously.
+Most "agent" deployments are deterministic workflows with LLM components bolted on.
+
+The transition from piloting to production demands investment in evaluation, reliability, and maintainability that early experiments didn't require.
+Organizations that treated agent development as a feature to ship rather than a capability to build are now rebuilding their foundations.
+
+<Aside type="note" title="Production requirements">
+94% of production agents use observability; 71.5% have full step-level tracing.
+The instrumentation requirements for production agents exceed those for traditional software.
+</Aside>
+
+## Multi-agent orchestration
+
+Gartner reports a 1,445% surge in multi-agent system inquiries from Q1 2024 to Q2 2025.
+Single agents performing single tasks are giving way to coordinated teams of specialized agents.
+
+**Orchestration patterns gaining traction:**
+
+- **Sequential pipelines:** Linear handoffs between agents for predictable workflows
+- **Parallel fan-out:** Multiple agents working simultaneously, synthesis at the end
+- **Coordinator models:** Central orchestrator managing specialist agents
+- **Hierarchical decomposition:** Multi-level agent hierarchies for complex problems
+- **Review and critique:** Generator and critic agents checking each other's work
+
+The Model Context Protocol (MCP) has become the interoperability standard.
+Started as an Anthropic internal project in November 2024, MCP now has support from OpenAI, Google DeepMind, and Microsoft.
+The protocol was donated to the Linux Foundation's Agentic AI Foundation in December 2025.
+By that point, MCP had reached 97 million monthly SDK downloads and nearly 2,000 registry entries, up 407% since September 2025.
+
+IBM research shows multi-agent orchestration cuts hand-offs by 45% and boosts decision speed by 3x.
+Logistics teams report delays reduced by up to 40%.
+Customer support reduced call times by nearly 25% and transfers by up to 60%.
+
+The competitive question has shifted from "how to prompt a single agent" to "how to coordinate multiple agents as a team."
+
+## Balancing deterministic and agentic approaches
+
+Pure deterministic and pure agentic approaches both fail when used exclusively.
+
+**Use deterministic systems for:**
+- Predictable, sequential tasks
+- Clearly defined workflows with specific inputs and outputs
+- Rule-based operations with strict criteria
+- Parsing, computing, and aggregating where logic is fixed
+
+**Use agentic systems for:**
+- Open-ended problems requiring autonomous decision-making
+- Tasks requiring subjectivity, pattern recognition, nuanced judgment
+- Complex multi-step workflow management
+- Decisions where the correct approach depends on context
+
+The most effective implementations position themselves deliberately on this spectrum.
+High-level orchestrators handle strategic coordination; specialized agents maintain tactical autonomy.
+Tools implement deterministic tasks; agents apply judgment.
+
+Google's architecture guidance recommends implementing deterministic guardrails around non-deterministic agent systems.
+The "Plan-and-Execute" variant, where a capable model creates strategy and cheaper models execute, can reduce costs by 90% while maintaining quality.
+
+<Aside type="caution" title="Architecture failure rate">
+Gartner predicts over 40% of agentic projects will fail by 2027 due to legacy systems lacking real-time execution capability and modern APIs.
+Architecture decisions made now will determine which category a project falls into.
+</Aside>
+
+## Shadow agents
+
+While enterprises develop governance frameworks, developers deploy agents independently.
+
+**The scale of ungoverned AI (2025 surveys):**
+
+| Metric | Percentage |
+|--------|------------|
+| Workers using AI at work | 75% |
+| Using their own unsanctioned tools | 78% |
+| Security teams using shadow AI | 56% |
+| Organizations with formal controls | 32% |
+| Business units deploying without IT approval | 44% |
+
+IBM's 2025 data breach report found organizations with high shadow AI usage face a $670,000 premium in additional breach costs.
+97% of organizations experiencing AI-related security incidents lacked proper AI access controls.
+63% of breached organizations either lack an AI governance policy or are still developing one.
+
+Shadow agents differ from shadow IT because they act with persistent permissions.
+They move files, send emails, update records, and communicate with customers.
+82% of companies already use AI agents, with 53% acknowledging those agents access sensitive information daily.
+
+Banning unsanctioned AI doesn't work. Employees find workarounds.
+Organizations that provide secure, governed alternatives reduce shadow agent incentives.
+The governance gap is the next major enterprise risk surface.
+
+## The reliability trough
+
+AI agents occupy the "Peak of Inflated Expectations" on Gartner's Hype Cycle, heading toward the Trough of Disillusionment.
+
+The research supports an expectation correction:
+- SWE-bench shows 70%+ on cleaned benchmarks but 14-17% on private codebases
+- 45% of AI-generated code contains security vulnerabilities
+- Developer trust dropped from 40% to 29% between 2024 and 2025
+- Only 3% of developers report high trust in AI output
+
+METR's randomized controlled trial found experienced developers were 19% slower with AI assistance despite believing they were faster.
+66% of developers report spending more time debugging AI code than writing code manually.
+
+The 20-30% productivity gains from disciplined AI-assisted development are real.
+They're just not the 10x miracle that peak hype promised.
+
+Organizations entering the trough with calibrated expectations navigate it faster than those entering with inflated ones.
+
+## The role transformation
+
+The developer role is shifting from implementation to orchestration.
+
+GitLab predicts over 75% of developers will primarily architect, govern, and orchestrate rather than write code by 2026.
+The focus moves from implementation to system behavior: how agents interact, what they're permitted to do, how failures are handled.
+
+This transformation doesn't eliminate the need for deep technical skill.
+Understanding what code should do matters more when agents generate it, not less.
+The developers who thrive write less code but require deeper judgment about the code that exists.
+
+**Emerging competencies:**
+
+1. **Multi-agent coordination:** Designing agent teams, defining handoffs, managing parallel execution
+2. **Oversight architecture:** Building review systems, escalation paths, and safety boundaries
+3. **Cross-functional enablement:** Extending agentic patterns beyond engineering to other teams
+4. **Security integration:** Embedding security architecture from initial development
+
+These competencies build on traditional software engineering.
+The foundation remains: understanding systems, debugging behavior, evaluating tradeoffs.
+The application layer changes.
+
+## What this course provided
+
+Twelve modules covered the state of agentic software development as of January 2026.
+
+The specific tools, commands, and configurations will change.
+Claude Code's 176 updates in 2025 demonstrate the pace.
+
+What persists:
+
+**Context engineering remains the core competency.**
+The principles of structuring information for AI agents, through project documentation, conversation management, and prompt construction, apply regardless of which tool processes that context.
+CLAUDE.md files may become AGENTS.md files or something else entirely.
+The discipline of explicit, structured context will still matter.
+
+**Judgment determines outcomes.**
+Knowing when AI helps and when it hurts separates effective practitioners from enthusiastic adopters.
+The failure modes will shift as models improve, but the need to recognize them won't disappear.
+Overconfidence in AI capability creates different problems than underutilization, but both are problems.
+
+**Verification scales with capability.**
+As agents become more capable, verification requirements increase, not decrease.
+The security vulnerabilities, logic errors, and subtle mistakes don't diminish with better models. They become harder to spot as the code becomes more plausible.
+
+**Enterprise integration remains non-negotiable.**
+Security, compliance, and governance aren't obstacles to AI adoption. They're requirements for sustainable adoption.
+Shadow agents create breach costs.
+Ungoverned deployment creates liability.
+The organizations that integrate AI into existing controls outperform those that route around them.
+
+## The path forward
+
+The 2025 vibe coding phenomenon and its subsequent hangover taught an industry lesson: capability without comprehension creates debt that compounds faster than generation speed saves.
+
+Agentic Software Development, the methodology this course defined, provides the alternative.
+Not wholesale acceptance of AI output, but directed collaboration with AI systems.
+Not abandonment of engineering judgment, but application of that judgment to new kinds of work.
+Not replacement of developers, but transformation of what developers do.
+
+The tools available in 2028 may not exist today.
+The principles for using them effectively will remain recognizable.
+
+Context engineering structures information for agent comprehension.
+Verification ensures output quality.
+Judgment determines when to use which approach.
+Integration aligns AI capabilities with organizational requirements.
+
+These four competencies form the foundation that survives tool evolution.
+The specific implementations will adapt.
+The underlying discipline persists.
+
+<Aside type="tip" title="Starting point">
+For developers new to ASD: begin with Module 1's setup, then focus on Module 3's context engineering fundamentals.
+For experienced practitioners: Module 12's judgment frameworks and Module 7's enterprise integration provide the maturity model.
+For engineering leaders: Module 7's compliance approaches and Module 6's Git workflows address team adoption.
+</Aside>
+
+The landscape will continue changing.

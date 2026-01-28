@@ -1,0 +1,496 @@
+---
+title: "Agents in CI/CD Pipelines"
+module: 11
+page: 10
+section: "11.10"
+topic: "Integrating coding agents into continuous integration and deployment workflows"
+sidebar:
+  order: 10
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## From local to automated
+
+The previous sections covered parallel execution and task decomposition in interactive contexts: a developer spawning agents, monitoring progress, merging results.
+CI/CD integration removes the developer from the loop during execution.
+Agents run unattended in response to triggers, produce artifacts, and wait for human review.
+
+This shift changes everything about how agents operate.
+Without a developer to clarify ambiguities, agents must work with explicit instructions.
+Without real-time oversight, safety constraints become critical.
+Without interactive feedback, output must be self-explanatory.
+
+Two tools dominate this space: GitHub Copilot Coding Agent for GitHub-native workflows and the Codex GitHub Action for OpenAI's approach.
+Both transform agents from interactive assistants into automated contributors.
+
+## GitHub Copilot Coding Agent
+
+GitHub's coding agent operates as an asynchronous cloud worker.
+When triggered, it spins up a secure ephemeral environment powered by GitHub Actions, clones the repository, analyzes the codebase, and works toward a solution.
+
+**Triggering the agent:**
+
+Assign an issue to `@copilot` or mention it in comments:
+
+```markdown
+<!-- In a GitHub Issue -->
+@copilot implement input validation for the user registration form
+
+<!-- In a PR comment -->
+@copilot add tests covering the new authentication logic
+```
+
+The agent acknowledges with an eyes emoji, then begins work.
+Progress appears as commits to a draft pull request on a branch prefixed with `copilot/`.
+
+**Environment configuration:**
+
+Customize the agent's execution environment with `.github/workflows/copilot-setup-steps.yml`:
+
+```yaml
+name: Copilot Setup Steps
+on: workflow_dispatch
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+```
+
+The setup workflow installs dependencies, configures tools, and prepares the environment before the agent begins.
+Only Ubuntu Linux runners are supported.
+For larger repositories, specify `runs-on: ubuntu-4-core` to get enhanced resources.
+
+**Security architecture:**
+
+The agent operates under significant constraints:
+
+- Branches: Can only push to branches it creates (prefixed with `copilot/`)
+- Workflows: Draft PRs require human approval before CI workflows execute
+- Self-approval blocked: The developer who triggered the agent cannot approve the resulting PR
+- Network access: Limited to a trusted destination allowlist
+- Repository access: Read-only; cannot modify protected branches directly
+
+These constraints implement defense-in-depth.
+Even if an agent produces problematic code, it cannot deploy itself.
+
+<Aside type="note">
+The coding agent is available to Copilot Pro, Pro+, Business, and Enterprise users.
+Business and Enterprise plans require administrator enablement before access is available.
+</Aside>
+
+## The Codex GitHub Action
+
+OpenAI's `openai/codex-action@v1` integrates Codex CLI into GitHub Actions workflows.
+Unlike the Copilot agent's issue-driven model, Codex runs as a workflow step with explicit prompts.
+
+**Basic integration:**
+
+```yaml
+name: Codex Task
+on: workflow_dispatch
+
+jobs:
+  run-codex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: openai/codex-action@v1
+        id: codex
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          prompt: "Add input validation to the registration form"
+          sandbox: workspace-write
+```
+
+The action installs Codex CLI, starts the API proxy, and runs `codex exec` with the provided prompt.
+Results appear in the `final-message` output.
+
+**Sandbox modes control permissions:**
+
+| Mode | Description | Use case |
+|------|-------------|----------|
+| `read-only` | No filesystem modifications | Code review, analysis |
+| `workspace-write` | Limited write access (default) | Most development tasks |
+| `danger-full-access` | Unrestricted access | Isolated environments only |
+
+**Safety strategies for unprivileged execution:**
+
+```yaml
+- uses: openai/codex-action@v1
+  with:
+    openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+    prompt: "Fix failing tests"
+    safety-strategy: drop-sudo  # Removes sudo permanently
+```
+
+The `drop-sudo` strategy (default) prevents privilege escalation.
+For self-hosted runners, `unprivileged-user` runs as a specified non-root account.
+
+## Automated PR creation patterns
+
+Both tools enable automated pull request creation, but the patterns differ.
+
+**Copilot's issue-to-PR flow:**
+
+1. Developer creates issue with clear requirements
+2. Developer assigns to `@copilot`
+3. Agent creates draft PR with implementation
+4. Agent iterates based on PR comments mentioning `@copilot`
+5. Human approves and merges
+
+The agent maintains conversation context across comments.
+Feedback refines the solution without starting over.
+
+**Codex's workflow-driven approach:**
+
+```yaml
+name: Codex Auto-Fix
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-fix:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - uses: openai/codex-action@v1
+        id: codex
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          prompt: "Read the repository, run tests, identify the minimal fix, implement it."
+          sandbox: workspace-write
+
+      - uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "fix: auto-fix via Codex"
+          branch: codex/auto-fix-${{ github.run_id }}
+          title: "Auto-fix failing CI"
+```
+
+The workflow triggers on CI failure, runs Codex to fix the issue, and creates a PR with the changes.
+No human involvement until review.
+
+<Aside type="caution">
+Never enable auto-merge for agent-generated PRs.
+Human review remains mandatory regardless of how the code was produced.
+</Aside>
+
+## Non-interactive execution
+
+Both tools support headless execution for batch processing.
+
+**Codex exec for scripts and CI:**
+
+```bash
+# Basic non-interactive execution
+codex exec "update all deprecated API calls"
+
+# Full-auto mode for CI environments
+codex exec --full-auto "run tests and fix failures"
+
+# JSON output for machine processing
+codex exec --json "analyze code quality" | process_results.sh
+```
+
+The `exec` subcommand streams progress to stderr and final results to stdout.
+This separation enables piping results to downstream tools while preserving visibility into execution.
+
+**Full-auto mode:**
+
+`--full-auto` combines `--sandbox workspace-write` with `--ask-for-approval on-request`.
+The agent can write files without prompting but requests approval for operations outside its sandbox.
+
+For CI environments where no human is present, this mode balances autonomy with safety.
+The agent works until it hits a boundary, then fails rather than waiting indefinitely for approval.
+
+## Scheduled agent workflows
+
+Cron triggers transform agents into scheduled workers.
+Instead of responding to events, they run at predetermined times.
+
+**Daily documentation sync:**
+
+```yaml
+name: Docs Maintenance
+on:
+  schedule:
+    - cron: '0 3 * * *'  # 3 AM UTC daily
+
+jobs:
+  sync-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          prompt: "Review commits from the last 24 hours. Update documentation to reflect any API changes."
+          sandbox: workspace-write
+
+      - uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "docs: sync with recent changes"
+          branch: automated/docs-sync
+          title: "Daily docs sync"
+```
+
+**Weekly dependency audit:**
+
+```yaml
+name: Dependency Check
+on:
+  schedule:
+    - cron: '0 9 * * 1'  # 9 AM UTC every Monday
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          prompt: "Run security audit. For any vulnerabilities with available patches, update the dependency and verify tests pass."
+          sandbox: workspace-write
+```
+
+Scheduled agents suit maintenance tasks that recur predictably: dependency updates, documentation freshness, test coverage gaps, linting rule enforcement.
+
+## Self-healing CI pipelines
+
+Elastic's integration of Claude Code into Buildkite demonstrates production-scale self-healing automation.
+
+**The workflow:**
+
+1. Renovate bot opens dependency update PR
+2. Build fails due to breaking changes
+3. Agent receives error logs and attempts fixes
+4. On success, commits are pushed and pipeline restarts
+5. Human reviews before merge
+
+**Results from first month of deployment:**
+
+- 24 initially-broken PRs fixed automatically
+- 22 commits generated
+- Estimated 20 days of engineering effort saved
+
+**Key design decisions that made it work:**
+
+- Explicit constraints: Agent limited to bash (git and gradlew only), file editing, and build commands
+- Action logging: All modifications recorded with timestamps
+- Commit attribution: Prefixed with "Claude fix:" for traceability
+- Retry logic: Exponential backoff (1, 5, 10 minutes) for transient failures
+- Guardrails: Agent prohibited from downgrading dependencies
+
+The self-healing pattern works because the failure scope is bounded.
+A dependency update that breaks compilation has a discoverable fix.
+Agents excel at these constrained repair tasks.
+
+<Aside type="tip">
+Self-healing works best for mechanical failures: compilation errors, test regressions from API changes, linting violations.
+It struggles with semantic failures where the "fix" requires understanding intent.
+</Aside>
+
+## Pipeline integration patterns
+
+**Code review bot:**
+
+```yaml
+name: Code Review
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - uses: openai/codex-action@v1
+        id: codex
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          prompt: "Review the changes in this PR for bugs, security issues, and style violations."
+          sandbox: read-only
+
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `## Code Review\n\n${{ steps.codex.outputs.final-message }}`
+            })
+```
+
+The review runs in read-only mode—the agent analyzes but cannot modify.
+Results post as a PR comment for human consideration.
+
+**Test generation on new features:**
+
+```yaml
+name: Generate Tests
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - 'src/**/*.ts'
+      - '!src/**/*.test.ts'
+
+jobs:
+  generate-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          prompt: "Generate unit tests for the new code in this PR. Follow existing test patterns."
+          sandbox: workspace-write
+
+      - uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "test: add tests for new features"
+          branch: automated/tests-${{ github.event.pull_request.number }}
+```
+
+New production code triggers test generation.
+A separate PR contains the tests, allowing independent review.
+
+## Security in automated contexts
+
+Automated agents operate without human oversight during execution.
+Security must be architectural, not procedural.
+
+**Principles:**
+
+1. **Least privilege:** Agents should have minimum permissions necessary
+2. **Explicit boundaries:** Define what agents can and cannot do before execution
+3. **Audit trails:** Log all actions for post-execution review
+4. **Human gates:** Require approval before any production impact
+
+**Secrets management:**
+
+```yaml
+# Store API keys as GitHub Secrets
+- uses: openai/codex-action@v1
+  with:
+    openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+```
+
+Never commit API keys.
+Never expose secrets in logs.
+Use GitHub's secret masking for any sensitive output.
+
+**Input sanitization:**
+
+If agent prompts derive from external input (issue titles, PR descriptions), sanitize before execution.
+Prompt injection through malicious issue content is a real attack vector.
+
+```yaml
+# Dangerous: unsanitized external input
+prompt: "${{ github.event.issue.title }}"
+
+# Safer: template with fixed instruction structure
+prompt: "Fix the issue described as: ${{ github.event.issue.title }}. Only modify files in src/."
+```
+
+The fixed instruction structure limits the attack surface.
+Explicit constraints reduce the impact of malicious input.
+
+**Workflow trigger restrictions:**
+
+Limit which events can trigger agent workflows:
+
+```yaml
+on:
+  pull_request:
+    types: [opened]
+    branches: [main]  # Only PRs targeting main
+  workflow_dispatch:  # Manual trigger only
+```
+
+Avoid triggers that external actors can easily invoke.
+A workflow triggered by any fork PR opens the door to resource abuse.
+
+## Cost and resource management
+
+Automated agents consume API credits without human awareness.
+Establish monitoring and limits.
+
+**Per-workflow budgets:**
+
+```yaml
+- uses: openai/codex-action@v1
+  with:
+    codex-args: '["--config", "max_cost_dollars=5"]'
+```
+
+Set cost limits appropriate to the task.
+A documentation sync should not consume the same budget as a major refactoring.
+
+**Monitoring patterns:**
+
+- Track API usage per workflow, not just per account
+- Alert on unexpected spikes
+- Review cost trends weekly
+- Kill switch: ability to disable agent workflows organization-wide
+
+**Concurrency controls:**
+
+```yaml
+concurrency:
+  group: codex-${{ github.ref }}
+  cancel-in-progress: true
+```
+
+Prevent multiple agent runs for the same branch.
+Earlier runs cancel when new commits arrive.
+
+## When automated agents fit
+
+Automated agents excel at:
+
+- **Bounded mechanical tasks:** Dependency updates, formatting fixes, import organization
+- **Reactive repairs:** Fixing known failure patterns in CI
+- **Scheduled maintenance:** Documentation sync, test coverage gaps, deprecation cleanup
+- **Pre-review assistance:** Code review comments, test suggestions
+
+Automated agents struggle with:
+
+- **Ambiguous requirements:** Tasks needing clarification
+- **Architectural decisions:** Changes requiring judgment about trade-offs
+- **Novel problems:** Issues outside trained patterns
+- **Cross-repository changes:** Coordination across multiple repos
+
+The ideal automated agent task is specific, mechanical, and verifiable.
+If a human would rubber-stamp the result without thinking, an agent can likely produce it.
+If a human would need to make judgment calls, keep humans in the loop.
+

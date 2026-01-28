@@ -1,0 +1,217 @@
+---
+title: "Auditing your current workflow"
+module: 12
+page: 7
+section: "12.3"
+topic: "Assessing your current development workflow for AI integration opportunities"
+sidebar:
+  order: 7
+---
+
+## Auditing your current workflow
+
+Before integrating AI tools into how you work, understand how you currently work.
+
+Without baseline data, you cannot measure whether AI tools help.
+The METR study found developers believed they were 20% faster with AI even when they were 19% slower.
+Self-perception misleads.
+The only way to know if something improved your workflow is to measure before and after.
+
+## Time allocation assessment
+
+Start by tracking where your development time goes.
+Most developers have never done this systematically.
+Impressions favor interesting work over tedious reality.
+
+Track your work for at least two weeks, categorizing time across these dimensions:
+
+**By task type:**
+- Writing new code from scratch
+- Modifying existing code
+- Debugging and troubleshooting
+- Code review (reviewing others' work)
+- Documentation and comments
+- Testing (writing, running, fixing)
+- Configuration and environment setup
+- Meetings and communication
+- Learning and research
+
+**By cognitive load:**
+- Mechanical work: repetitive, well-defined, low judgment
+- Analytical work: debugging, architecture, design decisions
+- Creative work: new features, novel solutions
+- Administrative work: PR management, ticket updates, deployments
+
+Record what you actually do, not what you wish you did.
+
+A 2025 DX study found AI tool users saved 3.6 hours per week on average, with daily users saving 4.1 hours.
+But those savings weren't evenly distributed.
+They clustered around specific task types.
+
+## Identifying tasks suitable for AI
+
+Your time allocation data reveals integration opportunities.
+Good candidates for AI assistance share specific characteristics.
+
+**High repetition, low variation.**
+Tasks you do frequently with minor differences each time.
+Boilerplate generation, similar test patterns, configuration files that follow templates.
+
+**Clear success criteria.**
+Tasks where "done" is unambiguous.
+If you can describe exactly what correct output looks like, an agent can produce it.
+Ambiguous goals require judgment agents cannot provide.
+
+**Low domain-specific knowledge.**
+Tasks that don't depend on context unique to your organization.
+Standard library usage, common framework patterns, well-documented APIs.
+Agents know what's in their training data.
+They don't know your company's undocumented conventions.
+
+**Reversible outcomes.**
+Tasks where mistakes are cheap to fix.
+Documentation can be edited.
+Test code can be deleted.
+Code that deploys to production and corrupts data is a different matter.
+
+The GitHub study of 33,596 agent-authored PRs revealed clear patterns:
+
+| Task type | Merge rate |
+|-----------|------------|
+| Documentation | 84% |
+| CI/Build configuration | 74-79% |
+| Bug fixes | 64% |
+| Performance optimization | 55% |
+| Refactoring and tests | 50% |
+
+Documentation succeeds because success criteria are clear, domain knowledge requirements are lower, and the cost of imperfection is low.
+Performance optimization fails because it requires measurement agents cannot perform, and wrong changes cause real damage.
+
+## Integration compatibility checklist
+
+Before adopting any AI tool, verify compatibility with your existing workflow.
+
+**Development environment:**
+- Does your IDE support the tool's integration?
+- Can it access your codebase without security concerns?
+- Does it work with your programming languages and frameworks?
+- What's the latency impact on your development loop?
+
+**Team workflow:**
+- Can it integrate with your version control workflow?
+- Does it respect your branching strategy?
+- Can output be audited for compliance requirements?
+- How does it affect code review processes?
+
+**Security and compliance:**
+- What data leaves your environment?
+- Does the tool meet your organization's data handling requirements?
+- Can it work with proprietary code?
+- What audit trails does it provide?
+
+**Cost structure:**
+- What's the per-developer cost?
+- Are there usage limits that affect heavy users?
+- How does cost scale with team size?
+- What's the total cost of ownership including training and process changes?
+
+Enterprise adoption research identifies a common failure mode: companies enable AI tools broadly without verifying compatibility.
+95% of AI pilot failures stem not from technology limitations but from automating processes that weren't ready for automation.
+
+## Value proposition validation
+
+The value of AI coding tools isn't automatic.
+It depends on your context.
+
+**Factors that increase value:**
+
+- Large amounts of mechanical, repetitive work
+- Frequent context switching between codebases or languages
+- Greenfield development with standard patterns
+- Strong testing infrastructure that catches AI mistakes
+- Team culture that emphasizes code review
+
+**Factors that decrease value:**
+
+- Highly specialized domain knowledge requirements
+- Legacy codebases with undocumented conventions
+- Security-critical systems requiring manual review anyway
+- Small, focused tasks in familiar code
+- Developers with 5+ years of experience in the specific codebase (METR data shows these developers were 19% slower with AI)
+
+A realistic assessment for most enterprise developers: 10-30% productivity improvement on aggregate.
+30-60% gains on specific task categories (testing, documentation, boilerplate) offset by overhead on tasks where AI doesn't help.
+
+Intel projects $4.9 million in annual savings from AI tool implementation.
+Fidelity reports doubled production speed.
+But these are organizational numbers from teams that deliberately selected high-value integration points.
+Individual developers working on the wrong tasks may see no benefit or even slowdowns.
+
+## Adoption health metrics
+
+Once you've integrated AI tools, ongoing metrics reveal whether adoption is healthy or declining.
+
+**Weekly active usage rate** indicates sustained adoption versus initial enthusiasm that fades.
+Industry benchmarks vary by sector:
+
+| Sector | Healthy baseline | Leading organizations |
+|--------|------------------|----------------------|
+| Technology | 65-75% | 85-95% |
+| Professional services | 60-70% | 80-90% |
+| Financial services | 50-60% | 70-80% |
+| Manufacturing/Healthcare | 40-50% | 60-70% |
+
+Usage below the healthy baseline for your sector suggests adoption problems.
+Either the tools don't fit your workflow, training was inadequate, or the value proposition isn't compelling.
+
+**Warning signs of failing adoption:**
+
+- Usage drops after the first month (novelty wore off without establishing habits)
+- High acceptance of AI suggestions but unchanged delivery metrics (using AI but not benefiting)
+- Developers can't explain their own code (dependency without understanding)
+- PR sizes growing with bug counts also growing (speed without quality)
+- 68% abandonment rate within six months correlates with mandated rollouts without change management support
+
+**Healthy adoption patterns:**
+
+- Usage increases or stabilizes over months, not weeks
+- Delivery metrics improve alongside usage metrics
+- Developers describe specific tasks where AI helps and where it doesn't
+- Code quality metrics hold steady or improve
+
+## The crawl-walk-run adoption strategy
+
+Organizations that succeed with AI tools progress through stages rather than attempting full deployment immediately.
+
+**Crawl: Simple automation.**
+Start with low-risk, high-repetition tasks.
+Documentation updates, test scaffolding, boilerplate generation.
+Teams gain experience while identifying where automation fits.
+
+**Walk: Task-specific assistance.**
+Move to targeted use cases within defined scope.
+Code review assistance, debugging support, specific types of implementation work.
+Agents operate independently within bounded tasks, but humans make decisions at task boundaries.
+
+**Run: Complex workflow integration.**
+Extend to multi-step workflows.
+Agents handle coordinated tasks across multiple files and systems.
+Human oversight shifts from supervising every action to reviewing outcomes.
+
+Each stage builds the judgment needed for the next.
+Skipping stages creates dependency-without-understanding where developers accept AI output without the experience to evaluate it.
+
+## Creating your audit baseline
+
+Before changing anything, document your current state:
+
+1. **Time tracking data**: Two weeks minimum of task categorization
+2. **Current delivery metrics**: Cycle time, PR throughput, deployment frequency
+3. **Quality baseline**: Bug rates, change failure rates, test coverage
+4. **Process documentation**: How work flows through your team currently
+
+This baseline enables meaningful comparison after integration.
+Without it, you rely on impressions rather than data.
+
+First understand where you are.
+Then change deliberately based on evidence.

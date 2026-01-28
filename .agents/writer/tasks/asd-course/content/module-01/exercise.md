@@ -52,7 +52,7 @@ Record which files Claude Code examined, whether it asked clarifying questions, 
 
 ## Part 2: Using Codex
 
-1. Open a new terminal in the same directory (or reset changes first—see Troubleshooting)
+1. Open a new terminal in the same directory (or reset changes first see Troubleshooting)
 2. Start Codex: `codex`
 3. Give Codex the same task
 4. Observe how Codex approaches the implementation

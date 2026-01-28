@@ -11,9 +11,9 @@ Given a budget of roughly 150-200 instructions before cognitive saturation sets 
 
 ## The WHAT, WHY, HOW framework
 
-- **WHAT** — Establishes technical reality: framework, language, critical dependencies with versions. An agent cannot reliably generate Next.js 14 App Router code if it assumes Pages Router conventions.
-- **WHY** — Provides architectural rationale—context that falls squarely in the inference boundary. Why does the API layer use a specific authentication pattern?
-- **HOW** — Documents workflows: build commands, test commands, development servers. Agents cannot discover that `pnpm run build:staging` exists by reading code.
+- **WHAT**   Establishes technical reality: framework, language, critical dependencies with versions. An agent cannot reliably generate Next.js 14 App Router code if it assumes Pages Router conventions.
+- **WHY**   Provides architectural rationale context that falls squarely in the inference boundary. Why does the API layer use a specific authentication pattern?
+- **HOW**   Documents workflows: build commands, test commands, development servers. Agents cannot discover that `pnpm run build:staging` exists by reading code.
 
 ## What to include
 
@@ -36,7 +36,7 @@ Including the single-test syntax is particularly valuable. Agents running verifi
 
 ### Critical code patterns
 
-Document conventions that differ from defaults or common assumptions—the surprising, not everything:
+Document conventions that differ from defaults or common assumptions the surprising, not everything:
 
 ```markdown
 # Code patterns
@@ -89,10 +89,10 @@ As Boris Cherny notes: "If Claude has that feedback loop, it will 2-3x the quali
 
 ## What to exclude
 
-- **Linter-enforceable rules** — Never send an agent to do a linter's job. Write "Run `npm run lint:fix` after changes" instead of cataloging formatting rules.
-- **Code snippets** — Embedding actual code creates maintenance burden. When code changes, the CLAUDE.md snippet becomes stale guidance.
-- **API documentation** — Large documentation dumps overwhelm context. If the agent needs reference material, it can retrieve it through navigation tools.
-- **Task-specific instructions** — Instructions for certain types of work shouldn't consume permanent token budget. Create separate files and reference them.
+- **Linter-enforceable rules**   Never send an agent to do a linter's job. Write "Run `npm run lint:fix` after changes" instead of cataloging formatting rules.
+- **Code snippets**   Embedding actual code creates maintenance burden. When code changes, the CLAUDE.md snippet becomes stale guidance.
+- **API documentation**   Large documentation dumps overwhelm context. If the agent needs reference material, it can retrieve it through navigation tools.
+- **Task-specific instructions**   Instructions for certain types of work shouldn't consume permanent token budget. Create separate files and reference them.
 
 ### Progressive disclosure pattern
 
@@ -180,6 +180,6 @@ CLAUDE.md is not write-once documentation. When an agent makes a mistake repeate
 Periodically audit the file:
 - Are instructions being followed?
 - Remove guidance that no longer applies
-- Remove instructions agents consistently ignore despite clear wording—the latter suggests the instruction may be too vague
+- Remove instructions agents consistently ignore despite clear wording the latter suggests the instruction may be too vague
 
 A well-crafted CLAUDE.md transforms every agent session, providing curated context that reflects accumulated team knowledge rather than starting with generic knowledge and discovering conventions through trial and error.

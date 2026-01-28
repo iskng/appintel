@@ -53,7 +53,7 @@ Agents cannot follow unlimited instructions. Research shows that frontier models
 
 Different model types degrade differently:
 - **Reasoning models** maintain near-perfect performance until a critical threshold, then show rising variance
-- **Standard models** exhibit linear decay—each additional instruction slightly reduces adherence to all instructions
+- **Standard models** exhibit linear decay each additional instruction slightly reduces adherence to all instructions
 - **Older models** collapse exponentially, dropping from reasonable accuracy to near-random behavior
 
 Claude Code's system prompt already contains approximately 50 instructions. This leaves roughly 100-150 instructions of reliable capacity for CLAUDE.md content.
@@ -75,7 +75,7 @@ Every token in CLAUDE.md consumes context budget on every interaction:
 
 When context approaches capacity and Claude Code triggers auto-compaction, CLAUDE.md content survives while conversation history gets summarized. Bloated CLAUDE.md files continue consuming capacity even after compaction reduces everything else.
 
-Practitioners recommend keeping CLAUDE.md under 300 lines, with 60 lines or fewer as an optimal target. Boris Cherny maintains a team CLAUDE.md of approximately 2,500 tokens—brief enough to stay effective while comprehensive enough to encode team conventions.
+Practitioners recommend keeping CLAUDE.md under 300 lines, with 60 lines or fewer as an optimal target. Boris Cherny maintains a team CLAUDE.md of approximately 2,500 tokens brief enough to stay effective while comprehensive enough to encode team conventions.
 
 ## The import mechanism
 
@@ -118,7 +118,7 @@ Where managed-settings.json enforces hard security boundaries, enterprise CLAUDE
 
 Two commands help verify memory configuration:
 
-- `/memory` — displays all loaded memory files and allows editing them directly
-- `/context` — shows current token usage breakdown, including how much CLAUDE.md content contributes
+- `/memory`   displays all loaded memory files and allows editing them directly
+- `/context`   shows current token usage breakdown, including how much CLAUDE.md content contributes
 
 When instructions appear to be ignored, these commands reveal common issues: a file in an unexpected location not loading, imports failing silently, or memory content consuming more tokens than expected.

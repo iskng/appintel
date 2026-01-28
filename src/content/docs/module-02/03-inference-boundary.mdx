@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Given what agents can see, what can they reliably figure out on their own—and what requires explicit documentation?
+Given what agents can see, what can they reliably figure out on their own and what requires explicit documentation?
 
 Too little context leads to incorrect assumptions. Too much dilutes signal. The distinction matters.
 
@@ -15,9 +15,9 @@ Too little context leads to incorrect assumptions. Too much dilutes signal. The 
 
 Agents excel at extracting information that's directly visible in code:
 
-- **Dependencies** — Framework versions, testing libraries, build tools. Reading `package.json` or `requirements.txt` tells them everything they need.
-- **Code patterns** — Import conventions, async styles, error handling approaches, naming conventions. Agents mirror what they see.
-- **Test structure** — Frameworks, assertion styles, mocking patterns. Well-written tests teach quality standards implicitly.
+- **Dependencies**   Framework versions, testing libraries, build tools. Reading `package.json` or `requirements.txt` tells them everything they need.
+- **Code patterns**   Import conventions, async styles, error handling approaches, naming conventions. Agents mirror what they see.
+- **Test structure**   Frameworks, assertion styles, mocking patterns. Well-written tests teach quality standards implicitly.
 
 These capabilities require no documentation. If it's in the code, agents will find it.
 
@@ -31,17 +31,17 @@ A 2025 industry survey found that 65% of developers report AI missing relevant c
 
 Consider four scenarios where code tells an incomplete story:
 
-**The $10,000 rule.** Your checkout has special handling for large orders—approval workflows, fraud checks, different processors. The code shows conditional logic at a threshold. It doesn't explain the regulatory requirements, fraud patterns, or why this specific number. Without documentation, an agent might "simplify" this away.
+**The $10,000 rule.** Your checkout has special handling for large orders approval workflows, fraud checks, different processors. The code shows conditional logic at a threshold. It doesn't explain the regulatory requirements, fraud patterns, or why this specific number. Without documentation, an agent might "simplify" this away.
 
 **The forbidden library.** The team tried `fast-json-parser` in 2023. Memory leaks under load. Everyone uses `json-stream` now. The code shows current imports. It doesn't show the incident, the decision, or the reasoning. An agent optimizing for performance might recommend the forbidden option.
 
 **The API that lies.** The payment sandbox returns 200 OK for everything. Production rejects malformed requests with cryptic errors. The code shows robust error handling. It doesn't explain which edge cases came from production incidents.
 
-**The security gate.** Auth changes require security team sign-off before merge. Not enforced by CI—it's team process. The code shows module structure. It doesn't indicate review triggers or approval flow.
+**The security gate.** Auth changes require security team sign-off before merge. Not enforced by CI it's team process. The code shows module structure. It doesn't indicate review triggers or approval flow.
 
 ## The new hire mental model
 
-Every agent session starts fresh—like a new hire who read all the onboarding docs but has zero institutional memory.
+Every agent session starts fresh like a new hire who read all the onboarding docs but has zero institutional memory.
 
 | What this hire knows | What this hire lacks |
 |---------------------|---------------------|
@@ -52,7 +52,7 @@ Every agent session starts fresh—like a new hire who read all the onboarding d
 | Framework idioms and best practices | What approaches were tried and failed |
 
 <Aside type="tip">
-Unlike humans who accumulate knowledge over time, agents reset to baseline each session. A mistake corrected Monday will recur Wednesday—unless you add it to CLAUDE.md.
+Unlike humans who accumulate knowledge over time, agents reset to baseline each session. A mistake corrected Monday will recur Wednesday unless you add it to CLAUDE.md.
 </Aside>
 
 ## What requires explicit documentation
@@ -72,4 +72,4 @@ Four categories consistently fall outside the inference boundary:
 
 **Document at the point of confusion.** When an agent makes an incorrect assumption, the immediate fix is correction. The durable fix is adding that knowledge to CLAUDE.md so it never happens again.
 
-**Focus on the delta.** Standard programming practices don't need explanation—`async/await` works the same everywhere. Document what's specific to *this* project: the business rules, the history, the team conventions that differ from defaults.
+**Focus on the delta.** Standard programming practices don't need explanation `async/await` works the same everywhere. Document what's specific to *this* project: the business rules, the history, the team conventions that differ from defaults.

@@ -76,9 +76,9 @@ Record any hesitation, incorrect assumptions, or need for clarification. These g
 
 Use the WHAT/WHY/HOW framework:
 
-- **Gather the WHAT** — Check package.json and tsconfig.json for tech stack, key dependencies, and available commands.
-- **Understand the WHY** — Why is the index stored in a specific format? Why are there multiple index types?
-- **Document the HOW** — How does someone build, test, and verify changes?
+- **Gather the WHAT**   Check package.json and tsconfig.json for tech stack, key dependencies, and available commands.
+- **Understand the WHY**   Why is the index stored in a specific format? Why are there multiple index types?
+- **Document the HOW**   How does someone build, test, and verify changes?
 
 ### Starting template
 
@@ -167,9 +167,9 @@ Compare: Does the agent follow the patterns you documented? Does it know how to 
 <Aside type="tip">
 Advanced patterns to explore:
 
-**Path-specific rules** — Create `.claude/rules/api.md` with specialized guidance for the `src/` directory using YAML frontmatter with the `paths:` field.
+**Path-specific rules**   Create `.claude/rules/api.md` with specialized guidance for the `src/` directory using YAML frontmatter with the `paths:` field.
 
-**Import mechanism** — Move the architecture section to a separate `docs/architecture.md` file and reference it from CLAUDE.md using `@docs/architecture.md` syntax.
+**Import mechanism**   Move the architecture section to a separate `docs/architecture.md` file and reference it from CLAUDE.md using `@docs/architecture.md` syntax.
 
-**Verification loop** — Add a custom slash command in `.claude/commands/verify.md` that runs the full verification sequence. Test invoking it with `/project:verify`.
+**Verification loop**   Add a custom slash command in `.claude/commands/verify.md` that runs the full verification sequence. Test invoking it with `/project:verify`.
 </Aside>

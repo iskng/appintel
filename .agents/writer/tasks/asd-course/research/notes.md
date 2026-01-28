@@ -402,7 +402,7 @@ Creator of Claude Code revealed his workflow emphasizing:
 - Complex tasks requiring deep domain knowledge
 - Problem framing, breaking work into meaningful units
 - Setting success criteria and constraints
-- Professional developers "do not vibe code—they carefully control agents through planning and supervision"
+- Professional developers "do not vibe code they carefully control agents through planning and supervision"
 - Source: [arXiv - Professional Developers Study](https://arxiv.org/abs/2512.14012)
 
 ### How Code Review, Testing, and Debugging Change
@@ -573,7 +573,7 @@ Creator of Claude Code revealed his workflow emphasizing:
 - Performance degrades substantially as models approach context limits
 - Avoid using final 20% of context for complex tasks
 - Quality notably declines for memory-intensive operations
-- "That 'free' context space isn't wasted—it's where reasoning happens"
+- "That 'free' context space isn't wasted it's where reasoning happens"
 - Source: [Data Studios - Claude Context Window](https://www.datastudios.org/post/claude-context-window-token-limits-memory-policy-and-2025-rules)
 
 **Auto-Compaction:**
@@ -1211,3 +1211,567 @@ Creator of Claude Code revealed his workflow emphasizing:
 - [2026-01] Flat, predictable directory structures perform better than deeply nested; 3-5 levels optimal (source: propelcode.ai, dev.to monorepo guide)
 - [2026-01] Self-contained configs in monorepos preferred; overly interdependent configs force agents to trace multiple files (source: dev.to valuecodes)
 - [2026-01] Monorepos provide complete contextual visibility for AI; teams report 60% build time reduction, 40% productivity increase (source: augmentcode.com)
+- [2026-01] MODULE 3 PAGE 10 - Prompt Anatomy research:
+- [2026-01] Context-instruction pattern: provide context before directive since LLMs process sequentially (source: learnprompting.org, anthropic.com/engineering)
+- [2026-01] Under-specification causes 22.6% lower accuracy; 2x more likely to regress on model updates (source: arxiv.org/html/2505.13360v1)
+- [2026-01] Ambiguous descriptions: 25-30% Pass@1 reduction; contradictory descriptions: up to 40% reduction (source: arxiv.org/html/2507.20439)
+- [2026-01] COSTAR framework: Context, Objective, Style, Tone, Audience, Response format (source: lakera.ai/blog/prompt-engineering-guide)
+- [2026-01] Model comprehension drops ~12% per 100 words beyond 500-word threshold (source: dev.to/superorange0707)
+- [2026-01] Prompt structure can vary code translation performance by up to 40% (source: arxiv.org/abs/2411.10541)
+- [2026-01] Detailed prompts reduce back-and-forth refinements by 68% for straightforward tasks (source: Microsoft Developer Tools research)
+- [2026-01] MODULE 3 PAGE 11 - Prompt Patterns research:
+- [2026-01] Explore-plan-code-verify: structured workflow with 4 phases; prevents "almost correct code syndrome" (source: anthropic.com/engineering)
+- [2026-01] PDCA study: structured approach used fewer tokens, better test coverage; unstructured used 80% tokens on troubleshooting (source: InfoQ articles/PDCA-AI-code-generation)
+- [2026-01] Test-as-specification: TiCoder user study showed 40% to 84% task correctness improvement (source: arxiv.org/html/arXiv:2404.10100)
+- [2026-01] TGen framework: test-driven prompts improved HumanEval from 82.3% to 90.8% (source: arxiv.org/html/2402.13521v2)
+- [2026-01] Chain-of-thought reduces logical errors up to 25%; few-shot outperforms zero-shot by 25-40% (source: nucamp.co/blog/ai-essentials)
+- [2026-01] Skeleton-of-Thought: 2x+ speed improvement on 8/12 models; 60% match/exceed traditional quality (source: github.com/imagination-research/sot)
+- [2026-01] Boris Cherny workflow: Plan Mode first, iterate plan, then auto-accept; "A good plan is really important!" (source: venturebeat.com)
+- [2026-01] "Right altitude" for specificity: specific enough to guide, flexible enough for heuristics (source: anthropic.com/engineering/effective-context-engineering)
+- [2026-01] MODULE 3 PAGE 12 - Prompt Anti-Patterns research:
+- [2026-01] "Prompt smells" defined: semantic/syntactic characteristics resulting from imprecise prompt engineering that undermine desirability, explainability, traceability (source: arxiv.org/html/2401.12611v1)
+- [2026-01] Three prompt smell categories: vagueness/ambiguity, overcomplexity, incoherent chain-of-thought (source: arxiv.org/html/2401.12611v1)
+- [2026-01] Pink elephant problem: negative instructions cause model to focus on prohibited concept via ironic process theory (source: eval.16x.engineer)
+- [2026-01] Token generation is positive selection - choosing next token by probability, not avoiding tokens (source: gadlet.com/posts/negative-prompting/)
+- [2026-01] LLMs perform worse with more "DO NOTs" in prompt (source: eval.16x.engineer)
+- [2026-01] First prompt study: 95%+ successful implementations occur on first attempt; iteration rarely rescues flawed prompts (source: arxiv.org/abs/2411.06774, ACM ISSTA 2025)
+- [2026-01] Reframe negative to positive: "Don't use markdown" → "Write as flowing prose paragraphs" (source: Anthropic Claude 4 Best Practices)
+- [2026-01] Overloaded prompt anti-pattern: multiple unrelated tasks in one request causes partial/incomplete results (source: EPAM single-responsibility agents)
+- [2026-01] GitHub Copilot docs recommend breaking complex tasks into smaller steps (source: github.blog/developer-skills/)
+- [2026-01] MODULE 4 PLANNING - Context Engineering Deep Dive research:
+- [2026-01] 99% of tokens in Claude 4 Sonnet usage are input tokens (accumulated trajectory), only 1% generated (source: philschmid.de/context-engineering-part-2)
+- [2026-01] Manus: typical complex task requires ~50 tool calls on average; each adds to context burden (source: manus.im/blog/Context-Engineering)
+- [2026-01] Performance decline begins at ~50% of max context; 11/12 models below 50% accuracy at 32k tokens (source: demiliani.com, NoLiMa benchmark)
+- [2026-01] "Context Rot" study: models don't use context uniformly; performance grows unreliable as input length grows, even with perfect retrieval (source: research.trychroma.com/context-rot)
+- [2026-01] The 70% rule: compact proactively at 70% capacity; don't wait for 95% auto-compact (source: mcpcat.io/guides/managing-claude-code-context/)
+- [2026-01] Boris Cherny throws away 10-20% of Claude Code sessions that end up nowhere (source: venturebeat.com)
+- [2026-01] Anthropic Sept 2025: context editing + memory tool = 39% agent performance improvement, 84% token reduction (source: anthropic.com/news/context-management)
+- [2026-01] Manus summarization: keep last 3 turns raw to preserve "rhythm"; summarize oldest 20 turns if context exceeds 128k (source: manus.im/blog/Context-Engineering)
+- [2026-01] Restorable compression: drop web content but preserve URLs; omit docs but keep paths - shrinks without permanent loss (source: manus.im)
+- [2026-01] Factory.ai finding: traditional metrics like ROUGE don't capture whether agent can continue working effectively after compression (source: factory.ai/news/evaluating-compression)
+- [2026-01] Thread fold technique: ask agent to summarize for handoff; reduces context transfer from 10k+ to <2k tokens (source: various practitioner blogs)
+- [2026-01] Claude Code auto-compact: documented at 95% capacity, but observed behavior at 75% (leaving 25% for reasoning) (source: github.com/anthropics/claude-code/issues, HyperDev)
+- [2026-01] Bug reports: auto-compact sometimes triggers at 8-12% remaining "instead of 95%+" causing constant interruptions (source: GitHub issues #18705)
+- [2026-01] What survives compression: recent tool calls, explicit decisions, current file, error messages (if <50 lines verbatim)
+- [2026-01] What gets lost in compression: file paths (low-entropy), nuanced conditional rules, early-stated information, implicit connections (source: factory.ai/news/evaluating-compression)
+- [2026-01] Codex GPT-5.1-Max: first model "natively trained to operate across multiple context windows through compaction" (source: openai.com/index/gpt-5-1-codex-max/)
+- [2026-01] Cursor 2.0: up to 8 agents in parallel on single prompt; each in isolated codebase copy (source: cursor.com/blog/2-0)
+- [2026-01] Copilot CLI Jan 2026: /compact for manual compression, /context for token usage, --resume with TAB completion (source: github.blog/changelog/2026-01-14)
+- [2026-01] Aider repo map: sends concise map of git repo with key classes/functions; uses graph ranking for relevance; --map-tokens default 1K (source: aider.chat/docs/repomap.html)
+- [2026-01] CLAUDE.md hierarchy: ~/.claude/CLAUDE.md (global) → ./CLAUDE.md (project) → .claude/rules/*.md; loaded recursively (source: code.claude.com/docs/en/memory)
+- [2026-01] File system as ultimate context: unlimited size, persistent, directly operable by agent (source: manus.im)
+- [2026-01] Scratchpad best practice: add 1-2k token scratchpad; summarize each turn; rotate as conversation grows (source: medium.com/@deolesopan)
+- [2026-01] Multi-agent scratchpad: give Claude instances separate working scratchpads; tell them which to write/read (source: anthropic.com/engineering/claude-code-best-practices)
+- [2026-01] todo.ai philosophy: agents tracking tasks internally creates closed system lost after restart; external todo is permanent record (source: github.com/fxstein/todo.ai)
+- [2026-01] AGENTS.md adoption: 60k+ repos; projects with detailed AGENTS.md average 35-55% fewer agent-generated bugs (source: agents.md, infoq.com)
+- [2026-01] Claude Diary plugin: /reflect command analyzes entries and generates CLAUDE.md updates; strengthens weak rules (source: rlancemartin.github.io/2025/12/01/claude_diary/)
+- [2026-01] Plan Mode: Shift+Tab twice; read-only tools only (Read, LS, Glob, Grep, Task, TodoRead/Write, WebFetch/Search) (source: lucumr.pocoo.org/2025/12/17/what-is-plan-mode/)
+- [2026-01] Explore-plan-code-commit: explicitly ask Claude NOT to code initially to prevent premature implementations (source: anthropic.com/engineering/claude-code-best-practices)
+- [2026-01] Small iteration strategy: "Plan what you will do in next 30 minutes or less" for Plan Mode effectiveness
+- [2026-01] Boris Cherny verification: "Give Claude a way to verify its work" = 2-3x quality improvement; uses browser tools, test runners (source: venturebeat.com)
+- [2026-01] TDD with agents: "Everything that makes TDD a slog for humans makes it perfect for AI - clear, measurable, binary goals" (source: latent.space/p/anita-tdd)
+- [2026-01] TGen framework: test-driven prompts improved HumanEval from 82.3% to 90.8% (source: arxiv.org/html/2402.13521v2)
+- [2026-01] PDCA framework: task-level planning produces atomic commits; red-green test cycles catch issues early; validation checkpoints (source: infoq.com/articles/PDCA-AI-code-generation/)
+- [2026-01] Generator-Critic pattern: one agent generates, second reviews; loop until review passes (source: developers.googleblog.com/multi-agent-patterns)
+- [2026-01] Checkpointing: every user prompt creates checkpoint automatically; persists across sessions; auto-cleanup after 30 days (source: code.claude.com/docs/en/checkpointing)
+- [2026-01] Rewind: Esc+Esc or /rewind; options for conversation-only, code-only, or both; Bash changes NOT tracked (source: claudelog.com/mechanics/rewind/)
+- [2026-01] "Don't correct, restart": asking agent to undo and retry consumes more context with incorrect reasoning; better to revert all and start fresh (source: arguingwithalgorithms.com)
+- [2026-01] Parallel sessions: Boris runs 5 Claudes in terminal tabs numbered 1-5, plus 5-10 on claude.ai (source: venturebeat.com)
+- [2026-01] Optimal parallel count: 3-5 agents usually beats 8-10; beyond that merge complexity eats gains (source: simonwillison.net)
+- [2026-01] Git worktrees: share everything under hood with no duplicate objects; parallel views into same codebase (source: simonwillison.net)
+- [2026-01] Context debugging: agent forgetting instructions, losing consistency, repeating mistakes = symptoms of context issues (source: ttoss.dev/blog)
+- [2026-01] Multi-file refactoring: tools with cross-file consistency show 89% accuracy vs 62% for file-isolated tools (source: augmentcode.com)
+- [2026-01] Reset at 85% context; compact at 70-85%; continue below 70% (source: deepwiki.com/FlorianBruniaux/claude-code-ultimate-guide)
+- [2026-01] "Corollary of Compounding Contextual Error": each interaction without resolution decreases success likelihood (source: deepwiki.com)
+- [2026-01] Sessions > 15-20 messages benefit from reset regardless of token utilization (source: gigamind.dev/blog/ai-code-degradation)
+- [2026-01] Session logs reduced debugging time 40%; context libraries decreased redesign incidents 70% (source: mcpcat.io)
+- [2026-01] Factory.ai "Anchored Iterative Summarization" outperforms regenerating summaries (4.04 vs 3.43 accuracy) (source: factory.ai/news/evaluating-compression)
+- [2026-01] Tiered compression: input guard, placeholder compression (~30% reduction), session handoff (~100k to ~500 tokens) (source: hadijaveed.me)
+- [2026-01] AgentFold context folding: 92% token reduction (91k to ~7k after 100 turns); granular condensation + deep consolidation (source: arxiv.org/html/2510.24699v1)
+- [2026-01] Amp replaced /compact with /handoff: new thread with packaged context + explicit goal (source: tessl.io/blog)
+- [2026-01] JetBrains: observation masking with 10-turn window achieved 2.6% higher solve rates, 52% lower cost vs unmanaged (source: blog.jetbrains.com/research/2025/12)
+- [2026-01] Session handoff compression: 100k tokens → ~500 tokens of pure signal with structured format (source: hadijaveed.me)
+- [2026-01] MODULE 4 PAGE 4 - Context Window Mechanics research:
+- [2026-01] RULER benchmark (NVIDIA): half of models claiming 32k+ cannot maintain performance at that length (source: arxiv.org/abs/2404.06654)
+- [2026-01] NoLiMa: at 32k tokens, 11/12 models dropped below 50% of short-context baseline; GPT-4o from 99.3% to 69.7% (source: arxiv.org/abs/2502.05167)
+- [2026-01] Effective context typically 30-60% of stated maximum; Llama 3.1 70B: 64k effective vs 128k stated (source: arxiv.org/html/2410.18745v1)
+- [2026-01] Quadratic attention: doubling context = 4x cost; 100k vs 8k context = ~156x cost increase (source: IBM Research)
+- [2026-01] Training position distribution: indices ≤1024 = 80%+ of training; ≥1536 = <5% (source: arxiv effective context study)
+- [2026-01] Amazon Science: 30k whitespace tokens alone caused 7-48% performance drops depending on model/task (source: arxiv.org/html/2510.05381v1)
+- [2026-01] Claude 4.5 context awareness: native token budget tracking in system warnings (source: platform.claude.com/docs)
+- [2026-01] MODULE 4 PAGE 5 - Lost-in-the-Middle research:
+- [2026-01] Liu et al. "Lost in the Middle" paper: Stanford/Meta, arXiv July 2023, TACL 2024; primacy/recency bias in LLMs (source: arxiv.org/abs/2307.03172)
+- [2026-01] GPT-3.5-Turbo with 20-30 docs: >20% perf drop when answer in middle; sometimes worse than closed-book baseline (source: Liu et al.)
+- [2026-01] Primacy effect appeared in 73/104 instances (70%) across models and tasks (source: arxiv.org/html/2406.15981v1)
+- [2026-01] Chroma 2025: models performed BETTER on shuffled docs than logically structured ones (shuffling avoids predictable middle) (source: research.trychroma.com/context-rot)
+- [2026-01] RoPE dimension inefficiency: masking first 16 dimensions slightly increases performance; masking last causes degradation (source: arxiv.org/html/2502.11276v1)
+- [2026-01] RoPE++ (Dec 2025): reincorporates imaginary component; improves long-context on RULER/BABILong (source: arxiv.org/html/2512.07525v1)
+- [2026-01] Claude docs: place long docs at TOP, query at BOTTOM; up to 30% improvement for complex multi-doc inputs (source: platform.claude.com/docs)
+- [2026-01] Claude Code 1M context: Aug 2025, Sonnet 4/4.5 only, beta header `context-1m-2025-08-07`, 2x input pricing (source: anthropic.com/news/1m-context)
+- [2026-01] Claude 4.5 context awareness: receives budget tags and token usage warnings after tool calls (source: platform.claude.com/docs/en/build-with-claude/context-windows)
+- [2026-01] Codex context: 272k input + 128k output = 400k total budget (source: github.com/openai/codex/issues/4728)
+- [2026-01] Codex GPT-5.2 (Dec 2025): native compaction training, 24+ hour tasks, handoff summaries (source: openai.com/index/introducing-gpt-5-2-codex/)
+- [2026-01] Cursor dynamic context discovery (Jan 2026): 46.9% token reduction, writes large outputs to files (source: infoq.com/news/2026/01/cursor-dynamic-context-discovery/)
+- [2026-01] Cursor worktrees: max 20 per workspace, auto-cleanup at 6 hours (source: cursor.com/docs/configuration/worktrees)
+- [2026-01] Copilot memory (Jan 2026): cross-agent memory with just-in-time validation, 7% PR merge rate increase (source: github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/)
+- [2026-01] Aider repo map: tree-sitter AST parsing + PageRank ranking, ~1k token default (source: aider.chat/docs/repomap.html)
+- [2026-01] Claude Code scratchpad directory: session-specific, isolated from project, no permission prompts (source: github.com/Piebald-AI/claude-code-system-prompts)
+- [2026-01] Multi-agent scratchpad pattern: separate write files, shared read files for coordination (source: anthropic.com/engineering/claude-code-best-practices)
+- [2026-01] Todo.ai framework: AI-native task tracking using TODO.md, avoids GitHub Issues API overhead (source: github.com/fxstein/todo.ai)
+- [2026-01] MCP Scratchpad Server exists for Claude Code sub-agent context sharing (source: github.com/pc035860/scratchpad-mcp)
+- [2026-01] "Markdown is working memory on disk" - context window as RAM, filesystem as disk metaphor (source: github.com/OthmanAdi/planning-with-files)
+- [2026-01] MODULE 5 PLANNING - Output Validation and Iteration research:
+- [2026-01] AI code produces 10.83 issues/PR vs 6.45 human = 1.7x more issues (source: coderabbit.ai/blog/state-of-ai-vs-human-code-generation-report)
+- [2026-01] 45% of AI-generated code contains security flaws (source: veracode.com/blog/genai-code-security-report/)
+- [2026-01] Security failures by type: XSS 86%, log injection 88%, SQL injection 20% (source: veracode.com/blog/ai-generated-code-security-risks/)
+- [2026-01] Java highest security failure rate at 72%; AI code 2.74x more XSS, 1.91x insecure object refs (source: CodeRabbit report)
+- [2026-01] Logic errors 1.75x, maintainability 1.64x, security 1.57x, performance 1.42x in AI vs human code (source: CodeRabbit)
+- [2026-01] Code readability issues 3x more common; excessive I/O 8x more common in AI PRs (source: helpnetsecurity.com/2025/12/23/)
+- [2026-01] Package hallucination rate: commercial 5.2%, open source 21.7%, CodeLlama >33%, GPT-4 Turbo 3.59% (source: theregister.com/2025/04/12/)
+- [2026-01] 58% of hallucinated package names reappear across multiple runs; "slopsquatting" attack vector (source: trendmicro.com)
+- [2026-01] Seven error categories: conditional, garbage code, math/logic, formatting, operation order, API misuse, index off-by-one (source: arxiv.org/html/2411.01414v1)
+- [2026-01] METR study: developers predicted 24% time savings, actual 19% SLOWER with AI tools (source: metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)
+- [2026-01] Only 3% "highly trust" AI code; 46% don't fully trust; 33% say they trust (source: index.dev/blog/developer-productivity-statistics-with-ai-tools)
+- [2026-01] Claude Opus 4.5: 56% secure without prompting, 69% with security guidance (source: qodo.ai/reports/state-of-ai-code-quality/)
+- [2026-01] GitClear: code churn doubled 2021-2024; 4x code cloning with AI (source: gitclear.com/ai_assistant_code_quality_2025_research)
+- [2026-01] Cortex report: PRs/author +20%, incidents/PR +23.5%, change failure +30% (source: theregister.com/2025/12/17/ai_code_bugs/)
+- [2026-01] "Fix loop of death": agents stuck fixing one bug by creating three more (source: forum.cursor.com/t/75608)
+- [2026-01] Simon Willison: "Hallucinations in code are the least harmful... run it and hallucinated methods are instantly obvious" (source: simonwillison.net/2025/Mar/2/)
+- [2026-01] Boris Cherny: "Give Claude a way to verify its work... 2-3x quality improvement" (source: mckayjohns.substack.com)
+- [2026-01] Spotify verification: deterministic verifiers + LLM judge; agent self-corrects 50% when judge vetoes (source: engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3)
+- [2026-01] Confabulation vs hallucination: confabulation fills gaps with plausible but unfounded details; hallucination industry-standard term (source: integrative-psych.org)
+- [2026-01] Extended thinking triggers: "think", "think hard", "think harder", "ultrathink" (source: anthropic.com/engineering/claude-code-best-practices)
+- [2026-01] Two-approval rule for AI PRs: requires 2 human approvals given paradigm shift in authorship (source: anthropic.com/engineering/claude-code-best-practices)
+- [2026-01] 30% context rule: restart session when remaining context drops below 30% (source: getmaxim.ai/articles/context-window-management-strategies)
+- [2026-01] The 70/30 problem: AI gets 70% done fast, last 30% takes longer than writing it clean from start (source: cerbos.dev/blog/productivity-paradox-of-ai-coding-assistants)
+- [2026-01] MODULE 5 PAGE 2 - Common Quality Issues research:
+- [2026-01] AI generates "surface-level correctness": looks right, compiles, but skips control-flow protections (source: coderabbit.ai/blog/state-of-ai-vs-human-code-generation-report)
+- [2026-01] Copilot-active repos: 40% higher secret leak incidence vs average repos (source: apiiro.com/blog/ai-generated-code-security/)
+- [2026-01] 11,908 live secrets in Common Crawl LLM training data; one API key appeared 57,029 times (source: trufflesecurity.com/blog)
+- [2026-01] Code duplication 4x increase during AI adoption; 5+ line duplicates increased 8x in 2024 (source: gitclear.com/ai_assistant_code_quality_2025_research)
+- [2026-01] Refactoring dropped from 24.1% (2020) to 9.5% (2024); AI excels at adding code, rarely refactors (source: gitclear.com)
+- [2026-01] Junior devs (<2yr): lowest quality improvements (51.9%) but highest confidence shipping without review (60.2%) (source: qodo.ai/reports)
+- [2026-01] Senior devs (10+yr): highest quality benefits (68.2%) but most cautious - only 25.8% confident shipping without review (source: qodo.ai/reports)
+- [2026-01] MODULE 5 PAGE 5 - Categories of Agent Errors research:
+- [2026-01] ICSE 2025: 13 semantic characteristics in 7 categories, 14 syntactic characteristics across 558 incorrect solutions (source: arxiv.org/html/2406.08731)
+- [2026-01] Misunderstanding dominates: 54.4% missing corner cases HumanEval+; 69.1% residual logic misunderstanding APPS+ (source: arxiv.org/html/2407.06153v1)
+- [2026-01] Over 70% failures in RTL code gen stem from misinterpreting specs, not syntax (source: arxiv.org/html/2407.06153v1)
+- [2026-01] Garbage code: 60% of outputs when prompts >150 words or solutions >12 lines (source: arxiv.org/html/2406.08731)
+- [2026-01] API misuse breakdown: intent 30.4%, confabulation 40.9%, missing params 3%, redundancy 5.3% in Python (source: arxiv.org/html/2503.22821v1)
+- [2026-01] 84.21% of incorrect code requires >50 edits to fix; 52.63% requires >200 edits (source: arxiv.org/html/2406.08731)
+- [2026-01] Six root causes: misleading spec, demo impact, edge oversight, misleading signature, positional sensitivity, trained knowledge errors (source: arxiv.org/html/2411.01414v1)
+- [2026-01] Index errors: 15 instances HumanEval+ regular, 56 instances LiveCodeBench regular; 2x failure on edge inputs (source: arxiv.org/html/2411.01414v1)
+- [2026-01] Smaller models (InCoder/CodeGen): 7-25% meaningless snippets; GPT-4: 0% meaningless but more constant/arithmetic errors (source: arxiv.org/html/2406.08731)
+- [2026-01] Cross-language confusion: Python split() vs Java split() - agent assumes regex support from wrong language (source: arxiv.org/html/2503.22821v1)
+- [2026-01] Session degradation: responses slow, file re-reading, questions about established constraints, frequent compaction (source: 0xhagen.medium.com)
+- [2026-01] Claude Code freezes: UI shows 0 tokens, 5+ minutes stuck, requires session restart (source: GitHub issues #16590, #13224, #8658)
+- [2026-01] Codex degradation: "Stream disconnected before completion" even with context remaining (source: OpenAI Community Forum)
+- [2026-01] Cursor infinite loop: executes same terminal command repeatedly without recognition (source: forum.cursor.com)
+- [2026-01] AI code quality: unused constructs, hardcoded debugging, dead code more common than human code (source: IEEE Spectrum)
+- [2026-01] 70% problem (Addy Osmani): AI gets 70% of code rapidly but remaining 30% (edge cases, security, integration) takes as long as ever (source: addyo.substack.com)
+- [2026-01] MODULE 5 PAGE 9 - Effective Feedback Patterns research:
+- [2026-01] Microsoft DevTools: explicit specifications reduced back-and-forth refinements by 68% (source: graphite.com/guides/better-prompts-ai-code)
+- [2026-01] Qodo 2025: 81% quality improvement with AI review vs 55% without (source: qodo.ai/reports/state-of-ai-code-quality/)
+- [2026-01] Few-shot prompting: 15-40% accuracy improvement vs zero-shot (source: promptingguide.ai/techniques/fewshot)
+- [2026-01] Constraint-based feedback outperforms explanation-heavy feedback for corrections (source: augmentcode.com/blog/how-to-build-your-agent-11-prompting-techniques)
+- [2026-01] CLAUDE.md mistake memory pattern: document errors → commit to git → agent reads next session → error prevented (source: brandoncasci.com)
+- [2026-01] Technical debt to correct AI errors: 5.6-9.1 minutes per instance (source: metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)
+- [2026-01] Self-correction performance: 49% to 92% task success with iterative feedback loops (source: dev.to/louis-sanna/self-correcting-ai-agents)
+- [2026-01] Batch corrections: multiple independent issues in single message reduces iteration round trips (source: anthropic.com/engineering/claude-code-best-practices)
+- [2026-01] MODULE 5 PAGE 10 - Showing vs Telling research:
+- [2026-01] DevGPT study: "question" pattern avg 11.16 prompts, "recipe" pattern avg 7.07 prompts (37% fewer iterations) (source: arxiv.org/html/2506.01604v1)
+- [2026-01] Self-Refine framework: GPT-4 improved code optimization 8.7 units, readability 13.9 units via self-critique (source: learnprompting.org/docs/advanced/self_criticism/self_refine)
+- [2026-01] DeepSeek R1: few-shot prompting degrades performance in advanced reasoning models (source: arxiv.org/abs/2412.02906)
+- [2026-01] Claude Code docs: "Look at how existing widgets are implemented... HotDogWidget.php is a good example" pattern reference approach (source: anthropic.com/engineering/claude-code-best-practices)
+- [2026-01] Trust calibration research: 84% use AI tools but only 33% trust accuracy (down from 43%), 3% high trust, 46% distrust (source: Stack Overflow 2025)
+- [2026-01] METR study: 39 percentage-point perception gap; devs predicted 24% faster, actually 19% slower (source: metr.org)
+- [2026-01] Automation bias: Stanford 2024 found AI-assisted devs introduced MORE security vulns (SQL injection, weak validation) (source: Stanford research)
+- [2026-01] Expertise paradox: Experts under-rely on AI (dermatology study), novices over-rely; neither calibrates well (source: multiple 2024-25 studies)
+- [2026-01] 66% of devs spend more time fixing "almost-right" AI code than they save; #1 frustration (45% cite) (source: Stack Overflow 2025)
+- [2026-01] 75% would still ask humans "when I dont trust AIs answers" - appropriate calibration emerging (source: FAccT 2024)
+- [2026-01] MODULE 6 - Git Workflows for ASD research:
+- [2026-01] AI code churn 41% higher than human code; overall churn doubled 2021-2024 (source: gitclear.com/ai_assistant_code_quality_2025_research)
+- [2026-01] Git worktrees: share .git directory, separate working dirs, lightweight vs clones (source: git-scm.com/docs/git-worktree)
+- [2026-01] Worktrees enable parallel agents: isolation prevents file clobbing, context pollution, build conflicts (source: medium.com/@mabd.dev/git-worktrees)
+- [2026-01] incident.io: cost diff $0.10→$0.40 negligible vs 20 minutes saved with parallel agents (source: incident.io/blog/shipping-faster-with-claude-code-and-git-worktrees)
+- [2026-01] Claude Code auto-adds Co-authored-by: Claude <noreply@anthropic.com>; configurable via includeCoAuthoredBy (source: deployhq.com/blog/git-with-claude-code)
+- [2026-01] AI attribution study: 95.2% commits show AI usage, 29.5% explicit disclosure; Claude 80.5% vs Copilot 9% (source: arxiv.org/html/2512.00867v1)
+- [2026-01] Proposed AI-assistant: trailer format as alternative to Co-authored-by abuse (source: bence.ferdinandy.com/2025/12/29/dont-abuse-co-authored-by)
+- [2026-01] AI merge conflict resolution cuts discovery time up to 70% (source: arcadsoftware.com/ai-merge-conflicts)
+- [2026-01] EU AI Act enforcement August 2026; ISO 42001 de facto AI governance certification (source: introl.com/blog/compliance-frameworks-ai)
+- [2026-01] US: purely AI code not copyrightable (human authorship required); UK CDPA: computer-generated works protected (source: copyright.gov/ai, cooley.com)
+- [2026-01] 63% enterprises limit AI data input, 61% limit employee access, 27% banned GenAI (source: metomic.io)
+- [2026-01] Fortune 500 adoption: 70% use Microsoft 365 Copilot, 90% Fortune 100 use GitHub Copilot (source: Microsoft Blog Nov 2024)
+- [2026-01] 25% of Google code now AI-assisted (source: thenewstack.io/agentic-cli-era)
+- [2026-01] Worktree tools: Claude Squad (tmux), Crystal (desktop), CCManager (CLI), Container Use (Dagger MCP) (source: github.com repos)
+- [2026-01] Cursor 2.0: up to 8 parallel agents with automatic worktree isolation (source: cursor.com/docs/agent/modes)
+- [2026-01] GitKraken AI commit cleanup: suggests reorganized commit structures with readable messages (source: gitkraken.com/blog/gitkraken-desktop-11-3)
+- [2026-01] Conventional Commits: 50/72 rule (50 char summary, 72 char body wrap) (source: conventionalcommits.org)
+- [2026-01] NIST AI 600-1 (July 2024): 12 generative AI risks mapped to SOC 2 TSCs (source: trycomp.ai/soc-2-for-ai-companies)
+- [2026-01] GitHub Copilot Copyright Commitment: indemnification for qualifying business customers (source: github.com/customer-terms)
+
+- [2026-01] METR July 2025 study: 16 experienced devs, 246 tasks - AI tools made them 19% slower; predicted 24% faster, believed 20% faster (source: metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)
+- [2026-01] Jellyfish 2025: teams with extensive AI use create 98% more PRs per developer; 47% more PRs touched per day (source: jellyfish.co/blog/2025-ai-metrics-in-review/)
+- [2026-01] Pullflow 2025: code review agent adoption grew from 14.8% (Jan) to 51.4% (Oct 2025) (source: pullflow.com/state-of-ai-code-review-2025)
+- [2026-01] Monthly GitHub pushes passed 82 million, merged PRs hit 43 million in 2025 (source: secondtalent.com)
+- [2026-01] MergeBERT (Microsoft Research): 64-69% resolution accuracy, 82.4% precision when confident; 46% of suggestions judged unacceptable by developers (source: microsoft.com/research/publication/mergebert)
+- [2026-01] GitKraken Desktop 11.2 (June 2025): Auto-resolve with AI for merge conflicts, includes confidence levels and explanations (source: gitkraken.com/blog/gitkraken-desktop-11-2)
+- [2026-01] VS Code 1.105 (Oct 2025): AI merge resolution via agentic flow, receives merge base as context (source: code.visualstudio.com/docs/sourcecontrol/merge-conflicts)
+- [2026-01] 16% of merge conflicts require information not present in conflicting files (source: MergeBERT research)
+- [2026-01] AI Attribution Paradox study (Nov 2025): 14,300 commits across 7,393 repos; Claude 80.5% vs Copilot 9% explicit attribution (source: arxiv.org/abs/2512.00867)
+- [2026-01] Proposed AI-assistant trailer format: "AI-assistant: Claude Code v1.0 (Claude Sonnet 4.5)" to avoid Co-authored-by misuse (source: bence.ferdinandy.com)
+- [2026-01] Linux kernel RFC: AI cannot use Signed-off-by (DCO issue); use Co-developed-by instead (source: Phoronix)
+- [2026-01] US Copyright Office: prompts alone insufficient for authorship; human creative input required (source: copyright.gov/ai)
+- [2026-01] IBM AI Attribution Toolkit: questionnaire-based three-tier system (source: aiattribution.github.io)
+
+### Module 7: Security, IP, and Compliance (researched 2026-01-25)
+
+#### Data Handling
+
+- Claude Code transmits: files explicitly read, conversation history, file names/structures; only read files sent (source: code.claude.com/docs/en/data-usage)
+- Codex local mode: sandbox with network disabled by default; cloud mode: isolated container with no internet during execution (source: developers.openai.com/codex/security/)
+- GitHub Copilot transmits: code snippets (discarded after suggestions), file content, neighboring files, telemetry (source: resources.github.com/learn/pathways/copilot/essentials/how-github-copilot-handles-data/)
+- Claude Code data retention: 30 days (Team/Enterprise/API), 5 years if opted-in, ZDR available (source: support.claude.com/en/articles/10440198)
+- API log retention reduced to 7 days from September 14, 2025 (source: code.claude.com/docs/en/data-usage)
+- GitHub Copilot: prompts retained 28 days (CLI/Mobile/Web), suggestions not retained for business (source: resources.github.com)
+
+#### IP and Legal
+
+- US Copyright Office: purely AI-generated content without sufficient human creative input not copyrightable (source: copyright.gov/ai/)
+- Zarya of the Dawn: Copyright Office revoked registration for AI-generated illustrations, retained for human text (source: copyright.gov/ai/)
+- UK Data (Use and Access) Act 2025: reports on AI copyright due March 18, 2026 (source: osborneclarke.com)
+- EU AI Act: entered force August 1, 2024; GPAI obligations from August 2025 (source: artificialintelligenceact.eu)
+- Anthropic $1.5B Bartz settlement: largest publicly reported copyright recovery (source: ropesgray.com)
+- USPTO November 2025 guidance: AI treated like any tool; human conception required; AI cannot be inventor (source: uspto.gov)
+- 70+ copyright infringement lawsuits filed against AI companies for training (source: copyrightalliance.org)
+
+#### Vendor Policies
+
+- Anthropic enterprise: indemnifies API customers from copyright claims; excludes customer prompts violating terms, willful misconduct, modifications (source: anthropic.com/news/expanded-legal-protections-api-improvements)
+- Microsoft Copilot Copyright Commitment: covers Business/Enterprise with required safety systems and mitigations (source: blogs.microsoft.com)
+- OpenAI: does NOT train on inputs/outputs from Team, Enterprise, or API by default; ZDR available (source: openai.com/enterprise-privacy/)
+- GitHub Copilot Business/Enterprise: telemetry controlled by org admin; no prompt telemetry collected (source: code.visualstudio.com/docs/copilot)
+
+#### Compliance Frameworks
+
+- SOC 2 Type II: baseline for enterprise AI tools; auditors examine prompt handling, IP tracking, AI-specific threats (source: augmentcode.com/guides)
+- ISO 42001 (Dec 2023): first international certifiable AI management system standard (source: iso.org/standard/42001)
+- EU AI Act timeline: Feb 2025 prohibited AI banned, Aug 2025 GPAI rules, Aug 2026 high-risk rules (source: artificialintelligenceact.eu)
+- EU AI Act penalties: €35M or 7% (prohibited), €15M or 3% (high-risk), €7.5M or 1% (false info) (source: digital-strategy.ec.europa.eu)
+- HIPAA: BAA mandatory for AI providers handling PHI; OpenAI API has BAA, consumer ChatGPT does not (source: openai.com/index/openai-for-healthcare/)
+- Only 28% of organizations have formal comprehensive AI policy (source: ISACA)
+- 80% of developers bypass security protocols when using AI coding tools (source: Snyk 2025)
+- 70% of organizations report 40%+ of code is AI-generated (source: Checkmarx 2025)
+
+#### Technical Configuration
+
+- Claude Code data exclusion: permissions.deny in .claude/settings.json for file patterns
+- Claude Code respects .gitignore by default; use CLAUDE.local.md (gitignored) for sensitive instructions
+- GitHub Copilot content exclusion: does NOT apply to CLI, coding agent, or Agent mode in Chat (source: docs.github.com)
+- Codex: no official .codexignore support (feature requests #2847, #1397, #5815 pending)
+- Environment variables: CLAUDE_CODE_USE_BEDROCK=1, CLAUDE_CODE_USE_VERTEX=1 for cloud provider routing
+- Telemetry opt-out: CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 disables all non-essential traffic
+- Pre-commit secret detection tools: Gitleaks (industry standard), HashiCorp Vault Radar, GitGuardian
+- [2026-01] Claude Code Bedrock config: CLAUDE_CODE_USE_BEDROCK=1, AWS_REGION required (not read from .aws config) (source: code.claude.com/docs/en/amazon-bedrock)
+- [2026-01] Claude Code Vertex AI config: CLAUDE_CODE_USE_VERTEX=1, CLOUD_ML_REGION, ANTHROPIC_VERTEX_PROJECT_ID (source: code.claude.com/docs/en/google-vertex-ai)
+- [2026-01] Bedrock/Vertex users have non-essential telemetry disabled by default (source: claude code docs)
+- [2026-01] Vertex AI regional endpoints carry 10% pricing premium over global endpoints (source: Anthropic pricing)
+- [2026-01] Codex Azure config: model_provider = "azure" in ~/.codex/config.toml; Entra ID auth not yet supported (source: learn.microsoft.com)
+- [2026-01] GitHub Copilot BYOK (public preview Nov 2025): routes through Azure OpenAI, Bedrock, Vertex AI, or direct API (source: github.blog/changelog)
+- [2026-01] GitHub Enterprise Cloud data residency: EU, Australia, US, Japan; dedicated ghe.com subdomain (source: docs.github.com)
+- [2026-01] Codex CLI local mode: OS-level sandboxing (Seatbelt macOS, Landlock+seccomp Linux); network disabled by default (source: developers.openai.com/codex/security)
+- [2026-01] OpenAI data residency: 10 regions as of Oct 2025 (EU, US, UK, Japan, Canada, South Korea, Singapore, Australia, India, UAE) (source: openai.com/index/expanding-data-residency)
+
+#### Training Data and Licensing (Page 7 Research - 2026-01-25)
+
+- 70+ copyright lawsuits pending against AI companies as of late 2025; doubled from ~30 in 2024 (source: copyrightalliance.org)
+- Thomson Reuters v. ROSS Intelligence (Feb 2025): first US court rejection of fair use for AI training; on appeal to Third Circuit (source: reedsmith.com)
+- Bartz v. Anthropic (June 2025): split ruling - legal books = fair use, pirated copies from LibGen = not fair use (source: npr.org)
+- QEMU AI code ban (June 2025): policy declines AI-generated contributions; DCO compliance is primary rationale (source: qemu.org/docs/master/devel/code-provenance.html)
+- Gentoo Linux AI ban (April 2024): forbids AI-assisted contributions citing copyright, quality, ethics (source: wiki.gentoo.org/wiki/Project:Council/AI_policy)
+- NetBSD: AI-generated code "presumed tainted," requires prior written approval (source: theregister.com)
+- Munich Regional Court GEMA v. OpenAI (Nov 2025): memorization constitutes reproduction under German copyright law (source: ipwatchdog.com)
+- Getty v. Stability AI UK (Nov 2025): model weights "never contained a copy" of training images; trademark infringement found for watermark reproduction (source: gettyimages.com)
+- Warner Music v. Suno and Udio: settled Nov 2025; licensing deals for AI music platforms in 2026 (source: techcrunch.com)
+- LLVM AI policy: "human in the loop" approach; disclosure required, not outright ban (source: discourse.llvm.org)
+- License inheritance theory unresolved: no court has ruled AI output inherits training data licenses (multiple sources)
+
+#### Patent and Inventorship (Page 9 Research - 2026-01-25)
+
+- USPTO Nov 2025 Revised Inventorship Guidance: rescinded Feb 2024 guidance; AI treated as tool; no special standard for AI-assisted inventions (source: federalregister.gov/documents/2025/11/28/2025-21457)
+- Thaler v. Vidal (Aug 2022): Federal Circuit unanimously held only natural persons can be inventors; SCOTUS declined certiorari (source: cafc.uscourts.gov)
+- Global consensus: US, UK, EPO, Germany, Japan, Canada all rule AI cannot be inventor (source: multiple patent offices)
+- UK Supreme Court DABUS decision (Dec 2023): inventor must be natural person; ownership via machine accession rejected (source: whitecase.com)
+- Nov 2025 guidance: Pannu factors no longer apply to single-human + AI scenarios; only to multiple human joint inventors (source: ailawandpolicy.com)
+- Conception standard: "definite and permanent idea of the complete and operative invention" required from human (source: uspto.gov)
+- Switzerland (June 2025): more lenient approach allowing Thaler as inventor when he provided data, trained DABUS, recognized output (source: haugpartners.com)
+- [2026-01] EU AI Act: entered force Aug 1 2024; Feb 2025 prohibitions; Aug 2025 GPAI rules; Aug 2026 high-risk (source: artificialintelligenceact.eu)
+- [2026-01] AI coding tools classify as limited/minimal risk under EU AI Act; not in Annex III high-risk categories (source: EU AI Act analysis)
+- [2026-01] GPAI obligations: technical docs, training data summary, copyright compliance, output safeguards (source: artificialintelligenceact.eu)
+- [2026-01] EU AI Act penalties: €35M/7% prohibited, €15M/3% obligations, €7.5M/1% misinformation (source: Article 99)
+- [2026-01] EDPB Opinion 28/2024: AI models not automatically anonymous; legitimate interest requires 3-step test (source: edpb.europa.eu)
+- [2026-01] Italian Garante fined OpenAI €15M Dec 2024 for ChatGPT GDPR violations (source: euronews)
+- [2026-01] Colorado AI Act effective June 30 2026 (delayed from Feb 2026); California SB 53, Texas TRAIGA effective Jan 1 2026 (source: state legislatures)
+- [2026-01] Illinois HB 3773: AI employment discrimination prohibition effective Jan 1 2026 (source: seyfarth.com)
+- [2026-01] HIPAA AI requirements: final rule expected May 2026; AI tools with ePHI must comply (source: hipaajournal.com)
+- [2026-01] PCI-DSS AI guidance: AI must not hold high-impact secrets, must use tokenization for cardholder data (source: pcisecuritystandards.org)
+- [2026-01] FedRAMP AI prioritization Aug 2025; OpenAI, Google, Perplexity pursuing authorization (source: fedramp.gov)
+- [2026-01] Executive Order 14365 (Dec 2025): federal AI preemption effort, but cannot override state law without Congress (source: whitehouse.gov)
+
+### Module 8: Code Review and QA with AI Assistance (2026-01-26)
+
+#### AI Code Review Tools
+- Claude Code /code-review: 4 parallel agents (2 CLAUDE.md compliance Sonnet, 1 Opus bug-finder); confidence scores ≥80 default
+- Claude Code /security-review: customizable via .claude/commands/security-review.md
+- Codex @codex review: tag in PR comments; follows closest AGENTS.md; flags P0/P1 by default
+- GitHub Copilot code review GA April 2025; 67% market share; supports GPT-5.1, Claude Opus 4.5, Gemini 3 Pro
+- CodeRabbit: 2M+ repos, 13M+ PRs; 46% accuracy detecting runtime bugs
+- Greptile: 82% catch rate benchmark leader (July 2025)
+- Qodo: 15+ agentic workflows; named Visionary in 2025 Gartner Magic Quadrant
+
+#### AI Code Quality Data
+- AI PRs: 10.83 issues vs 6.45 human (1.7x more) - CodeRabbit Dec 2025
+- Logic/correctness: 75% higher in AI code
+- Security failures: 45% overall; Java 72%, Python 38%, JavaScript 43% - Veracode 2025
+- Package hallucinations: 19.7% fictitious references - arXiv study
+- Code duplication: up 4x with AI; churn rate 41% higher - GitClear 2025
+- Only 3.8% developers have high confidence without human review - Qodo 2025
+
+#### Test Generation
+- 80% test coverage is optimal (30% bug density reduction, diminishing returns beyond)
+- Diffblue: 20x productivity over Copilot; 250x faster than humans; 100% compile-and-pass rate
+- Self-healing tests: 95% maintenance reduction (Mabl); tools: ACCELQ, Mabl, Katalon, Testsigma
+- Meta mutation testing: 73% acceptance rate for AI-generated privacy tests; 571 test cases from 9,095 mutants
+- Kent Beck 2025: TDD is "superpower" with AI; AI drafts 70% of happy-path tests
+
+#### CI/CD and Quality Gates
+- AI-powered SAST false positive reduction: Cycode 94%, Semgrep 98%, Endor Labs 92%
+- Technical Debt Ratio healthy: <25%; warning: >40%
+- METR paradox: developers believe 20% faster, actual measure 19% slower
+- DORA 2025: AI amplifies both high performers' strengths AND struggling teams' dysfunctions
+- 67% developers spend more time debugging AI vulnerabilities - Harness 2025
+
+#### Adoption Metrics (2025)
+- AI code review adoption: 14.8% (Jan) → 51.4% (Oct 2025)
+- 90% of teams use AI in workflows (up from 61% in 2024)
+- 25% of Google code is AI-assisted; 24% of global production code
+- 41% of GitHub commits AI-assisted
+
+
+- [2026-01] USENIX Security 2025 study: 19.7% of AI-generated package recommendations hallucinated; 205,474 unique fabricated names (source: usenix.org/publications/loginonline)
+- [2026-01] Package hallucination rates: GPT-4 Turbo 3.59%, CodeLlama >33%, Gemini Pro 64.5%; commercial 5.2% vs open-source 21.7% (source: USENIX Security 2025)
+- [2026-01] 43% of hallucinated packages repeat consistently = predictable attack surface for slopsquatting (source: USENIX Security 2025)
+- [2026-01] PhantomRaven campaign: 126 malicious npm packages, 86k installs via AI hallucination exploitation (source: Koi Security)
+- [2026-01] huggingface-cli proof-of-concept: 30k downloads in 3 months for researcher-published empty package (source: Lasso Security)
+- [2026-01] Truffle Security: 12,000 live secrets in LLM training data from Common Crawl archives (source: trufflesecurity.com)
+- [2026-01] GitGuardian: Copilot repos have 40% higher secret leakage rate; 33.2% valid secrets extractable from suggestions (source: gitguardian.com)
+- [2026-01] GitClear 2025: 8x increase in 5+ line duplicated code blocks; copy-paste exceeds refactoring for first time (source: gitclear.com)
+- [2026-01] GitClear churn: 7.9% code revised within 2 weeks in 2024 vs 3.1% in 2020 (+155% increase) (source: gitclear.com)
+- [2026-01] Mutation testing: AI tests can achieve 100% coverage with only 4% mutation score (source: MutGen study)
+- [2026-01] Qodo 2025: 60% of devs report AI missing context in test generation; tautological tests validate implementation not intent (source: qodo.ai)
+
+- [2026-01] Kent Beck: TDD is "superpower" with AI agents; warns about agents deleting tests to pass (source: newsletter.pragmaticengineer.com/p/tdd-ai-agents-and-coding-with-kent)
+- [2026-01] Kent Beck: AI agents are "unpredictable genies" - grant wishes in unexpected ways (source: tidyfirst.substack.com/p/augmented-coding-beyond-the-vibes)
+- [2026-01] TDAID: 5-phase workflow (Plan-Red-Green-Refactor-Validate) for AI-assisted TDD (source: awesome-testing.com/2025/10/test-driven-ai-development-tdaid)
+- [2026-01] TDG: Test-Driven Generation shifts developer to specifier role; chanwit/tdg plugin for Claude Code (source: github.com/chanwit/tdg)
+- [2026-01] TDD Guard: Hook-based tool blocks implementation until tests exist (source: github.com/nizos/tdd-guard)
+- [2026-01] TGen framework: 82.3% to 90.8% correctness improvement with test-driven prompts; MBPP 80.5% to 92.5% (source: arxiv.org/html/2402.13521v1)
+- [2026-01] DORA 2025: "AI adoption has negative relationship with software delivery stability" without strong testing (source: dora.dev/research/2025/dora-report/)
+
+## Module 9 Research (Working with Existing Codebases)
+
+### Codebase Exploration with AI Agents
+
+- [2026-01] 82% of developers report AI tools help learn new codebases faster (source: Stack Overflow 2025 Survey)
+- [2026-01] 85% of developers use AI regularly; 62% rely on at least one AI coding assistant (source: JetBrains Survey 2025)
+- [2026-01] Claude Code Explore subagent: three thoroughness levels (quick/medium/very thorough); powered by Haiku; read-only (source: Claude Code docs)
+- [2026-01] "Explore, Plan, Code" framework: read files first, request plan, review before any code writing (source: codewithmukesh.com)
+- [2026-01] @ symbol in Claude Code: quickly include files/directories with full content without waiting for reads (source: Claude Code docs)
+- [2026-01] AI doesn't invent architecture - copies what it sees; mixed patterns in repo = mixed AI output (source: Anthropic engineering blog)
+- [2026-01] Manager-intern analogy: agent does detailed work but requires guidance and occasional correction (source: missing.csail.mit.edu agentic coding)
+- [2026-01] AI learns codebases like new team members: picks up naming conventions, preferred libraries, documentation style (source: Roblox engineering blog)
+- [2026-01] AI can map dependencies across millions of lines in hours vs months manually (source: Thoughtworks Radar)
+- [2026-01] GenAI translates "impenetrable legacy elements into simple English process descriptions in minutes" (source: BCG)
+
+### CLAUDE.md and Documentation for Existing Projects
+
+- [2026-01] CLAUDE.md added to every conversation by default; keep concise from context engineering standpoint (source: Anthropic engineering blog)
+- [2026-01] Frontier LLMs follow ~150-200 instructions consistently; smaller models follow fewer (source: Anthropic research)
+- [2026-01] Progressive disclosure pattern: tell Claude how to find information, not everything you could want it to know (source: Anthropic engineering blog)
+- [2026-01] Self-correcting pattern: add AI mistakes to CLAUDE.md so it doesn't repeat them; transforms codebase to self-correcting organism (source: VentureBeat)
+- [2026-01] WHY/WHAT/HOW framework for CLAUDE.md: purpose, function of parts, how to work on project (source: HumanLayer blog)
+- [2026-01] Layered CLAUDE.md files: ~/.claude/CLAUDE.md (global), project root (team), subdirectory (module), .local.md (personal) (source: Claude Code docs)
+- [2026-01] Tens of thousands of GitHub repos contain AI config files; no established structure yet (source: arXiv context engineering study)
+- [2026-01] AGENTS.md: terminal commands, docs links, workflows, conventions, PR instructions, security considerations (source: Codex docs)
+
+### Legacy System Modernization
+
+- [2026-01] AI-assisted modernization accelerates timelines 40-50%; 40% cut in tech debt costs (source: McKinsey)
+- [2026-01] Fujitsu: GenAI reduced timelines ~20%; agentic AI cut them by up to 50% (source: Fujitsu case study)
+- [2026-01] AWS Transform: 1.5M lines/month migrated; 30% lower costs; 50% tech debt reduction (Thomson Reuters) (source: AWS blog)
+- [2026-01] AWS Transform: customers analyzed 1.1 billion lines of code; saved 810,000+ hours of manual effort (source: AWS blog)
+- [2026-01] GitHub Copilot AI agents: modernize legacy Java/.NET apps; 60-70% time reduction vs manual (source: DevOps.com)
+- [2026-01] Sub-agents refactored 23 legacy files; 43% average cyclomatic complexity reduction; 67 reusable utilities; zero regressions (source: Tribe AI)
+- [2026-01] 25% of engineering time/budget goes to managing tech debt; <half of orgs feel effective at it (source: Gartner)
+- [2026-01] Unmanaged tech debt consumes 20-40% of development time (source: IDC)
+- [2026-01] Continuous debt management pattern: code quality, tests, docs, dependency upgrades as always-on capabilities (source: Moderne)
+
+### Safe Modification Strategies
+
+- [2026-01] Phased approach for legacy code without tests: AI generates characterization tests → verify behavior → incremental refactoring (source: Coder blog)
+- [2026-01] When experts define scope/constraints/criteria, AI compresses discovery/refactoring/testing; missing guardrails = amplified risk (source: BCG)
+- [2026-01] "Fix everything" approach fails: AI loses context across large files, struggles with interconnections (source: Adam the Automator)
+- [2026-01] AI-powered testing identifies 87% of critical defects in first 30% of test execution time (source: Parasoft)
+- [2026-01] Predictive impact analysis: Augment agents auto-generate tests for blast radius of planned changes (source: Augment Code)
+- [2026-01] Logic flaws increase sharply in AI-authored changes, especially async control flow and retry logic (source: Qodo enterprise study)
+- [2026-01] 40-60% of RAG implementations fail to reach production: retrieval quality issues, governance gaps (source: enterprise surveys)
+
+### Code Understanding Tool Capabilities
+
+- [2026-01] GitHub Copilot semantic indexing: previously 5 min, now seconds (up to 60s max); available all tiers including free (source: GitHub changelog)
+- [2026-01] Cursor: manual context with @ symbols; 10k-50k token practical context; embedding-based search (source: DataCamp)
+- [2026-01] Windsurf: graph-driven semantic model; 200k token context via RAG; Fast Context 10x faster retrieval (source: AllAboutAI)
+- [2026-01] Claude Context MCP: hybrid search (BM25 + dense vector) for semantic code search; reduces token consumption (source: Milvus blog)
+- [2026-01] Google Code Wiki: launched late 2025; auto-scans codebases; regenerates docs on each change; codewiki.google (source: InfoQ)
+- [2026-01] MCP donated to Linux Foundation Dec 2025; SDKs in Python/TypeScript/C#/Java/Rust; 2026 expands to images/video/audio (source: generect.com)
+
+### Onboarding and Knowledge Transfer
+
+- [2026-01] Organizations report 40-53% faster onboarding with AI documentation tools (source: AIHR blog)
+- [2026-01] New hires fully productive 45% faster with AI onboarding (financial services case study) (source: SuperAGI)
+- [2026-01] AI democratizes legacy knowledge: "eases reliance on veteran experts and improves onboarding onto modernized stack" (source: CreateQ)
+- [2026-01] Understanding phase reduced from months to weeks through AI-assisted documentation (source: McKinsey)
+- [2026-01] COBOL modernization: COBOL experts bring domain knowledge, modern devs fresh perspectives, AI brings pattern recognition at scale (source: Coder blog)
+- [2026-01] Contrasting data: METR study shows AI increases completion time 19% for experienced devs on familiar repos (source: METR)
+
+### Model Context Protocol (MCP) - Module 10 Research
+
+**MCP Fundamentals:**
+- [2026-01] MCP launched Nov 25, 2024 by Anthropic; solves M×N integration problem (M models × N tools = 1000s of integrations → client once + server once) (source: Anthropic blog)
+- [2026-01] MCP uses JSON-RPC 2.0 over transports: stdio (local), HTTP+SSE (remote), WebSocket (in development via SEP-1288) (source: modelcontextprotocol.io)
+- [2026-01] Three core primitives: Tools (executable actions), Resources (context data), Prompts (reusable templates); Sampling allows servers to request LLM completions (source: MCP spec)
+- [2026-01] MCP is stateful protocol with persistent sessions; not stateless like REST APIs; supports dynamic capability discovery (source: various)
+- [2026-01] Protocol version 2025-11-25 is current stable release (one-year anniversary); v2 SDKs expected Q1 2026 (source: MCP blog)
+
+**Governance and Adoption:**
+- [2026-01] MCP donated to Linux Foundation Dec 9, 2025; Agentic AI Foundation (AAIF) co-founded by Anthropic, Block, OpenAI (source: Linux Foundation)
+- [2026-01] Major platform adoption: OpenAI (Mar 2025), Google Gemini 2.5 Pro, Microsoft Copilot Studio (source: various)
+- [2026-01] Gartner predicts: 75% API gateway vendors and 50% iPaaS vendors will have MCP features by 2026 (source: K2View/Gartner)
+- [2026-01] Ecosystem: 5,800+ MCP servers, 300+ clients; downloads from 100K (Nov 2024) to 8M+ (Apr 2025) (source: PulseMCP, MCP stats)
+- [2026-01] Official MCP Registry at registry.modelcontextprotocol.io launched Sep 2025; API at v0.1 (source: MCP blog)
+
+**Popular MCP Servers:**
+- [2026-01] Playwright MCP server has 12K GitHub stars; enables browser automation via accessibility trees (source: GitHub)
+- [2026-01] Database servers: DBHub by Bytebase supports PostgreSQL, MySQL, SQLite through single interface (source: GitHub)
+- [2026-01] Official Atlassian Rovo MCP Server for Jira/Confluence/Compass with OAuth 2.1 (source: Atlassian)
+- [2026-01] Azure MCP Server integrated into Visual Studio 2026; Azure Functions MCP support released Jan 2026 (source: Microsoft Learn)
+- [2026-01] Active reference servers: Filesystem, Git, Memory, Sequential Thinking, Fetch, Time; many others archived (source: GitHub modelcontextprotocol/servers)
+
+**Configuration and Setup:**
+- [2026-01] Claude Code MCP: `claude mcp add --transport http <name> <url>`; config at ~/.claude.json (user) or .mcp.json (project) (source: Claude Code docs)
+- [2026-01] Transport types: http (recommended remote), stdio (local subprocess), sse (deprecated) (source: Claude Code docs)
+- [2026-01] MCP Tool Search activates automatically when tool descriptions exceed 10% of context window (source: Claude Code docs)
+- [2026-01] Windows requires `cmd /c` wrapper for npx commands (source: MCP debugging docs)
+- [2026-01] Critical logging rule: stdout is ONLY for JSON-RPC messages; all logs must go to stderr (source: MCP best practices)
+
+**Security:**
+- [2026-01] Most MCP servers deployed without basic auth or input validation; prompt injection, tool poisoning affect production (source: various security reports)
+- [2026-01] Git MCP server had RCE vulnerability; reported Jun 2025, patched Dec 2025 (version 2025.12.18+) (source: security advisories)
+- [2026-01] OAuth 2.1 with PKCE is mandatory standard for remote servers; state parameter validation required (source: MCP spec)
+- [2026-01] Enterprise best practices: sandboxing (containers), network isolation, least privilege, input validation (source: RedHat, Datadog)
+- [2026-01] Managed MCP config for enterprise: macOS at /Library/Application Support/ClaudeCode/managed-mcp.json (source: Claude Code docs)
+
+**Building Custom Servers:**
+- [2026-01] Official SDKs: Python, TypeScript (mature); Java, Kotlin, C#, Rust (community/newer) (source: GitHub modelcontextprotocol)
+- [2026-01] MCP Inspector is primary debugging tool: `npx @modelcontextprotocol/inspector` (source: MCP docs)
+- [2026-01] Build custom when: specialized internal systems, proprietary logic, security requirements (source: various)
+- [2026-01] Monitoring targets: initialization >99.5%, graceful shutdown >95%, error rate <0.1% (source: observability guides)
+
+**Enterprise Usage:**
+- [2026-01] Bloomberg: MCP as organization-wide standard; reduced time-to-production from days to minutes (source: enterprise blogs)
+- [2026-01] Block: company-wide rollout for legacy migration, unit test generation, dependency upgrades (source: Block blog)
+- [2026-01] Amazon: most internal tools have MCP support; employees create agents for tickets, emails, wikis (source: various)
+- [2026-01] MCP gateways emerging for centralized governance, authentication, and audit trails (source: enterprise tools)
+
+## Module 11 Research (2026-01-26)
+
+### Skills and Commands
+- [2026-01] Skills follow Agent Skills open standard (agentskills.io); auto-discovered, structured capabilities (source: code.claude.com/docs/en/skills)
+- [2026-01] Custom commands (.claude/commands/) and skills (.claude/skills/) unified - both create /command (source: code.claude.com/docs/en/skills)
+- [2026-01] Skill name: max 64 chars, lowercase+hyphens, no reserved words (anthropic, claude) (source: platform.claude.com/docs)
+- [2026-01] SKILL.md body under 500 lines; supporting files loaded on-demand (source: platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+- [2026-01] disable-model-invocation: true for destructive actions; context: fork for isolated subagent execution (source: code.claude.com/docs/en/skills)
+
+### Hooks System
+- [2026-01] Hooks guaranteed to run (unlike LLM instructions); exit code 2 blocks action (source: code.claude.com/docs/en/hooks-guide)
+- [2026-01] PreToolUse can modify tool inputs since v2.0.10 (source: docs.claude.com/en/docs/claude-code/hooks)
+- [2026-01] Hook events: PreToolUse, PostToolUse, PermissionRequest, UserPromptSubmit, Notification, Stop, SubagentStop, PreCompact, Setup, SessionStart, SessionEnd (source: code.claude.com/docs/en/hooks-guide)
+- [2026-01] JSON hook output: {"continue": bool, "stopReason": str, "suppressOutput": bool, "systemMessage": str, "modifiedInput": obj} (source: docs.claude.com)
+
+### Multi-Agent Orchestration
+- [2026-01] Git worktrees enable isolated contexts; each agent gets fresh 200K context window (source: nrmitchi.com, medium.com/@mabd.dev)
+- [2026-01] Cursor 2.0 enables up to 8 concurrent agents with git worktrees (source: cursor.com/docs/configuration/worktrees)
+- [2026-01] AgentCoder framework (Programmer, Test Designer, Test Executor) achieves 91.5% pass@1 with GPT-4 (source: arxiv.org/html/2312.13010v3)
+- [2026-01] Claude-Flow: leading orchestration platform with 108 agents, 15 orchestrators, 129 skills (source: github.com/ruvnet/claude-flow)
+- [2026-01] Enterprise adoption: 57% have agents in production; 86% deploy for production code (source: claude.com/blog/how-enterprises-are-building-ai-agents-in-2026)
+
+### CI/CD Integration
+- [2026-01] GitHub Copilot Coding Agent: async cloud agent in GitHub Actions; draft PR protection; Copilot Enterprise/Pro+ only (source: github.blog)
+- [2026-01] Codex GitHub Action (openai/codex-action@v1): auto-installs Codex, runs codex exec (source: developers.openai.com/codex/github-action/)
+- [2026-01] codex exec for non-interactive batch mode; progress to stderr, results to stdout (source: developers.openai.com/codex/noninteractive/)
+- [2026-01] --full-auto = --sandbox workspace-write --ask-for-approval on-request (source: developers.openai.com/codex/cli/reference/)
+
+### Error Handling and Monitoring
+- [2026-01] Agent failure modes: cascading failures, non-deterministic output, hallucinated facts (source: galileo.ai/blog/agent-failure-modes-guide)
+- [2026-01] AI code 1.7x more defects; 322% spike in privilege escalation paths (source: Apiiro research via qodo.ai)
+- [2026-01] Quality gates for AI code: 80% coverage (vs 70% human), 3% duplication (vs 5% human), 0 new violations (source: qodo.ai/reports/state-of-ai-code-quality/)
+- [2026-01] OpenTelemetry semantic conventions for AI agents standardize tracing across frameworks (source: opentelemetry.io/blog/2025/ai-agent-observability/)
+- [2026-01] Bounded autonomy: allow independence on predictable outcomes, require humans for high risk (source: claude.com/blog/how-enterprises-are-building-ai-agents-in-2026)
+
+### Agent Limitations and Judgment (Module 12 Research)
+
+**Task Success Rates:**
+- [2026-01] GitHub study of 33,596 agent PRs: documentation 84%, CI/build 74-79%, bug fixes 64%, performance 55%, refactoring/tests 50% (source: arxiv.org/html/2601.15195)
+- [2026-01] CodeFlash: 90% of AI-suggested optimizations incorrect or no benefit; 62% had incorrect behavior (source: codeflash.ai/blog-posts/llms-struggle-to-write-performant-code)
+- [2026-01] SWE-bench reality gap: 70%+ on cleaned, only 23% on realistic, 14-17% on private codebases (source: arxiv.org/pdf/2509.16941)
+- [2026-01] 20-step workflow at 95% per-step = only 36% end-to-end success (source: pragmaticcoders.com/resources/ai-agent-statistics)
+
+**PR Failure Taxonomy:**
+- [2026-01] Agent PR failures: 38% reviewer abandonment, 27% duplicates, 17% CI failures, 3% incorrect (source: arxiv.org/html/2601.15195)
+- [2026-01] Silent failures: removed safety checks, fake output matching expected format (source: spectrum.ieee.org/ai-coding-degrades)
+- [2026-01] PR merge rates: overall 71.48%, Claude Code 59.04%, Codex 82.59% (source: arxiv.org/html/2601.15195)
+
+**Confidence Calibration:**
+- [2026-01] CMU research: AI overconfident even when wrong; humans adjust expectations, LLMs don't (source: cmu.edu/dietrich/news/2025/july/trent-cash-ai-overconfidence.html)
+- [2026-01] OpenAI: "Language models hallucinate because training rewards guessing over acknowledging uncertainty" (source: openai.com/index/why-language-models-hallucinate/)
+- [2026-01] METR study: developers expected +24% speed, actual -19% slower, still believed +20% faster (source: metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)
+- [2026-01] Stack Overflow 2025: 46% distrust AI (up from 31% in 2024), only 3% highly trust (source: survey.stackoverflow.co/2025/ai)
+
+**Tacit Knowledge Gap:**
+- [2026-01] The session reset problem: every invocation starts like a new hire (source: blog.thepete.net/blog/2025/05/22/why-your-ai-coding-assistant-keeps-doing-it-wrong)
+- [2026-01] Tacit knowledge as strategic bottleneck: tribal knowledge, historical context, organizational dynamics (source: medium.com/@shashwatabhattacharjee9)
+- [2026-01] Enterprise codebases too vast; knowledge fragmented across docs and expertise (source: arxiv.org/html/2508.11126v1)
+
+**Workflow Integration:**
+- [2026-01] Boris Cherny's workflow: Plan mode, 5 local + 5-10 remote sessions, CLAUDE.md for mistakes (source: infoq.com/news/2026/01/claude-code-creator-workflow/)
+- [2026-01] Spec-first pattern: brainstorm → spec.md → prompt plan → sequential execution (source: addyosmani.com/blog/ai-coding-workflow/)
+- [2026-01] JetBrains 2025: 90% of developers save 1+ hour/week, 20% save 8+ hours/week (source: blog.jetbrains.com/research/2025/10/state-of-developer-ecosystem-2025/)
+- [2026-01] High-value tasks: test generation 40-60% faster, documentation 60-80% less effort (source: graphite.com/guides/adopting-ai-tools-development-workflow)
+
+**Habit Formation:**
+- [2026-01] Skill atrophy warning: senior engineer forgetting basic syntax after heavy AI usage (source: medium.com/@martin.jordanovski)
+- [2026-01] Golden rule: AI for "how", you decide "what" and "why" (source: freecodecamp.org/news/how-to-become-an-expert-in-ai-assisted-coding)
+- [2026-01] Adoption health: 30-40% weekly usage healthy, <20% warning sign (source: coder.com/blog/inside-ai-adoption)
+
+**Tool Evolution:**
+- [2026-01] Claude Code shipped 176 updates in 2025 (source: github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
+- [2026-01] MCP: 97M+ monthly SDK downloads; donated to Linux Foundation's AAIF (source: guptadeepak.com/mcp-enterprise-guide)
+- [2026-01] SWE-bench Pro (Jan 2026): Claude Opus 4.5 45.89%, GPT-5 High 41.78% (source: scale.com/leaderboard/swe_bench_pro_public)
+- [2026-01] 85% of developers regularly use AI tools by end of 2025 (source: technologyreview.com/2025/12/15/1128352/rise-of-ai-coding-developers-2026/)
+
+**Future Directions:**
+- [2026-01] Deloitte: 75% of companies will invest in agentic AI by end of 2026 (source: machinelearningmastery.com/7-agentic-ai-trends-to-watch-in-2026/)
+- [2026-01] Gartner: 40% of enterprise apps will embed agents by 2026 (up from <5% in 2025) (source: thenewstack.io/5-key-trends-shaping-agentic-development-in-2026/)
+- [2026-01] Market growth: $7.8B to $52B by 2030 (source: machinelearningmastery.com)
+- [2026-01] "Vibe coding" named Collins Dictionary Word of the Year 2025 (source: wikipedia.org/wiki/Vibe_coding)
+- [2026-01] Balanced architecture recommendation: ~90% deterministic, ~10% agentic (source: thenewstack.io)

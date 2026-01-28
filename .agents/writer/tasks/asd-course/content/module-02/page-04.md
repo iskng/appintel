@@ -16,7 +16,7 @@ Agents do not work this way.
 They cannot ask clarifying questions unless prompted.
 They do not accumulate institutional knowledge across sessions.
 They interpret instructions literally, without the benefit of inferring unwritten context.
-This fundamental difference explains why traditional READMEs—even good ones—fail to serve agents effectively.
+This fundamental difference explains why traditional READMEs even good ones fail to serve agents effectively.
 
 ### The audience mismatch
 
@@ -47,14 +47,14 @@ Several categories of README content systematically fail agents.
 
 **Informal language and idioms** pervade human documentation.
 Phrases like "fire up the server," "spin up a database," or "wire up the routes" rely on metaphorical understanding that agents lack.
-"Fire up" might mean `npm start`, `docker-compose up`, or `python manage.py runserver`—the README does not say, and the agent cannot guess correctly.
+"Fire up" might mean `npm start`, `docker-compose up`, or `python manage.py runserver` the README does not say, and the agent cannot guess correctly.
 
 **Implicit prerequisites** go unstated.
 READMEs often assume readers know that a Node.js project requires Node.js, that Python projects need a virtual environment, or that database migrations must run before the application starts.
 Agents working through setup instructions encounter failures at steps that were never documented because human readers were assumed to supply the missing context.
 
 **Selective emphasis** matches human priorities, not agent needs.
-READMEs typically focus on explaining what a project does and why it exists—useful for humans deciding whether to use the software.
+READMEs typically focus on explaining what a project does and why it exists useful for humans deciding whether to use the software.
 Agents already know they are working with the codebase; they need precise instructions for how to execute tasks within it.
 A README spending 500 words on project philosophy and 50 words on build commands inverts agent priorities.
 
@@ -78,7 +78,7 @@ Common examples of tribal knowledge that READMEs miss:
 - "We avoid that library because of a licensing issue discovered two years ago"
 - "Authentication changes require security team review before merging"
 - "This module uses an unusual pattern because of a vendor API limitation"
-- "Don't touch the legacy payment code—it works, nobody knows exactly how, and the original author left"
+- "Don't touch the legacy payment code it works, nobody knows exactly how, and the original author left"
 
 When agents encounter code affected by tribal knowledge, they apply generic best practices.
 Sometimes generic advice matches team practice.
@@ -90,7 +90,7 @@ The problem extends beyond README quality.
 Teams fragment documentation across multiple sources: README files, wiki pages, Confluence spaces, Notion databases, Slack threads, Jira tickets, PR descriptions, code comments, and verbal agreements.
 
 Research on AI coding agents in production found that agents spent approximately 40% of their time attempting to reconcile conflicting documentation sources.
-Teams had instructions in workflow comments, README files, task-specific guidance, and implicit conventions—with no clear source of truth.
+Teams had instructions in workflow comments, README files, task-specific guidance, and implicit conventions with no clear source of truth.
 
 Agents cannot resolve documentation conflicts.
 They cannot weigh a recent Slack message against an outdated README section.
@@ -107,7 +107,7 @@ Tribal knowledge transfers through osmosis.
 Agents reset to baseline with every new session.
 The correction made yesterday has no effect today.
 The pattern explained in a previous conversation must be explained again.
-Each session begins as if a new developer—one who has carefully read all provided documentation but has zero institutional history—has joined the team.
+Each session begins as if a new developer one who has carefully read all provided documentation but has zero institutional history has joined the team.
 
 Pete Hodgson captured this challenge: "The state of the art with coding agents today is that every time you start a new chat session your agent is reset to the same knowledge as a brand new hire.
 Frustratingly, the agent will not learn as it goes, unless you explicitly ask it to add information to its rules or memories."
@@ -129,7 +129,7 @@ Effective agent guidance requires explicit boundaries:
 A README might document the happy path for contributing code.
 It typically does not document that production configuration files should never be touched, that vendor directories are off-limits, or that database migrations require DBA review.
 Human developers learn these constraints through code review, CI failures, or direct instruction.
-Agents learn them by violating them—or by receiving explicit documentation of constraints.
+Agents learn them by violating them or by receiving explicit documentation of constraints.
 
 ### What agents need instead
 
@@ -158,7 +158,7 @@ The next sections examine these documentation formats in detail: their structure
 An observation from teams adopting agent-specific documentation: the content of a good CLAUDE.md or AGENTS.md file looks remarkably like the documentation that should have been in the README all along.
 
 After explaining the same project context to AI agents dozens of times, developers finally wrote the explicit, precise, assumption-free documentation they had been avoiding for years.
-The agent documentation effort revealed that most projects had inadequate documentation—not just for agents, but for humans.
+The agent documentation effort revealed that most projects had inadequate documentation not just for agents, but for humans.
 
 This suggests a practical approach.
 Rather than viewing agent documentation as additional overhead, teams can treat it as an opportunity to improve documentation quality overall.

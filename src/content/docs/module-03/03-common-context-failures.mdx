@@ -8,7 +8,7 @@ sidebar:
 import { Aside, Steps } from '@astrojs/starlight/components';
 
 The previous pages established context engineering as the core competency of ASD and introduced the three-layer hierarchy that organizes information flow.
-This page examines what happens when context fails—the specific patterns of breakdown and the symptoms that indicate each failure type.
+This page examines what happens when context fails the specific patterns of breakdown and the symptoms that indicate each failure type.
 
 Recognizing these patterns is essential for diagnosis.
 When agents produce poor output, the instinct is to rewrite the prompt or blame the model.
@@ -38,7 +38,7 @@ In long conversations, early context drifts toward the middle as new exchanges p
 
 Auto-compaction creates additional memory loss.
 When context approaches capacity, tools like Claude Code summarize conversation history to free space.
-This compression preserves general patterns while losing specific details—including corrections made during troubleshooting.
+This compression preserves general patterns while losing specific details including corrections made during troubleshooting.
 
 <Aside type="caution">
 After auto-compaction, agents frequently revert to behaviors that were corrected earlier in the session.
@@ -49,7 +49,7 @@ The summary captured that a problem existed and was resolved, but not the specif
 
 When the agent forgets established decisions, check the context meter.
 If utilization exceeds 70%, memory failure is likely.
-Test by explicitly restating the forgotten information—if the agent immediately incorporates it, the issue is retrieval rather than comprehension.
+Test by explicitly restating the forgotten information if the agent immediately incorporates it, the issue is retrieval rather than comprehension.
 
 ### Context confusion
 
@@ -76,7 +76,7 @@ The agent may apply Project A's conventions to Project B, generating code that c
 **Diagnosis technique:**
 
 When output seems technically correct but architecturally wrong, ask the agent to explain its reasoning.
-Confusion reveals itself in the explanation—the agent will reference patterns or decisions that belong to a different context.
+Confusion reveals itself in the explanation the agent will reference patterns or decisions that belong to a different context.
 This exposes which information is polluting the current task.
 
 ### Brittleness
@@ -108,13 +108,13 @@ They focus on individual steps rather than end-to-end automation.
 
 **Diagnosis technique:**
 
-Brittleness manifests at boundaries—the transition from expected to unexpected conditions.
+Brittleness manifests at boundaries the transition from expected to unexpected conditions.
 When a workflow fails partway through, examine what changed between the last successful step and the failure.
 Environment differences, missing dependencies, or assumption violations typically explain the breakdown.
 
 ### Confabulation
 
-Confabulation—sometimes called hallucination—occurs when agents generate plausible-sounding but incorrect information.
+Confabulation sometimes called hallucination occurs when agents generate plausible-sounding but incorrect information.
 In code generation, this produces APIs that do not exist, function signatures that differ from actual implementations, and file paths that lead nowhere.
 
 **Symptoms:**
@@ -132,7 +132,7 @@ When relevant documentation is absent from context, the model generates what see
 
 Package confabulation has become a measurable security concern.
 Studies show approximately 20% of AI-generated package names are nonexistent.
-Attackers exploit this by publishing malicious packages with commonly hallucinated names—a technique called "slopsquatting."
+Attackers exploit this by publishing malicious packages with commonly hallucinated names a technique called "slopsquatting."
 
 <Aside type="caution">
 Confabulated code often compiles successfully.
@@ -150,7 +150,7 @@ Confabulation detection requires active verification; the agent cannot self-diag
 ### Quality degradation
 
 Quality degradation describes the progressive decline in output quality as sessions extend.
-Unlike the other failure modes, which produce discrete errors, quality degradation is gradual—responses become less precise, less relevant, and less useful over time.
+Unlike the other failure modes, which produce discrete errors, quality degradation is gradual responses become less precise, less relevant, and less useful over time.
 
 **Symptoms:**
 
@@ -177,7 +177,7 @@ Without intervention, the spiral continues until the session becomes unproductiv
 
 Compare current output quality to earlier responses in the same session.
 If a noticeable decline is evident, quality degradation is occurring.
-The remedy is not better prompts—it is context intervention through compaction or reset.
+The remedy is not better prompts it is context intervention through compaction or reset.
 
 ## Recognizing failure in practice
 
@@ -243,7 +243,7 @@ This captures essential context in compact form.
 Recognizing failure patterns is the first step.
 The subsequent pages in this module address prevention: project context that reduces confusion, conversation patterns that avoid degradation, and prompt structures that minimize confabulation.
 
-The goal is not to eliminate all context failures—some are inevitable given the constraints of language models.
+The goal is not to eliminate all context failures some are inevitable given the constraints of language models.
 The goal is to recognize failures quickly, diagnose them accurately, and intervene appropriately.
 Developers who master this diagnostic skill spend less time fighting context problems and more time directing productive work.
 

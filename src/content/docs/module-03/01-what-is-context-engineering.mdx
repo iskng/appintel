@@ -30,13 +30,13 @@ A mediocre prompt with excellent context typically outperforms a brilliant promp
 
 Context engineering encompasses seven distinct components that together determine what an agent knows when it responds:
 
-1. **System instructions** — The foundational directives that establish agent behavior, loaded before any conversation begins
-2. **User prompt** — The immediate request or instruction in the current turn
-3. **Conversation history** — The accumulated dialogue from previous turns in the session
-4. **Long-term memory** — Information that persists across sessions, stored in files like CLAUDE.md
-5. **Retrieved information** — Content dynamically loaded through tools, file reads, or search operations
-6. **Available tools** — The capabilities the agent can invoke, which shape what actions it considers possible
-7. **Output specifications** — Constraints on response format, length, and structure
+1. **System instructions**   The foundational directives that establish agent behavior, loaded before any conversation begins
+2. **User prompt**   The immediate request or instruction in the current turn
+3. **Conversation history**   The accumulated dialogue from previous turns in the session
+4. **Long-term memory**   Information that persists across sessions, stored in files like CLAUDE.md
+5. **Retrieved information**   Content dynamically loaded through tools, file reads, or search operations
+6. **Available tools**   The capabilities the agent can invoke, which shape what actions it considers possible
+7. **Output specifications**   Constraints on response format, length, and structure
 
 Traditional prompting addresses only the second component.
 Context engineering orchestrates all seven.
@@ -61,22 +61,22 @@ When an agent produces incorrect output, the instinct is to blame the model.
 Research and practitioner experience suggest otherwise.
 
 <Aside type="caution">
-"Most agent failures are not model failures anymore—they are context failures."
+"Most agent failures are not model failures anymore they are context failures."
 </Aside>
 
 Consider the failure modes:
 
-**Confabulation** — The agent invents APIs, file names, or patterns that do not exist.
+**Confabulation**   The agent invents APIs, file names, or patterns that do not exist.
 This typically occurs when relevant documentation is absent from context.
 The agent, lacking authoritative information, generates plausible-sounding alternatives.
 
-**Inconsistency** — The agent produces code that contradicts established patterns in the codebase.
+**Inconsistency**   The agent produces code that contradicts established patterns in the codebase.
 This happens when architectural context is missing or buried in irrelevant history.
 
-**Repetitive errors** — The agent makes the same mistake across multiple attempts.
+**Repetitive errors**   The agent makes the same mistake across multiple attempts.
 Often, the error stems from incorrect information that entered context early and propagated.
 
-**Quality degradation** — Output quality declines as sessions extend.
+**Quality degradation**   Output quality declines as sessions extend.
 The "lost in the middle" phenomenon means valuable context becomes inaccessible even when technically present.
 
 Each failure mode traces back to context problems, not model limitations.
@@ -100,7 +100,7 @@ When context quality drops below threshold, intervention prevents compounding er
 
 ## The vibe coding contrast
 
-The term "vibe coding" — coined by Andrej Karpathy in February 2025 and named Collins Word of the Year that same year — describes an approach where developers describe projects in natural language and accept generated code without deep review.
+The term "vibe coding"   coined by Andrej Karpathy in February 2025 and named Collins Word of the Year that same year   describes an approach where developers describe projects in natural language and accept generated code without deep review.
 
 Vibe coding treats AI output as finished product rather than draft material.
 For prototypes and throwaway experiments, this works.
@@ -113,16 +113,16 @@ They are 2.74x more likely to introduce XSS vulnerabilities and 1.88x more likel
 
 The failures compound:
 
-**Context rot** — Without deliberate context management, session quality degrades exponentially.
+**Context rot**   Without deliberate context management, session quality degrades exponentially.
 Agents operate on limited memory; as conversations grow messy, suggestions deteriorate.
 
-**Architectural drift** — AI generates solutions from isolated prompts without unified patterns.
+**Architectural drift**   AI generates solutions from isolated prompts without unified patterns.
 The result is a patchwork codebase where each component reflects a different design philosophy.
 
-**Debugging impossibility** — Developers who accept code without understanding cannot debug it.
+**Debugging impossibility**   Developers who accept code without understanding cannot debug it.
 When problems emerge, they lack the knowledge to diagnose causes.
 
-**Documentation absence** — Vibe coding prioritizes speed over explanation.
+**Documentation absence**   Vibe coding prioritizes speed over explanation.
 The resulting codebase has no record of why decisions were made.
 
 Enterprise adoption research reinforces these concerns.
@@ -193,13 +193,13 @@ Agents perform best when the boundaries are clear, leaving them free to work wit
 
 The remainder of this module explores context engineering through three levels:
 
-**Project context** — The persistent information embedded in documentation, file structure, and naming conventions.
+**Project context**   The persistent information embedded in documentation, file structure, and naming conventions.
 This context exists before any conversation begins and shapes every interaction.
 
-**Conversation context** — The accumulated dialogue within a session.
+**Conversation context**   The accumulated dialogue within a session.
 Managing this layer requires understanding what persists, what fades, and how to intervene when quality degrades.
 
-**Prompt context** — The immediate instruction.
+**Prompt context**   The immediate instruction.
 Effective prompts draw on project and conversation context while adding task-specific guidance.
 
 Each level builds on the previous.

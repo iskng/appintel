@@ -7,11 +7,11 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Single-turn interactions suffice for simple tasks. Complex development work requires extended dialogue—multiple exchanges that build toward sophisticated outcomes.
+Single-turn interactions suffice for simple tasks. Complex development work requires extended dialogue multiple exchanges that build toward sophisticated outcomes.
 
 ## Plan mode for structured discovery
 
-Plan mode separates research and planning from execution. The agent can observe, analyze, and propose—but cannot modify files or run commands.
+Plan mode separates research and planning from execution. The agent can observe, analyze, and propose but cannot modify files or run commands.
 
 ```bash
 claude --permission-mode plan
@@ -34,18 +34,18 @@ Or press **Shift+Tab** twice to cycle: Normal → Auto-Accept → Plan
 | High-stakes changes | Planning reduces errors in execution |
 
 <Aside type="tip">
-Many experienced practitioners now use plan mode almost exclusively when starting new features. The planning phase produces structured output—typically a `plan.md` file—with task breakdown, dependencies, and execution order.
+Many experienced practitioners now use plan mode almost exclusively when starting new features. The planning phase produces structured output typically a `plan.md` file with task breakdown, dependencies, and execution order.
 </Aside>
 
 ## Building context through dialogue
 
 ### The research-plan-implement pattern
 
-1. **Research phase** — Direct the agent to read relevant files without writing code yet
-2. **Planning phase** — Request a plan for the implementation approach
-3. **Verification phase** — Ask clarifying questions and refine the plan
-4. **Implementation phase** — Execute the agreed approach
-5. **Validation phase** — Run tests and verify behavior
+1. **Research phase**   Direct the agent to read relevant files without writing code yet
+2. **Planning phase**   Request a plan for the implementation approach
+3. **Verification phase**   Ask clarifying questions and refine the plan
+4. **Implementation phase**   Execute the agreed approach
+5. **Validation phase**   Run tests and verify behavior
 
 This sequence front-loads understanding, reducing corrections later.
 
@@ -57,7 +57,7 @@ Start with high-level requests, then refine based on responses:
 Turn 1: "Add user authentication to the API"
 Turn 2: "Use JWT tokens with RS256 signing, not HS256"
 Turn 3: "Store refresh tokens in Redis, not the database"
-Turn 4: "Add rate limiting on the token refresh endpoint—10 requests per minute"
+Turn 4: "Add rate limiting on the token refresh endpoint 10 requests per minute"
 ```
 
 The agent accumulates requirements across turns, producing a more complete implementation than a single prompt could specify.
@@ -75,7 +75,7 @@ Subagents operate in isolated context, returning only relevant findings and pres
 <Aside type="caution">
 Signals that a reset is needed:
 - Agent suggestions become nonsensical or repetitive
-- Corrections fail to stick—the agent reverts to old patterns
+- Corrections fail to stick the agent reverts to old patterns
 - Tool calls no longer correspond to requests
 - Error messages and debugging attempts fill the context
 </Aside>
@@ -108,19 +108,19 @@ Boris Cherny, creator of Claude Code, publicly shared his workflow in late 2025.
 
 ## Dialogue patterns that work
 
-- **Explicit thinking requests** — "Think carefully about this" or "reason through the tradeoffs" triggers more deliberate processing.
-- **One issue per turn** — Bundling multiple unrelated issues creates confusion. Separate turns for separate concerns.
-- **Showing rather than telling** — Provide examples instead of abstract instructions. "Use getUserById not getUser" beats "use more descriptive names."
-- **Test-driven specification** — Ask for tests based on expected input/output before implementation. Tests serve as specifications.
+- **Explicit thinking requests**   "Think carefully about this" or "reason through the tradeoffs" triggers more deliberate processing.
+- **One issue per turn**   Bundling multiple unrelated issues creates confusion. Separate turns for separate concerns.
+- **Showing rather than telling**   Provide examples instead of abstract instructions. "Use getUserById not getUser" beats "use more descriptive names."
+- **Test-driven specification**   Ask for tests based on expected input/output before implementation. Tests serve as specifications.
 
 ## Conversation anti-patterns
 
 <Aside type="caution">
 Patterns to avoid:
-- **Specification creep spiral** — Adding requirements incrementally without consolidating creates confusion
-- **Debugging death spiral** — Extended debugging sessions accumulate failed attempts that bias future suggestions. If three attempts fail, reset
-- **The everything prompt** — Attempting to specify every detail in a single massive prompt overwhelms processing
-- **The context hoarder** — Continuing sessions indefinitely trades theoretical value for real quality degradation
+- **Specification creep spiral**   Adding requirements incrementally without consolidating creates confusion
+- **Debugging death spiral**   Extended debugging sessions accumulate failed attempts that bias future suggestions. If three attempts fail, reset
+- **The everything prompt**   Attempting to specify every detail in a single massive prompt overwhelms processing
+- **The context hoarder**   Continuing sessions indefinitely trades theoretical value for real quality degradation
 </Aside>
 
 ## Session continuity across tools

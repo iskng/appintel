@@ -23,7 +23,7 @@ Developers could describe problems in natural language and receive explanations 
 However, these tools still required the developer to copy, paste, and integrate suggestions into the codebase.
 
 **Agentic tools** mark a fundamental break from this pattern.
-Rather than suggesting code for developers to integrate, agentic tools can read entire codebases, write files directly, execute commands, run tests, and iterate on failures—all autonomously.
+Rather than suggesting code for developers to integrate, agentic tools can read entire codebases, write files directly, execute commands, run tests, and iterate on failures all autonomously.
 The developer's role shifts from writing code to directing an agent that writes, executes, and validates code on their behalf.
 
 This distinction matters.

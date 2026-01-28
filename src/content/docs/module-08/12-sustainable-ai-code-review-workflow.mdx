@@ -1,0 +1,351 @@
+---
+title: "Building a Sustainable AI Code Review Workflow"
+module: 8
+page: 12
+section: "8.4"
+topic: "Combining AI and human review, role separation, continuous improvement cycles"
+sidebar:
+  order: 12
+---
+
+## Beyond configuration
+
+Previous pages covered what AI does well, where it fails, how to configure pipelines, and what to measure.
+This final page asks a different question: how do you build review workflows that hold up as AI capabilities shift, teams grow, and codebases accumulate years of history?
+
+The answer has less to do with tool settings than most teams expect.
+
+## The mirror effect
+
+DORA's 2025 State of AI-Assisted Software Development report surveyed nearly 5,000 technology professionals.
+One finding keeps surfacing throughout this module:
+
+> "AI doesn't create organizational excellence it amplifies what already exists."
+
+Teams with solid review practices see AI accelerate their velocity.
+Teams with sloppy review practices see AI accelerate their dysfunction.
+There is no neutral outcome.
+
+Here's what that looks like in practice.
+
+If your review process has bottlenecks, AI makes them worse.
+DORA observed that PR size grew 154% with AI adoption while review time increased 91%.
+More code entering the same constrained review capacity creates backlog.
+
+If your process lacks clear ownership, AI obscures accountability further.
+Who is responsible when an agent generates code, another agent reviews it, and a human clicks approve?
+
+If your process lacks quality gates, AI pushes more defective code through faster.
+Bug rates climb 9% as volume overwhelms verification capacity.
+
+Fix the foundation before scaling AI adoption.
+Otherwise AI accelerates the problems you already have.
+
+## Separating human and agent responsibilities
+
+Effective workflows draw clear lines between human and AI responsibilities.
+The boundary follows what each does well.
+
+### What AI handles
+
+| Responsibility | Why AI fits |
+|----------------|-------------|
+| Style and formatting | Deterministic rules, no judgment needed |
+| Pattern matching | Known vulnerability patterns, deprecated APIs, banned functions |
+| Consistency enforcement | Cross-file naming, import organization, documentation format |
+| Initial triage | Categorizing PR risk, flagging large changes, identifying affected areas |
+| Test coverage gaps | Comparing changed code against existing tests |
+
+AI handles mechanical checks humans find tedious.
+Offloading this work reduces reviewer fatigue without reducing coverage.
+
+### What humans handle
+
+| Responsibility | Why humans fit |
+|----------------|----------------|
+| Business logic correctness | Requires domain knowledge AI lacks |
+| Architectural decisions | Impact analysis across system boundaries |
+| Intent alignment | Whether code does the right thing, not just the correct thing |
+| Security-critical paths | Auth logic, payment processing, data handling |
+| Mentorship | Explaining why approaches fit specific system contexts |
+
+Humans bring context that cannot be encoded in prompts: organizational history, customer requirements, regulatory constraints, awareness of where the technical debt lives.
+
+### A RACI for review
+
+Define who is Responsible, Accountable, Consulted, and Informed for each feedback category:
+
+| Category | Responsible | Accountable | Consulted | Informed |
+|----------|-------------|-------------|-----------|----------|
+| Style violations | AI reviewer | Linter config owner | Style guide maintainer | PR author |
+| Security findings | AI SAST | Security team | DevSecOps | Engineering lead |
+| Logic correctness | Human reviewer | PR author | Domain expert | QA |
+| Architecture fit | Human reviewer | Tech lead | Architects | Team |
+| Test adequacy | AI + Human | PR author | QA lead | Team |
+
+Accountability always lands with a human.
+AI cannot bear responsibility for production incidents.
+The person who approves the PR owns the outcome.
+
+Put the RACI in onboarding materials.
+Revisit quarterly as AI capabilities evolve.
+
+## Three layers of review
+
+Microsoft's AI-powered code review supports over 90% of PRs across 5,000 repositories, processing 600,000 pull requests monthly.
+Their architecture separates review into three layers.
+
+### Layer 1: IDE-time feedback
+
+Real-time suggestions during coding catch issues before commit:
+
+- Syntax errors and type mismatches
+- Simple security patterns (hardcoded strings, unsafe functions)
+- Style guide violations
+- Test coverage hints
+
+The feedback loop is immediate.
+Write, see issue, fix.
+Nothing reaches version control that could have been caught locally.
+
+### Layer 2: PR-time automation
+
+Automated review runs when a PR opens:
+
+- Deeper static analysis than IDE tools perform
+- Cross-file consistency checks
+- AI-powered pre-review for conceptual issues
+- Automated test generation suggestions
+
+Results appear as PR comments before human review begins.
+Human reviewers see what automation flagged, reducing their scope.
+
+### Layer 3: Human review
+
+Human reviewers focus on what automation cannot evaluate:
+
+- Does this change align with the ticket requirements?
+- Does the approach fit the system's architectural direction?
+- Are there edge cases the tests don't cover?
+- Will this create maintenance burden others will inherit?
+
+Each layer handles what it does best.
+The three-layer model is how you scale review capacity without sacrificing quality.
+
+## Workflow configuration
+
+A complete workflow combines the layers with explicit handoffs.
+
+### PR description requirements
+
+Require structured PR descriptions that help both AI and human reviewers:
+
+```markdown
+## Intent
+[1-2 sentences explaining what this change accomplishes]
+
+## Proof it works
+- [ ] Tests pass locally
+- [ ] Manual verification steps completed
+- [ ] No regressions in affected areas
+
+## Risk and AI role
+- Risk tier: [low/medium/high]
+- AI-generated sections: [list files or "none"]
+
+## Review focus
+[1-2 specific areas where human input matters]
+```
+
+The "AI-generated sections" disclosure matters.
+It tells reviewers where to apply extra scrutiny for AI-specific failure modes: confabulation, package hallucinations, logic errors masked by confident presentation.
+
+### Risk-based routing
+
+Not all PRs need the same review depth.
+Configure routing based on risk signals:
+
+```yaml
+review_routing:
+  auto_approve:
+    conditions:
+      - files_changed < 5
+      - lines_changed < 50
+      - no_security_sensitive_paths
+      - all_tests_pass
+      - ai_review_confidence > 90
+
+  standard_review:
+    conditions:
+      - files_changed < 20
+      - no_schema_changes
+      - no_auth_changes
+    reviewers: 1
+
+  elevated_review:
+    conditions:
+      - schema_changes
+      - auth_changes
+      - cross_service_impact
+      - ai_generated_content > 50%
+    reviewers: 2
+    required_teams: ["security-team"]
+```
+
+Auto-approval works for small, low-risk, well-tested changes.
+Humans review when risk exceeds automation's judgment capacity.
+
+### Changes that always need human eyes
+
+Define which changes require human review regardless of AI confidence:
+
+- Schema migrations
+- Authentication and authorization logic
+- Payment processing code
+- Data handling and privacy-related code
+- Cross-service API contracts
+- Infrastructure and deployment configuration
+
+These areas have blast radii that exceed the cost of human review time.
+
+## Improvement mechanisms
+
+Workflows that work today will drift out of alignment as tools evolve and codebases change.
+Build improvement into the process.
+
+### Feedback loops
+
+Treat AI reviewers like production services with evaluations and tight feedback loops.
+
+**Weekly evaluation harness:**
+- Benchmark AI review outputs on curated PRs
+- Track acceptance rate of AI suggestions
+- Identify false positive patterns
+- Adjust prompts and configurations
+
+**Developer feedback mechanism:**
+- Allow developers to mark AI suggestions as false positives
+- Tune sensitivity settings based on patterns
+- Create ignore rules for specific code patterns
+
+Mature teams see 80-90% acceptance on AI-suggested fixes after three months of running feedback loops.
+Teams that skip this step plateau at 40-50% and eventually disable AI review.
+
+### Metrics worth tracking
+
+| Category | Metrics | What to look for |
+|----------|---------|------------------|
+| Quality | AI suggestion acceptance rate, escaped defect rate, production incident correlation | Over 80% acceptance, declining escaped defects |
+| Velocity | Time-to-first-review, PR cycle time, PRs merged per engineer | Stable or improving |
+| Efficiency | Reviewer minutes per PR, files reviewed by humans vs. flagged by AI | Declining human effort per PR |
+| Trust | Developer satisfaction surveys, prompt change approval rate | Increasing confidence |
+
+The efficiency metric matters most.
+If human review time per PR stays constant as AI adoption increases, the workflow isn't scaling.
+AI should reduce human effort per PR, not add another layer of work.
+
+### Quarterly review
+
+AI capabilities evolve faster than most organizational processes.
+Schedule quarterly reviews:
+
+- Which tasks can AI now handle that previously required humans?
+- Which AI-handled tasks are producing unacceptable error rates?
+- Where are bottlenecks forming?
+- What new AI capabilities should we evaluate?
+
+The RACI isn't static.
+It evolves as tools evolve.
+
+## Calibrating trust
+
+Only 3.8% of developers have high confidence in AI code without human review.
+Given current defect rates, that skepticism makes sense.
+
+But useful workflows need calibrated trust, not blanket distrust.
+
+### Building it
+
+1. **Start conservative**: Require human review for everything initially
+2. **Measure outcomes**: Track defect rates by review configuration
+3. **Expand selectively**: Auto-approve categories with proven low defect rates
+4. **Maintain oversight**: Periodic audits of auto-approved changes
+
+Trust follows evidence.
+Categories that consistently produce defects stay under human review.
+Categories that consistently pass can graduate to lighter-touch review.
+
+### The accountability floor
+
+Regardless of trust level, human accountability is non-negotiable.
+Someone owns the decision to merge.
+
+When an agent generates code, another agent reviews it, and automation approves it, someone still clicked a button.
+That person is responsible.
+Make this explicit in team agreements.
+
+## What needs to be in place first
+
+DORA 2025 identified seven capabilities that amplify AI's positive impact.
+Three directly affect review workflows:
+
+**Stable pipelines.**
+If your CI/CD breaks frequently, adding AI review adds another failure point.
+Fix pipeline reliability first.
+
+**Clean architecture.**
+Well-factored code is easier for both humans and AI to review.
+Architectural debt makes AI review less effective and human review more necessary.
+
+**Strong version control practices.**
+As AI increases code velocity, version control becomes a more important safety net.
+Robust branching, clear commit messages, and reliable rollback procedures matter more with AI, not less.
+
+Teams lacking these foundations should address them before scaling AI review.
+Otherwise AI accelerates the problems instead of solving them.
+
+## Maturity stages
+
+Organizations move through stages as AI review matures:
+
+**Stage 1: Augmentation.**
+AI assists human reviewers without replacing any steps.
+Humans see AI suggestions but make all decisions.
+This stage builds familiarity and calibrates trust.
+
+**Stage 2: Delegation.**
+Low-risk categories move to AI-primary review with human oversight.
+Style, formatting, and simple patterns get AI-handled.
+Humans focus on architecture, logic, and security.
+
+**Stage 3: Orchestration.**
+AI handles routing, triage, and initial review.
+Humans review what AI escalates or what AI cannot evaluate.
+Metrics drive continuous rebalancing of responsibilities.
+
+Most organizations currently operate between stages 1 and 2.
+Stage 3 requires calibrated trust and robust feedback loops that few have built.
+
+Don't skip stages.
+Each one builds the measurement, trust, and process maturity the next stage requires.
+
+## Module 8 summary
+
+This module covered the mechanics of AI-assisted code review: what changes when AI writes the code, what to watch for, how to configure tools, what to measure.
+This final page adds the organizational layer.
+
+Technical configuration matters less than organizational design.
+Teams that treat AI code generation as a process challenge rather than a technology challenge achieve 3x better adoption rates.
+
+The principles that hold up over time:
+
+- AI amplifies existing patterns. Fix review bottlenecks before adding AI.
+- Role separation follows competence. AI handles mechanical checks; humans handle judgment.
+- Accountability stays with humans. Someone owns the merge decision.
+- Trust follows evidence. Expand AI authority based on measured outcomes.
+- Improvement is continuous. Quarterly RACI reviews, weekly evaluation harnesses.
+- Prerequisites matter. Stable pipelines, clean architecture, strong version control.
+
+The goal isn't maximizing AI involvement.
+The goal is code quality and team velocity that hold up over time.
+AI is one input, not the outcome.

@@ -1,0 +1,11 @@
+{
+  "task": "asd-course",
+  "agent": "writer",
+  "stage": "completed",
+  "status": "completed",
+  "held": false,
+  "added_at": "2025-01-14T00:00:00Z",
+  "updated_at": "2026-01-27T10:43:11Z",
+  "last_session": "1769510505-68127",
+  "last_error": null
+}

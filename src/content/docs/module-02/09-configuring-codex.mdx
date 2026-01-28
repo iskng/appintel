@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Where Claude Code uses JSON settings files, Codex configures through TOML—a format designed for human readability with explicit typing. The primary configuration file lives at `~/.codex/config.toml`.
+Where Claude Code uses JSON settings files, Codex configures through TOML a format designed for human readability with explicit typing. The primary configuration file lives at `~/.codex/config.toml`.
 
 Codex's security model separates into two distinct layers: **sandbox modes** that define technical capabilities, and **approval policies** that control human oversight. Sandbox mode determines what Codex *can* do, while approval policy determines when it *must ask*.
 
@@ -40,9 +40,9 @@ Project-level configuration uses `.codex/config.toml` at the project root.
 
 ## Sandbox modes
 
-- **Read-only mode** — Most restrictive. Codex can read files and answer questions but cannot modify anything or run commands without explicit approval. Default for non-version-controlled directories.
-- **Workspace-write mode** — Permits modifications within the active workspace. Can edit files, run commands, and create new files—but only within the current directory. Default for version-controlled projects.
-- **Danger-full-access** — Removes all sandbox restrictions. Full filesystem access, network capabilities, and unrestricted command execution. Only for isolated environments.
+- **Read-only mode**   Most restrictive. Codex can read files and answer questions but cannot modify anything or run commands without explicit approval. Default for non-version-controlled directories.
+- **Workspace-write mode**   Permits modifications within the active workspace. Can edit files, run commands, and create new files but only within the current directory. Default for version-controlled projects.
+- **Danger-full-access**   Removes all sandbox restrictions. Full filesystem access, network capabilities, and unrestricted command execution. Only for isolated environments.
 
 ```bash
 codex --sandbox read-only
@@ -52,8 +52,8 @@ codex --sandbox danger-full-access  # Or: codex --yolo
 
 <Aside type="caution">
 Three critical restrictions apply even in workspace-write mode:
-1. `.git/` remains read-only—Codex cannot commit without escalation
-2. `.codex/` remains read-only—configuration cannot be modified by the agent
+1. `.git/` remains read-only Codex cannot commit without escalation
+2. `.codex/` remains read-only configuration cannot be modified by the agent
 3. Network access is disabled by default
 </Aside>
 

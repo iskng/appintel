@@ -13,7 +13,7 @@ Unlike conversation history that accumulates and eventually compacts, CLAUDE.md 
 This persistence makes it the most reliable way to encode project-specific knowledge that should survive across sessions.
 
 The file works through a simple mechanism: Claude Code reads CLAUDE.md contents and injects them into the system context before processing any user requests.
-This means every interaction—from simple file reads to complex refactoring tasks—begins with the same baseline understanding of project conventions, commands, and constraints.
+This means every interaction from simple file reads to complex refactoring tasks begins with the same baseline understanding of project conventions, commands, and constraints.
 The agent treats these instructions as immutable system rules with higher precedence than user-provided guidance during the conversation.
 
 Understanding how to structure this file effectively requires understanding three interconnected concerns: where files live in the hierarchy, how many instructions agents can reliably follow, and how token consumption affects session performance.
@@ -71,7 +71,7 @@ Most models show a "cognitive saturation zone" around 150-200 instructions where
 At higher instruction counts, degradation patterns diverge by model type:
 
 - **Reasoning models** (like Claude with extended thinking) maintain near-perfect performance until a critical threshold, then show rising variance
-- **Standard models** exhibit linear decay—each additional instruction slightly reduces adherence to all instructions
+- **Standard models** exhibit linear decay each additional instruction slightly reduces adherence to all instructions
 - **Older models** collapse exponentially, dropping from reasonable accuracy to near-random behavior
 
 Claude Code's system prompt already contains approximately 50 instructions governing core behavior.
@@ -98,7 +98,7 @@ A typical breakdown of context usage at session start:
 
 This baseline exists before any conversation begins.
 Each additional word in CLAUDE.md compounds across every subsequent interaction.
-A 2,000-token CLAUDE.md file—roughly 1,500 words—would more than double the memory component of context usage.
+A 2,000-token CLAUDE.md file roughly 1,500 words would more than double the memory component of context usage.
 
 The problem intensifies with long sessions.
 When context approaches capacity and Claude Code triggers auto-compaction, CLAUDE.md content survives while conversation history gets summarized.
@@ -106,7 +106,7 @@ This is the intended behavior: persistent rules should remain stable.
 But it also means bloated CLAUDE.md files continue consuming capacity even after compaction reduces everything else.
 
 Practitioners recommend keeping CLAUDE.md under 300 lines, with 60 lines or fewer as an optimal target.
-Boris Cherny, who created Claude Code, maintains a team CLAUDE.md of approximately 2,500 tokens—brief enough to stay effective while comprehensive enough to encode team conventions.
+Boris Cherny, who created Claude Code, maintains a team CLAUDE.md of approximately 2,500 tokens brief enough to stay effective while comprehensive enough to encode team conventions.
 
 ### The import mechanism
 
@@ -171,4 +171,4 @@ Two commands help verify memory configuration:
 When instructions appear to be ignored, these commands reveal common issues: a file in an unexpected location not loading, imports failing silently, or memory content consuming more tokens than expected.
 
 Understanding the hierarchy, respecting instruction limits, and monitoring token consumption provides the foundation for effective CLAUDE.md files.
-The next section examines what content belongs in these files—and equally important, what does not.
+The next section examines what content belongs in these files and equally important, what does not.

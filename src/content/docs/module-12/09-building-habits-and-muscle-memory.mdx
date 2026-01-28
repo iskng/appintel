@@ -1,0 +1,193 @@
+---
+title: "Building habits and muscle memory"
+module: 12
+page: 9
+section: "12.3"
+topic: "Developing sustainable AI-assisted development practices"
+sidebar:
+  order: 9
+---
+
+## Building habits and muscle memory
+
+Integration points identify where AI adds value.
+Habits determine whether that value persists.
+
+Enterprise adoption research keeps finding the same pattern: initial enthusiasm fades without deliberate habit formation.
+Weekly active usage rates depend on whether developers establish practices that become automatic rather than optional.
+
+## The skill atrophy warning
+
+Before building new habits, understand the risk they address.
+
+44% of organizations observe declining fundamental programming skills among junior developers.
+Over 40% of junior developers admit to deploying AI-generated code they don't fully understand.
+These statistics from Deloitte's 2025 Developer Skills Report describe organizations accumulating what practitioners call "vibe-coded messes"—functional code that nobody understands or can maintain.
+
+Here's the paradox: effective AI supervision requires the coding skills that may atrophy from overreliance.
+One Anthropic engineer put it bluntly: "I worry much more about the oversight and supervision problem than I do about my skill set."
+
+Engineer Luciano Nooijen, featured in MIT Technology Review, described the experience: "I was feeling so stupid because things that used to be instinct became manual, sometimes even cumbersome."
+His recommendation mirrors what athletes know—the only way to maintain coding instincts is to regularly practice fundamental tasks.
+
+Index.dev's guideline: maintain 20-30% of development work without AI assistance.
+This target balances productivity gains with skill preservation.
+Consistently exceeding 70-80% AI usage means over-reliance enters both the team's codebase and capabilities.
+
+## Core habit: think before you prompt
+
+The single most impactful habit separates effective practitioners from those who generate vibe-coded messes.
+
+Addy Osmani, Google Chrome engineering lead, puts it simply in his 2026 workflow: "Start with detailed specs before writing any code."
+The pattern: brainstorm specifications with AI, outline step-by-step plans, then code.
+Boris Cherny calls this "spec-first development"—creating a spec.md file before any implementation, treating the AI session as a structured collaboration rather than impulse-driven prompting.
+
+In practice:
+
+**Before opening a Claude Code session:**
+- What specific outcome do I need?
+- What context does the agent require that isn't in the codebase?
+- What constraints or requirements might be missed?
+- How will I verify the result?
+
+**During the session:**
+- Does my prompt contain the context I identified?
+- Am I asking for one specific thing or a vague capability?
+- Did I specify the verification criteria?
+
+Remember the METR study paradox.
+Developers expected 24% speedup, experienced 19% slowdown, yet believed they were 20% faster afterward.
+Without deliberate reflection, developers misassess whether AI is actually helping.
+The think-before-prompt habit forces that assessment before committing time to a session.
+
+## Core habit: ask, don't copy
+
+The second habit addresses the primary cause of vibe-coded messes: accepting code without understanding it.
+
+AWS CTO Werner Vogels named this "verification debt" at re:Invent 2025: "When you write code yourself, comprehension comes with the act of creation. When the machine writes it, you'll have to rebuild that comprehension during review."
+
+The ask-don't-copy habit: when accepting AI-generated code, first ask the agent to explain it.
+This creates the comprehension that wouldn't otherwise exist.
+
+```
+You: Explain this function before I accept it.
+     What are the edge cases?
+     What assumptions does it make about input?
+     Why this approach rather than alternatives?
+```
+
+If the explanation reveals misunderstanding, the code doesn't get accepted.
+If the explanation matches requirements, you've built the comprehension that enables future maintenance.
+
+This habit also calibrates trust.
+Research shows 76% of developers fall into a "red zone" where they experience frequent confabulations but have low confidence in AI output.
+Asking for explanations surfaces errors before they enter the codebase.
+
+## Quality control reflexes
+
+Beyond the core habits, specific reflexes protect code quality.
+
+**The compilation check.**
+Never accept code without seeing it compile.
+This sounds obvious, but 66% of developers report spending extra time fixing "almost-right" AI-generated code.
+Compilation errors that would be caught in seconds accumulate when developers accept suggestions without verification.
+
+**The test execution.**
+If the code has tests, run them.
+Anthropic's internal guidelines explicitly state: "Request implementation with verification checkpoints."
+Tests are the verification checkpoint.
+
+**The diff review.**
+Before committing, review the actual diff.
+AI-generated code tends toward larger changes than necessary.
+Reviewing the diff catches unnecessary modifications, removed safety checks, and scope creep.
+Claude Code checkpoints automatically save state before changes—use `/rewind` when diffs expand beyond scope.
+
+**The security scan.**
+45% of AI-generated code contains security vulnerabilities according to Veracode 2025 research.
+Automated security scanning catches patterns humans miss.
+This isn't extra overhead; it's baseline practice for any AI integration.
+
+## Version control discipline
+
+Git becomes verification infrastructure in ASD.
+
+**Checkpoint commits.**
+Create a WIP commit before requesting AI changes.
+The naming pattern: `WIP: before adding validation` or `WIP: before AI implements caching`.
+Time cost: approximately 30 seconds per commit.
+Recovery cost without checkpoints: 30 minutes to hours.
+
+Denis Volkhonskiy of Nebius Academy: "In most cases, it is better to roll back: this way you save tokens and have better output with fewer hallucinations."
+Checkpoint commits make rollback possible.
+
+**Small, frequent commits.**
+In traditional development, commits might represent a day's work.
+In ASD, each commit represents a verified checkpoint.
+Smaller commits enable bisection when something breaks—Git's debugging capabilities work only with granular history.
+
+**Meaningful commit messages.**
+The conventional commits format provides structure: `feat(auth): add two-factor authentication`.
+This matters for AI-assisted development because LLMs parse diffs effectively for debugging—but only when commit history provides meaningful context.
+
+**Branch hygiene.**
+Keep experimental AI work on branches.
+Squash trial-and-error commits before merging.
+The goal: production branches that maintainers and AI analyses can navigate without clutter.
+
+## Progressive skill development
+
+ASD proficiency develops through stages.
+Rushing to advanced capabilities without foundational habits produces the vibe-coded messes that undermine long-term productivity.
+
+**Stage 1: Autocomplete mastery.**
+Before using chat-based or agentic tools, develop reliable autocomplete habits.
+Accept, reject, or modify suggestions deliberately rather than reflexively.
+Build the code review instinct at the suggestion level.
+
+**Stage 2: Chat-based assistance.**
+Interactive dialogue requires different skills.
+Learn context management—what to include, what to omit.
+Develop the think-before-prompt habit here, where the stakes are lower.
+
+**Stage 3: Agentic tools.**
+Claude Code and Codex CLI require plan-execute-iterate thinking.
+These tools modify multiple files autonomously.
+The verification habits—checkpoint commits, diff review, test execution—become mandatory rather than optional.
+
+**Stage 4: Multi-tool orchestration.**
+Running parallel agent sessions requires the skills of a technical lead supervising multiple developers.
+RedMonk research notes: "So far, the only people successfully using parallel agents are senior+ engineers."
+This stage requires mastery of all previous stages.
+
+Rushing stages produces the paradox documented in the METR study.
+Experienced developers working on familiar codebases were 19% slower with AI tools because the tools disrupted established workflows without replacing them with something better.
+Progressive development avoids this by building capabilities that compound rather than conflict.
+
+## The golden rule
+
+One principle governs all these habits:
+
+AI handles the "how."
+Humans decide the "what" and "why."
+
+This division of labor preserves value on both sides.
+
+The "what": system architecture, business logic decisions, security requirements, coding standards.
+These require context that can't be conveyed in prompts and judgment that can't be generated by models.
+
+The "how": implementation code, boilerplate, test generation, documentation.
+These benefit from speed and don't require the judgment that makes human contribution valuable.
+
+Organizations that blur this boundary—delegating the "what" to agents—accumulate architectural debt alongside vibe-coded messes.
+Organizations that maintain it—humans directing, agents executing, humans verifying—achieve the compound productivity gains documented in enterprise case studies.
+
+Think before prompting ensures human judgment precedes AI execution.
+Ask, don't copy ensures comprehension remains with humans.
+Quality control reflexes ensure verification happens.
+Version control discipline ensures recovery is possible.
+Progressive development ensures skills accumulate rather than atrophy.
+
+Building these habits takes time.
+Jellyfish research suggests 3-6 months for foundational proficiency, with optimization continuing through the first year.
+The investment is front-loaded; the returns compound.

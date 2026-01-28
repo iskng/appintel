@@ -1,0 +1,13 @@
+{
+  "session_id": "1769066415-17279",
+  "task": "asd-course",
+  "agent": "writer",
+  "stage": "write",
+  "status": "finished",
+  "started_at": "2026-01-22T07:20:15Z",
+  "finished_at": "2026-01-22T07:26:34Z",
+  "next_stage": "edit",
+  "pid": 17279,
+  "host": "Bs-MacBook-Pro.local",
+  "repo_root": "/Users/user/Documents/writing/appintel"
+}

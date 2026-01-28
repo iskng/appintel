@@ -1,0 +1,212 @@
+---
+title: "Strategic context front-loading"
+module: 3
+page: 9
+section: "3.3"
+topic: "The hybrid approach; what to front-load vs retrieve dynamically; progressive disclosure patterns"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The previous pages established how context accumulates and degrades during conversations.
+This page addresses a different question: what information should agents receive at the start of a session versus what they should discover dynamically as work progresses?
+
+## The front-loading dilemma
+
+The instinct when working with agents is to provide everything upfront.
+If context is important, surely more context is better?
+
+Research contradicts this intuition.
+Chroma's studies show that as tokens in the context window increase, model accuracy on information retrieval tasks decreases by 20-50% once context exceeds 100,000 tokens.
+The "effective context window" is substantially smaller than advertised limits.
+
+<Aside type="caution">
+Giving agents MORE context can reduce accuracy from 87% to 54%.
+The performance penalty for context overload often exceeds the penalty for missing information.
+</Aside>
+
+Exhaustive front-loading creates additional problems:
+
+**Context pollution**   Irrelevant information dilutes the signal from relevant information.
+Each additional token competes for attention in the same finite window.
+
+**Stale data**   Pre-loaded content may become outdated during extended sessions.
+API documentation, configuration values, and file contents change; pre-loaded copies do not.
+
+**Tool confusion**   Bloated context with extensive tool definitions creates ambiguous decision points.
+If a human engineer cannot definitively choose between tools from the description, neither can the agent.
+
+Yet insufficient context causes its own failures.
+Agents lacking relevant documentation generate confabulated APIs.
+Missing architectural context produces code that contradicts established patterns.
+
+The solution is not "more context" or "less context" but *strategic* context: placing the right information where the agent will encounter it at the right time.
+
+## The hybrid approach
+
+The most effective strategy combines static pre-loading with dynamic retrieval.
+Anthropic describes this as a hybrid approach: "retrieving some data up front for speed, while enabling autonomous exploration at the agent's discretion."
+
+Claude Code exemplifies this pattern:
+
+- **CLAUDE.md files load automatically**   Project conventions, build commands, and architectural decisions are always present
+- **File contents load on demand**   The `glob` and `grep` primitives enable targeted discovery rather than wholesale loading
+- **Tool results arrive at runtime**   Database queries, API responses, and external data fetch when needed
+
+This architecture avoids both failure modes.
+Essential context is always available.
+Detailed information loads precisely when relevant.
+
+### The three-tier model
+
+Effective front-loading operates across three tiers of availability:
+
+| Tier | Content | Loading Behavior |
+|------|---------|------------------|
+| **Always present** | System instructions, project configuration, tool definitions | Loaded at session start |
+| **Loaded on trigger** | Detailed documentation, skill-specific instructions | Loaded when specific task types begin |
+| **Fetched on demand** | File contents, query results, external data | Retrieved through tool calls during work |
+
+This tiered approach enables near-unlimited effective context.
+Only the first tier consumes baseline context budget.
+Subsequent tiers expand capacity without degrading performance.
+
+## What to front-load
+
+Front-loading is appropriate for information that meets specific criteria: it must be frequently needed, stable over time, and expensive to rediscover.
+
+### System instructions and identity
+
+The foundational prompt that establishes agent behavior should load at the start of every session.
+This content rarely changes and shapes interpretation of everything that follows.
+Placing it at the beginning also optimizes for the U-shaped attention curve information at context boundaries receives more attention than middle-positioned content.
+
+### Project configuration
+
+CLAUDE.md files, build commands, and technology stack information belong in the always-present tier.
+These facts apply to nearly every task.
+Restating "we use TypeScript with strict mode" in every prompt wastes tokens and risks inconsistency.
+
+<Aside type="tip">
+Studies show effective CLAUDE.md files average 485-535 words.
+Beyond this threshold, additional content often degrades rather than improves performance.
+</Aside>
+
+### Tool definitions
+
+The available tools shape what actions an agent considers possible.
+Changing tool definitions mid-session invalidates KV-cache and forces reprocessing.
+Define tools once at the start and keep that definition stable.
+
+### Critical constraints
+
+Security boundaries, files that must not be modified, and non-negotiable requirements warrant front-loading.
+An agent cannot respect constraints it does not know about.
+These high-stakes items justify their constant context consumption.
+
+## What to retrieve dynamically
+
+Dynamic retrieval is appropriate for information that is large, specific to particular tasks, or likely to change.
+
+### File contents
+
+Rather than loading entire files into context, agents should maintain awareness of what files exist and retrieve contents when needed.
+Claude Code's approach tracking recently accessed files but loading full contents on demand demonstrates this pattern.
+
+The `glob` primitive enables pattern-based discovery.
+The `grep` primitive enables content-based search.
+Together, they allow agents to navigate codebases without pre-loading everything.
+
+### Database and API results
+
+Executing targeted queries at runtime produces current data.
+Pre-loading database snapshots risks operating on stale information.
+The latency cost of runtime queries is usually preferable to the accuracy cost of outdated data.
+
+### Similar code examples
+
+Research on retrieval-augmented code generation reveals a counterintuitive finding.
+While in-context code from the current repository and API documentation significantly improve results, retrieved similar code examples often introduce noise.
+The AllianceCoder study documented up to 15% performance degradation from similarity-based code retrieval.
+
+<Aside type="note">
+Prioritize contextual code and targeted API information over similarity-based pattern retrieval.
+More retrieved examples is not always better.
+</Aside>
+
+### Verbose documentation
+
+Reference documentation for edge cases and advanced features should load only when specific scenarios require it.
+Progressive disclosure keeps baseline context lean while enabling deep dives when needed.
+
+## Progressive disclosure patterns
+
+Progressive disclosure structures context to unfold as work progresses rather than arriving all at once.
+The agent starts with minimal context and discovers additional information through exploration.
+
+### The signal advantage
+
+File hierarchies, naming conventions, and directory structures provide signals for progressive discovery.
+An agent examining a `src/api/` directory infers that API-related code lives there.
+Timestamps on files indicate which are recent.
+These signals guide navigation without explicit instruction.
+
+<Aside type="tip">
+Let agents explore rather than pre-load.
+Navigation through file systems produces targeted context that exhaustive loading cannot match.
+</Aside>
+
+### Metadata-first loading
+
+Skills and capabilities can expose themselves through minimal metadata name plus description while deferring detailed instructions until invoked.
+This pattern enables agents to know what they *can* do without loading the full instructions for everything they *might* do.
+
+The three-tier model applies here:
+1. Skill name and brief description (always present)
+2. Complete skill instructions (loaded when selected)
+3. Reference materials and examples (loaded for specific scenarios)
+
+### Handoff documents
+
+When context must transfer across boundaries between sessions or between agents structured handoff documents preserve essential information in compact form.
+A well-structured handoff captures goals, progress, decisions, and next steps in 500-800 words.
+The same information spread across full conversation history might consume 10,000+ tokens.
+
+The handoff pattern converts accumulated context into front-loadable context for subsequent work.
+
+## The economics of front-loading
+
+Context strategy has direct cost implications.
+Modern providers differentiate pricing between cached and uncached tokens:
+
+- Cached tokens: $0.30 per million tokens
+- Uncached tokens: $3.00 per million tokens (10x more expensive)
+
+Stable prefixes system instructions, project configuration, tool definitions can achieve cache hits across multiple requests.
+Unstable content at the beginning of context invalidates caches and increases costs.
+
+The optimization guideline: keep the prefix stable, place variable content at the end.
+Even a single-token difference in the prefix invalidates the cache.
+
+<Aside type="note">
+KV-cache hit rate directly affects both latency and cost.
+Design context structure with cache efficiency in mind.
+</Aside>
+
+## Practical implementation
+
+Strategic front-loading integrates into workflow through deliberate design rather than ad hoc decisions.
+
+**Project setup**: Invest in CLAUDE.md files that provide high-value, stable context.
+Keep these files focused the goal is essential information, not comprehensive documentation.
+
+**Session initialization**: Establish the task clearly in opening exchanges.
+Front-load constraints and requirements that apply throughout the session.
+
+**Mid-session retrieval**: Use tools to gather detailed information as needed.
+Allow the agent to navigate to relevant content rather than providing everything speculatively.
+
+**Handoff discipline**: When sessions must span context boundaries, create structured summaries that capture decisions and progress in transferable form.
+
+The hybrid approach transforms context from a constraint into a design tool.
+By placing information strategically across tiers always present, loaded on trigger, fetched on demand the effective context available to agents expands well beyond the raw token limit while maintaining the focus that produces quality output.

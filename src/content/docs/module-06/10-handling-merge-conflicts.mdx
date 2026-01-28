@@ -1,0 +1,212 @@
+---
+title: "Handling Agent-Generated Merge Conflicts"
+module: 6
+page: 10
+section: "6.3"
+topic: "AI-powered conflict resolution tools, semantic merging, and when human judgment remains essential"
+sidebar:
+  order: 10
+---
+
+## Handling agent-generated merge conflicts
+
+Prevention beats resolution.
+Worktrees, clear task boundaries, and disciplined branch management keep most conflicts from occurring.
+But when multiple agents work on a codebase, when feature branches diverge for weeks, or when concurrent development touches overlapping areas, conflicts happen.
+
+AI tools that generate merge conflicts can also help resolve them.
+These tools work best as accelerators, though not replacements for human judgment.
+
+## AI-powered conflict resolution tools
+
+The tooling landscape here changes quickly.
+What follows is accurate as of late 2025, but expect new entrants and capability shifts.
+
+**JetBrains AI Assistant** adds a "Merge with AI" button to the Merge Revisions dialog.
+When conflicts occur, the assistant analyzes both versions and proposes merged results.
+The feature works across IntelliJ IDEA, WebStorm, PyCharm, and other JetBrains IDEs.
+You can review each resolution individually before accepting.
+Available on the AI Pro tier ($10/month) or as part of the All Products Pack.
+
+**GitKraken Desktop 11.2** (June 2025) introduced "Auto-resolve with AI" for merge conflicts.
+What distinguishes GitKraken's approach is transparency: each resolution includes an explanation of why specific lines were chosen, along with confidence levels for each code chunk.
+The confidence indicator helps identify which resolutions need closer scrutiny.
+GitKraken also includes a Team View feature that warns when multiple developers edit the same file before anyone opens a pull request, catching potential conflicts earlier in the workflow.
+
+**VS Code with GitHub Copilot** added AI merge resolution in version 1.105 (October 2025).
+When you open a file with Git merge conflict markers, a new action appears that kicks off an agentic workflow.
+The AI receives the merge base (the common ancestor commit) plus changes from both branches, then attempts to preserve the intent of each change.
+This differs from simpler pattern matching because it considers what both developers were trying to accomplish, not just what text they changed.
+
+**Claude Code** handles merge conflicts as part of its broader Git workflow.
+Natural language commands like "resolve the merge conflicts in this file" work within terminal sessions.
+Claude Code's conflict resolution draws on the codebase context it has built during the session.
+Anthropic recommends worktrees for prevention, but when conflicts do occur, the agent can assist.
+
+**Cursor** added "Resolve in Chat" in version 1.2 (July 2025).
+Clicking the button in the merge conflict UI sends both versions to the agent for analysis.
+Early user reports note that some models require multiple attempts for complex conflicts.
+Not fully reliable yet.
+
+## Semantic versus syntactic merging
+
+Traditional Git merge operates at the text level.
+It compares files line by line, detecting conflicts when the same lines change in both branches.
+This syntactic approach cannot understand what the code means only whether the characters differ.
+
+Semantic merging understands code as code rather than text.
+It parses syntax trees, tracks operations like method moves and symbol renames, and reasons about what changes were intended.
+Where syntactic merge sees "lines 45-52 changed in both branches," semantic merge sees "Branch A moved this method to a new file while Branch B modified its implementation."
+
+The difference matters in practice.
+Consider a refactoring branch that renames a function from `calcTotal` to `calculateTotal` across the codebase.
+Meanwhile, another branch adds new calls to the original function name.
+Syntactic merging may succeed no lines conflict directly but the new calls now reference an undefined function.
+This is a semantic conflict: the merge produces code that compiles but fails at runtime.
+
+AI-powered merge tools aim for semantic understanding but vary in capability.
+MergeBERT, a Microsoft Research project, reformulates conflict resolution as a classification task using transformer models trained on real-world merges.
+It achieves 64-69% resolution accuracy and generalizes across Java, JavaScript, TypeScript, and C# with zero-shot transfer.
+Specialized tools like Harmony AI (focused on Android updates) report 88-90% resolution rates using fine-tuned small language models.
+
+No tool hits 100%.
+Research on MergeBERT found that 16% of conflicts require information not present in the conflicting files themselves context from other files, documentation, or developer intent that lives only in someone's head.
+
+## The 70% efficiency gain
+
+ARCAD Software reports that AI merge conflict resolution can reduce discovery and resolution time by up to 70%.
+This statistic captures the mechanical portion of conflict resolution: identifying what changed, understanding the two versions, and proposing merged code.
+
+The efficiency gain comes from eliminating the tedious comparison work.
+Instead of manually reading through diff markers, tracing variable renames, and mentally merging logic, you receive a proposed resolution with an explanation.
+Reviewing a suggestion takes less time than constructing it from scratch.
+
+But "up to 70%" carries qualifiers.
+Simple conflicts adjacent line changes, non-overlapping modifications within a file resolve quickly with or without AI.
+Complex conflicts interacting logic changes, refactored code structures, design-level disagreements require human understanding that AI cannot fully provide.
+
+The pattern holds across ASD work: AI accelerates the mechanical parts while humans handle the conceptual parts.
+
+## Always review suggestions
+
+AI merge resolution suggestions require human review before acceptance.
+This is not optional.
+
+The reasons are practical and fundamental.
+
+AI tools make mistakes.
+Cursor users report that models sometimes fail on first attempts.
+A Microsoft study on MergeBERT found that in 46% of cases, developers judged AI suggestions unacceptable even for a tool specifically trained on merge resolution.
+The code may compile but behave incorrectly.
+
+Semantic conflicts escape detection.
+AI tools focus on producing syntactically correct merged code.
+They may miss subtle semantic issues: wrong variable in a calculation, incorrect method called due to similar naming, logic that compiles but violates business rules.
+A merge that passes tests may still contain bugs that surface later.
+
+Context lives outside the files.
+Some conflicts reflect design decisions that are not documented in code.
+Two developers may have intentionally made incompatible changes one approach must be chosen, not merged.
+The AI cannot know which interpretation aligns with product direction.
+
+Accountability stays with developers.
+When merged code causes production issues, "the AI suggested it" does not work as an excuse.
+Developers own the code they commit.
+Review transforms AI suggestions from authoritative decisions into starting points for human judgment.
+
+When reviewing AI-resolved conflicts:
+
+1. Read the explanation if the tool provides one (GitKraken does; not all tools do)
+2. Trace through the logic of the merged code, not just the diff
+3. Check that both original intentions are preserved or confirm that one was intentionally chosen over the other
+4. Verify variable names, method calls, and import statements
+5. Look for subtle errors: wrong variable selected, missing null check, inverted condition
+
+## Run tests after resolution
+
+Every conflict resolution AI-assisted or manual requires testing before the merge completes.
+
+This is not new advice, but it becomes more critical with AI resolution.
+The failure mode has shifted.
+Manual resolution fails obviously: incomplete merges, visible syntax errors, clearly wrong code.
+AI resolution fails subtly: clean code that does the wrong thing.
+
+The testing sequence:
+
+```bash
+# After resolving conflicts (manually or with AI)
+# 1. Build first - catch syntax/import issues
+npm run build
+
+# 2. Run tests - catch logic issues
+npm test
+
+# 3. If applicable, run type checking separately
+npm run typecheck
+
+# 4. Only then stage the merge resolution
+git add .
+git commit
+```
+
+A specific anti-pattern from the field: a Claude Code session resolved multiple conflicts without validating between resolutions.
+The result included duplicate imports, missing state variables, and triplicated UI sections errors that accumulated because no check happened between steps.
+The fix required `git reset --hard HEAD` and starting over.
+
+Validate after each conflict resolution, not after resolving all conflicts.
+Each resolution builds on previous code state.
+Errors compound.
+
+For large merge operations with many conflicts:
+
+```bash
+# Resolve one file at a time, testing between each
+git checkout --conflict=merge src/auth/handler.ts
+# Resolve with AI assistance
+npm test -- --testPathPattern=auth
+git add src/auth/handler.ts
+
+git checkout --conflict=merge src/api/routes.ts
+# Resolve with AI assistance
+npm test -- --testPathPattern=api
+git add src/api/routes.ts
+
+# Continue until all conflicts resolved
+git commit
+```
+
+This incremental approach catches errors at their source rather than debugging a broken build after all conflicts are ostensibly resolved.
+
+## Prevention features
+
+AI tools increasingly focus on preventing conflicts rather than just resolving them.
+
+Early detection catches conflicts before they require resolution.
+GitKraken's Team View shows which files are being edited across the team in real time.
+If two developers are modifying the same file on different branches, the interface surfaces this before either opens a pull request.
+The conflict can be coordinated away rather than resolved after the fact.
+
+Continuous integration against main reduces conflict severity.
+The longer a branch diverges from main, the more conflicts accumulate.
+Teams using the rebase-before-PR model (covered in the previous section) keep branches current, ensuring conflicts are small and recent rather than large and stale.
+
+File-level coordination in worktree workflows prevents conflicts at the source.
+When analyzing tasks for parallel execution, identify files likely to be touched by each agent.
+Tasks with overlapping file dependencies should run sequentially, not in parallel.
+The extra minutes of sequential execution beat hours of conflict resolution.
+
+Semantic conflict detection remains an emerging area.
+Current tools focus on textual conflicts changes to the same lines.
+Semantic conflicts (changes that merge cleanly but interact incorrectly) require running tests to catch.
+Some research tools, like LLMinus for the Linux kernel, incorporate build testing into the merge process to surface semantic issues automatically.
+
+The hierarchy of effort, roughly:
+
+Prevention through task isolation and clear boundaries is least effort.
+Early detection through team visibility and frequent integration is moderate effort.
+Resolution with AI assistance and human review takes significant effort.
+Debugging in production after undetected semantic conflicts is the worst outcome and greatest effort.
+
+AI merge tools operate at that third level.
+They make resolution faster, but they do not eliminate the need for prevention and early detection.
+The best merge conflict is the one that never occurs.

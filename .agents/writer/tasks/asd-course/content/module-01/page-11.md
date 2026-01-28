@@ -16,7 +16,7 @@ cd ~/projects/myapp
 codex
 ```
 
-This opens a full-screen terminal UI—a distinct visual style from Claude Code's inline interface.
+This opens a full-screen terminal UI a distinct visual style from Claude Code's inline interface.
 Alternatively, pass an initial prompt directly:
 
 ```bash
@@ -36,7 +36,7 @@ This mode is appropriate when learning the tool or working in sensitive codebase
 **Auto-edit mode** (`--auto-edit`) allows automatic file modifications within the working directory but still prompts before running shell commands.
 This balances speed with safety for active development.
 
-**Full-auto mode** (`--full-auto`) handles everything autonomously—file edits, command execution, and iteration.
+**Full-auto mode** (`--full-auto`) handles everything autonomously file edits, command execution, and iteration.
 Reserve this for well-defined tasks in isolated environments or under version control.
 
 Switch modes mid-session using the `/approvals` slash command.
@@ -56,4 +56,4 @@ Pressing `y` applies the change; `e` opens an editor to modify the proposal; `N`
 > This provides an easy revert path if results are unexpected.
 
 The interaction is more transactional than Claude Code's conversational flow.
-Codex presents discrete actions for approval rather than extended dialogue—a design reflecting its sandbox-first security philosophy.
+Codex presents discrete actions for approval rather than extended dialogue a design reflecting its sandbox-first security philosophy.

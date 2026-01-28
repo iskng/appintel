@@ -8,7 +8,7 @@ sidebar:
 import { Aside, Steps } from '@astrojs/starlight/components';
 
 The previous pages established the context hierarchy and examined failure patterns.
-This page begins the detailed exploration of each layer, starting with project context—the persistent information that shapes every agent interaction before a single prompt is written.
+This page begins the detailed exploration of each layer, starting with project context the persistent information that shapes every agent interaction before a single prompt is written.
 
 Project context is the most leveraged form of context engineering.
 Information placed here loads automatically into every conversation, eliminating repetitive explanation and establishing the constraints that enable focused work.
@@ -30,14 +30,14 @@ The investment pays dividends beyond agentic workflows.
 
 When an agent begins work on a codebase, it gathers context through several mechanisms:
 
-**File system exploration** — Agents traverse directories, reading file names and folder structures.
+**File system exploration**   Agents traverse directories, reading file names and folder structures.
 This navigation builds a mental map of where different types of code live.
 
-**Code reading** — Reading source files reveals patterns: how components are structured, what libraries are imported, how functions are named.
+**Code reading**   Reading source files reveals patterns: how components are structured, what libraries are imported, how functions are named.
 
-**Configuration files** — Package manifests, build configurations, and linter rules provide metadata about project conventions.
+**Configuration files**   Package manifests, build configurations, and linter rules provide metadata about project conventions.
 
-**Documentation files** — README files, inline comments, and dedicated documentation directories offer explicit guidance.
+**Documentation files**   README files, inline comments, and dedicated documentation directories offer explicit guidance.
 
 Each mechanism contributes to the agent's working model of the project.
 Gaps in any area force the agent to infer, which introduces opportunities for confabulation.
@@ -138,7 +138,7 @@ Each inconsistency increases the probability of misplacement.
 
 ### Function and variable naming
 
-Agents extract "literal features"—the semantic content of names—rather than fully understanding logical behavior.
+Agents extract "literal features" the semantic content of names rather than fully understanding logical behavior.
 This makes descriptive naming critical for accurate code generation.
 
 **Effective names reveal purpose:**
@@ -216,7 +216,7 @@ Agents benefit from configurations that can be read directly.
 
 ## The implicit-explicit balance
 
-Project context divides into implicit context—patterns that must be inferred from code—and explicit context—guidance written in documentation files.
+Project context divides into implicit context patterns that must be inferred from code and explicit context guidance written in documentation files.
 
 **Implicit context:**
 - Folder structure
@@ -270,4 +270,4 @@ Weak project context forces repeated explanation that consumes tokens and introd
 
 This page has examined how codebase structure, naming, and configuration provide implicit project context.
 The next page addresses explicit context: documentation written specifically to guide agent behavior.
-Understanding implicit context clarifies what explicit documentation must address—the gaps between what can be inferred and what must be stated.
+Understanding implicit context clarifies what explicit documentation must address the gaps between what can be inferred and what must be stated.

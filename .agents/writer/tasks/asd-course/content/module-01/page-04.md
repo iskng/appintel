@@ -9,7 +9,7 @@ topic: "Architecture, philosophy, and capabilities"
 ## Claude Code: Architecture and philosophy
 
 Claude Code is Anthropic's terminal-based coding agent, released in February 2025.
-It represents a deliberate architectural choice: rather than embedding AI into an IDE, Claude Code meets developers in the terminal—the interface that works across every development environment.
+It represents a deliberate architectural choice: rather than embedding AI into an IDE, Claude Code meets developers in the terminal the interface that works across every development environment.
 
 The design follows Unix philosophy.
 Claude Code is composable and scriptable, designed to integrate with existing workflows rather than replace them.
@@ -30,7 +30,7 @@ The developer directs and reviews; the agent implements and verifies.
 
 ### Context and memory
 
-Claude Code uses a 200,000-token context window—roughly 500 pages of text.
+Claude Code uses a 200,000-token context window roughly 500 pages of text.
 Project-specific knowledge persists through `CLAUDE.md` files, which configure behavior, document conventions, and encode institutional knowledge.
 These files load automatically, providing agents with the context that would otherwise require repeated explanation.
 

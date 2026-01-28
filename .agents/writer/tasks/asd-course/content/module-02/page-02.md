@@ -9,7 +9,7 @@ topic: "The 200k token reality and why bigger windows don't equal better underst
 ## Context windows in practice
 
 The previous section introduced how agents navigate codebases through tools like Glob, Grep, and Read.
-Each file read, each search result returned, each directory listed—all consume tokens from a finite budget called the **context window**.
+Each file read, each search result returned, each directory listed all consume tokens from a finite budget called the **context window**.
 Understanding how context windows work in practice, including their non-obvious limitations, is essential for effective ASD.
 
 ### The 200k token reality
@@ -17,7 +17,7 @@ Understanding how context windows work in practice, including their non-obvious 
 Claude Code operates with approximately 200,000 tokens of context.
 Enterprise plans extend this to 500,000 tokens, and a 1 million token beta is available for certain Claude models.
 Codex provides roughly 192,000 tokens.
-These are substantial capacities—200,000 tokens represents approximately 150,000 words or 400-500 pages of prose.
+These are substantial capacities 200,000 tokens represents approximately 150,000 words or 400-500 pages of prose.
 
 The scale invites a reasonable assumption: larger context windows should enable better understanding of complex codebases.
 Load more files, provide more history, give the agent everything it might need.
@@ -33,7 +33,7 @@ Research from Stanford and Meta, published in 2024, demonstrated a consistent pa
 The study, titled "Lost in the Middle: How Language Models Use Long Contexts," revealed a distinctive U-shaped performance curve.
 
 Models perform best when relevant information appears at the very beginning (primacy bias) or very end (recency bias) of the context.
-Performance degrades significantly—by 15 to 20 percentage points—when critical information is positioned in the middle.
+Performance degrades significantly by 15 to 20 percentage points when critical information is positioned in the middle.
 
 The findings were stark.
 In multi-document retrieval tests, GPT-3.5-Turbo's accuracy with information placed mid-context dropped below its closed-book performance.
@@ -52,7 +52,7 @@ A critical architectural decision buried in the middle of a long conversation ma
 The assumption that context capacity improvements translate to performance improvements encounters three fundamental problems.
 
 **Signal dilution** occurs as context length increases.
-Adding more files, more conversation history, more documentation does not merely provide more information—it also dilutes the relevance of existing information.
+Adding more files, more conversation history, more documentation does not merely provide more information it also dilutes the relevance of existing information.
 The critical function signature becomes one needle among thousands of lines of semi-relevant code.
 
 Research on context length and accuracy demonstrates this effect directly: model performance often peaks well below maximum context capacity.
@@ -68,7 +68,7 @@ Long before information exceeds context window size, the transformer's ability t
 The model can hold the tokens but cannot effectively reason across them.
 
 The practical recommendation from practitioners: stay within 80% of the practical limit (not the theoretical one) for complex work.
-For a 200,000 token window, this means treating roughly 160,000 tokens as the ceiling—and recognizing that optimal performance often occurs well below that.
+For a 200,000 token window, this means treating roughly 160,000 tokens as the ceiling and recognizing that optimal performance often occurs well below that.
 
 ### When context windows fill
 
@@ -79,7 +79,7 @@ During compaction, Claude Code analyzes the conversation, identifies key informa
 The agent then continues with preserved but condensed context.
 
 The `/compact` command triggers this process manually.
-Strategic manual compaction at logical breakpoints—after completing a feature, before starting a new task—prevents the system from compacting mid-task when you have less control over what gets preserved.
+Strategic manual compaction at logical breakpoints after completing a feature, before starting a new task prevents the system from compacting mid-task when you have less control over what gets preserved.
 
 ```bash
 # Manual compaction with preservation instructions
@@ -124,7 +124,7 @@ Read specific sections, use line offsets, target the minimal relevant code.
 
 **Reset at natural boundaries.**
 Context accumulated during one task often becomes noise for the next.
-The conversation history of debugging an authentication issue provides little value when implementing a new payment feature—and may actively confuse the agent.
+The conversation history of debugging an authentication issue provides little value when implementing a new payment feature and may actively confuse the agent.
 
 **Use sub-agents for exploration.**
 Claude Code's Explore agent conducts investigations in isolated context, returning only distilled findings.
@@ -142,7 +142,7 @@ The solution is not waiting for larger windows.
 
 The solution is treating context as a scarce resource requiring deliberate engineering: selecting the minimal set of high-signal tokens that maximize the likelihood of the desired outcome.
 
-This discipline—context engineering—represents a fundamental skill in ASD.
+This discipline context engineering represents a fundamental skill in ASD.
 Larger context windows provide more headroom for complex tasks, but they do not eliminate the need for careful context curation.
 A well-managed 50,000 token context often outperforms a carelessly assembled 200,000 token context.
 

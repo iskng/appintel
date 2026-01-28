@@ -150,9 +150,9 @@ See style/voice.md for complete markdown formatting guide.
 **After each loop:** Update editorial_plan.md, signal completion with appropriate `--next` flag.
 
 **Completion signals:**
-- More pages in module: `metagent finish write --next write`
-- Module complete, more modules: `metagent finish write --next plan`
-- All modules complete: `metagent finish write`
+- More pages in module: `metagent --agent writer finish write --next write`
+- Module complete, more modules: `metagent --agent writer finish write --next plan`
+- All modules complete: `metagent --agent writer finish write`
 
 **Source of truth:**
 - outline/structure.md → Module topics (what to cover)

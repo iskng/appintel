@@ -1,0 +1,202 @@
+---
+title: "The confidence calibration problem"
+module: 12
+page: 5
+section: "12.2"
+topic: "Why AI confidence doesn't track accuracy, the research behind overconfidence, and recognizing when capability falls short of certainty"
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## The confidence-accuracy gap
+
+The previous page presented reliability statistics.
+This one addresses something more insidious: the gap between how confident agents sound and how accurate they actually are.
+
+Every response arrives with the same assured tone.
+Correct answers and wrong answers are delivered identically.
+The model has no mechanism to signal "I'm less sure about this one."
+That uniformity creates a calibration problem—developers must decide which outputs to trust without any help from the agent itself.
+
+Human experts calibrate confidence to competence.
+When a senior engineer says "I think this will work" versus "I'm certain this is correct," the hedging carries information.
+Uncertainty signals that additional verification is warranted.
+Agents lack this graduated confidence.
+Every output arrives with full conviction.
+
+## Why models confabulate: the training incentive
+
+OpenAI's September 2025 research paper "Why Language Models Hallucinate" explained the root cause: standard training rewards guessing over acknowledging uncertainty.
+
+A simple example illustrates the problem.
+If a model is asked for someone's birthday but doesn't know the answer, guessing "September 10" gives it a 1-in-365 chance of being right.
+Saying "I don't know" guarantees zero points.
+Under accuracy-only scoring—the metric that dominates leaderboards and model cards—the optimal strategy is always to guess.
+
+The researchers put it bluntly: "Accuracy-only scoreboards dominate leaderboards and model cards, motivating developers to build models that guess rather than hold back."
+
+This incentive structure optimizes for confident guessing.
+The training process systematically removes "I don't know" from the model's behavioral repertoire.
+What remains is a system that produces plausible-sounding output for every input, whether or not the model has sufficient knowledge.
+
+The problem is also mathematically structural.
+Research from Xu et al. established that "LLMs cannot learn all the computable functions and will therefore inevitably hallucinate if used as general problem solvers."
+Some level of confident-but-wrong output isn't a bug awaiting a fix—it's a feature of the architecture.
+
+<Aside type="note" title="The technical term">
+Module 5 established "confabulation" as the preferred term over "hallucination."
+The mechanism here—producing plausible output to fill gaps—is precisely what confabulation describes.
+The model completes the expected pattern rather than acknowledging the gap.
+</Aside>
+
+## CMU research: overconfidence that doesn't learn
+
+Carnegie Mellon researchers Trent Cash and Daniel Oppenheimer published findings in *Memory & Cognition* in July 2025 that quantified how AI overconfidence works.
+
+They tested ChatGPT, Gemini, Claude Haiku, and Claude Sonnet on prediction tasks: football games, Oscar winners, image identification.
+The results revealed something unsettling about how humans and LLMs differ in handling performance feedback.
+
+Humans calibrate retrospectively.
+After performing poorly on a task, people adjust their confidence downward.
+Failure teaches appropriate humility.
+
+LLMs did the opposite.
+Cash described the finding: "The LLMs did not do that [adjust expectations]. They tended, if anything, to get more overconfident, even when they didn't do so well on the task."
+
+The most striking example involved Gemini playing Pictionary:
+
+| Metric | Value |
+|:-------|:------|
+| Predicted performance | 10.03 correct out of 20 |
+| Actual performance | 0.93 correct out of 20 |
+| Retrospective belief | 14.40 correct out of 20 |
+
+Gemini performed 11x worse than predicted, then reported believing it had performed 15x better than it actually did.
+Cash summarized: "Gemini was really bad at playing Pictionary. Worse yet, it didn't know that it was bad."
+
+For code generation, the implication is straightforward but uncomfortable: an agent that generates incorrect code doesn't lower its confidence on subsequent requests.
+Failure doesn't propagate into appropriate uncertainty.
+Each request receives the same confident delivery, regardless of the agent's track record on similar tasks.
+
+Danny Oppenheimer identified the practical risk: "When an AI says something that seems a bit fishy, users may not be as skeptical as they should be because the AI asserts the answer with confidence, even when that confidence is unwarranted."
+
+## The METR paradox explained
+
+Module 5 introduced the METR study's headline finding: experienced developers on familiar codebases took 19% longer with AI tools, while believing they were 20% faster.
+The confidence calibration problem explains how this perception gap persists.
+
+The mechanism operates through what researchers called "the productivity placebo."
+Code generation creates immediate, visible progress.
+A prompt produces dozens of lines instantly.
+The sensation of rapid progress triggers productivity feelings that persist even when subsequent review, debugging, and correction consume more time than manual implementation would have.
+
+The 39-percentage-point gap between perceived (20% faster) and actual (19% slower) represents miscalibration at scale.
+Developers weren't lying about their experience—they genuinely felt faster.
+The confident, rapid delivery of agent output created a subjective experience of efficiency that objective measurement contradicted.
+
+This explains the strange pattern in surveys: high adoption alongside declining trust.
+Using agents feels productive even when outcomes are neutral or negative.
+The confidence with which agents deliver output shapes perceived value more than actual utility.
+
+<Aside type="caution" title="Perception isn't measurement">
+Subjective productivity feelings are unreliable indicators of actual productivity.
+Time-tracking against deliverables provides more accurate assessment than the sensation of progress.
+</Aside>
+
+## The trust collapse in data
+
+Stack Overflow's 2025 Developer Survey captured the trajectory:
+
+| Metric | 2024 | 2025 | Change |
+|:-------|:-----|:-----|:-------|
+| Trust AI accuracy | 43% | 33% | -23% |
+| Distrust AI accuracy | 31% | 46% | +48% |
+| Highly trust | — | 3% | — |
+
+Adoption rose from 76% to 84%.
+Trust fell by nearly a quarter.
+Developers use tools they increasingly distrust.
+
+The survey revealed why: 66% cited "AI solutions that are almost right, but not quite" as their primary frustration.
+Almost-right output looks correct on inspection but fails in production.
+Confident delivery makes subtle wrongness harder to detect.
+
+Simon Willison, creator of Datasette and Django co-creator, captured this: "If you don't understand the code, your only recourse is to ask AI to fix it for you, which is like paying off credit card debt with another credit card."
+
+The confidence problem compounds through iteration.
+An incorrect fix delivered with confidence leads to another request for a fix.
+Each iteration arrives with equal certainty.
+The developer has no signal indicating whether the agent is increasingly out of its depth or converging on a solution.
+
+## Internal knowledge versus external expression
+
+Research from Orgad et al. titled "LLMs Know More Than They Show" revealed a troubling pattern: models may internally encode correct information while outputting incorrect answers.
+
+The internal representations of LLMs contain more information about truthfulness than their outputs express.
+A model might have internal markers suggesting uncertainty while generating confident incorrect text.
+The gap between internal state and external expression means apparent confidence carries no information about actual reliability.
+
+Anthropic's interpretability research found similar patterns.
+When a model recognizes a name but lacks other information about that person, a "known entity" feature might activate and suppress the default "don't know" feature—incorrectly.
+Once committed to answering, the model confabulates: generating plausible but untrue responses.
+
+Even with sophisticated probing techniques, Claude Opus 4.1 demonstrated introspective awareness about its own knowledge state only 20% of the time.
+The model cannot reliably access or report its own uncertainty.
+
+## Recognizing overconfidence in practice
+
+The research establishes that agent confidence is uninformative.
+Developers cannot rely on tone, certainty, or self-assessment to gauge output quality.
+Alternative signals are required.
+
+Task type predicts reliability better than agent confidence.
+The statistics from the previous page provide calibration baselines: documentation tasks succeed at 84%, bug fixes at 64%, refactoring at 50%.
+These rates, not agent demeanor, should set expectations.
+
+Verification gaps reveal hidden uncertainty.
+When an agent cannot test its solution, cannot run the code, or cannot access the context needed to validate correctness, reliability drops—regardless of confident delivery.
+The absence of verification capability is a warning sign the agent's confidence can't acknowledge.
+
+Domain unfamiliarity increases risk.
+Private codebase scores (14-17%) versus public benchmark scores (70-80%) demonstrate that agent confidence doesn't adjust for novelty.
+The agent approaches unfamiliar code with the same certainty it brings to training data variations.
+
+Complexity compounds uncertainty invisibly.
+The compound workflow mathematics from the previous page (95% per-step × 20 steps = 36% success) operates beneath the surface.
+Each step receives confident delivery.
+Nothing in the agent's output signals cumulative risk.
+
+Prior failures don't propagate.
+Unlike human collaborators who become appropriately cautious after errors, agents don't lower confidence following poor performance.
+A session where the agent has made multiple mistakes will produce subsequent output with identical certainty.
+
+## The beautiful-but-wrong phenomenon
+
+Willison identified a specific variant of the confidence problem: "beautiful but wrong" code.
+Agent-generated code often exhibits high surface quality—proper formatting, reasonable naming, coherent structure—while containing subtle logical or security errors.
+
+The beauty creates false confidence.
+Code that looks professional triggers acceptance heuristics.
+Developers skip verification steps they would apply to obviously messy code.
+Clean presentation masks underlying problems.
+
+Industry studies found that AI-co-authored pull requests contained approximately 1.7x more issues than human-only code, despite often appearing more consistently formatted.
+Presentation quality exceeded functional quality.
+
+Amazon CTO Werner Vogels described the verification burden: "You will write less code, because generation is so fast. You will review more code, because understanding it takes time. When you write code yourself, comprehension comes with the act of creation. When the machine writes it, you'll have to rebuild that comprehension during review. That's what's called verification debt."
+
+## What this means for judgment
+
+The confidence calibration problem means developers cannot outsource quality assessment to agents.
+The agent will not signal when it's wrong.
+It will not lower confidence when entering unfamiliar territory.
+It will not acknowledge cumulative uncertainty in multi-step work.
+
+None of this precludes useful collaboration.
+It requires accurate mental models about what information agent delivery actually provides.
+Confidence is not information.
+Prior reliability statistics, task type analysis, and systematic verification—those provide information.
+
+The next pages build on this foundation: when traditional approaches outperform agentic ones, how to audit workflows for appropriate integration points, and building sustainable judgment that accounts for the confidence-accuracy gap.

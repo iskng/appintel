@@ -1,0 +1,213 @@
+---
+title: "Context Accumulation and Degradation"
+module: 4
+page: 1
+section: "4.1"
+topic: "How context builds over long sessions and when performance starts to degrade"
+---
+
+## The accumulating weight of conversation
+
+Every interaction with an agent adds to the context window.
+The system prompt loads first.
+Tool definitions follow.
+The agent reads project files.
+Each question and answer accumulates.
+Tool results stack up.
+Code changes get logged.
+Error messages pile on.
+
+What starts as a focused conversation becomes an archaeological record of every decision, dead end, and debugging session.
+
+This accumulation follows a predictable pattern that experienced practitioners recognize: the agent starts sharp, delivers precise implementations, and catches edge cases.
+Then, gradually, responses become more generic.
+The agent forgets decisions made earlier in the session.
+It starts repeating itself or contradicting previous work.
+Eventually, it struggles with tasks it handled effortlessly an hour ago.
+
+Understanding why this happens and when to intervene separates effective agentic development from frustrating trial and error.
+
+## Where tokens go before you type a single word
+
+A common misconception treats the context window as an empty container waiting for productive work.
+Reality differs sharply.
+
+In a typical Claude Code session with a 200,000 token context window, here is approximately where tokens are allocated before you even send your first message:
+
+| Component | Tokens | Percentage |
+|:----------|-------:|----------:|
+| System prompt | 3,000 | 1.5% |
+| Tool definitions | 15,000 | 7.5% |
+| MCP server tools | 33,000 | 16.5% |
+| Project documentation (CLAUDE.md) | 5,000 | 2.5% |
+| Auto-compact buffer (reserved) | 45,000 | 22.5% |
+| **Available for work** | **99,000** | **49.5%** |
+
+Half the context window is consumed before any productive work begins.
+Add a few MCP servers for database access or API integration, and the available space shrinks further.
+Enable multiple tool integrations, and the working space can drop to 30-40% of the stated capacity.
+
+This means a "200,000 token context window" provides roughly 60,000-100,000 tokens for actual conversation and task execution.
+Planning around the advertised limit leads to hitting capacity walls mid-task.
+
+## The 99% input token phenomenon
+
+The imbalance between input and output tokens in agent sessions surprises many developers.
+Analysis of Claude 4 Sonnet usage patterns reveals that approximately 99% of tokens consumed during a session are input tokens the accumulated trajectory of conversation history, tool results, and file contents.
+Only about 1% are generated output tokens.
+
+This asymmetry has profound implications:
+
+**Context grows explosively, not linearly.**
+Each agent action that reads files, runs commands, or calls tools adds substantial input tokens.
+A single `grep` across a codebase might return thousands of lines.
+A build error dumps verbose stack traces.
+Test output includes passing and failing cases alike.
+The context expands in bursts that dwarf the tokens spent on the agent's responses.
+
+**Cost follows context, not output.**
+While output tokens typically cost more per token, the sheer volume of accumulated input tokens dominates real-world costs.
+Long-running sessions can consume significant API credits primarily through context accumulation rather than generated code.
+
+**Quality degrades with size.**
+More context does not equal better results.
+Research from Chroma's Context Rot study found that models become unreliable around 65% of their advertised capacity.
+The extra tokens do not help they actively hurt.
+
+## When performance starts to degrade
+
+The relationship between context utilization and performance is not linear.
+Models do not maintain consistent quality until hitting a hard limit, then suddenly fail.
+Instead, degradation emerges gradually, becomes noticeable at specific thresholds, and accelerates as limits approach.
+
+Research across multiple benchmarks reveals consistent patterns:
+
+**At 30-40% utilization:** Performance remains largely unchanged from short-context interactions.
+The agent handles complex reasoning, maintains awareness of earlier decisions, and produces consistent code.
+
+**At 50% utilization:** Measurable degradation begins.
+In the NoLiMa benchmark, 11 of 12 models dropped below 50% of their short-context performance when processing 32,000 tokens.
+Subtle symptoms emerge: occasional repetition of explanations, minor inconsistencies in code style, slightly less precise responses to nuanced questions.
+
+**At 65-75% utilization:** Degradation becomes noticeable during normal use.
+Chroma research found models becoming "unreliable" around this threshold.
+The agent starts forgetting specific decisions made early in the conversation, produces code that contradicts earlier implementations, and requires more explicit context in prompts that previously needed minimal guidance.
+
+**At 85-95% utilization:** Severe degradation.
+Auto-compaction triggers in most tools (Claude Code at approximately 95%, Codex at 85-90%).
+Before compaction, the agent may generate responses that ignore critical information, repeat completed tasks, or produce structurally sound but logically incorrect code.
+
+**Beyond 95%:** Tool-enforced intervention.
+Most agents automatically compact, summarize, or halt rather than attempting to work in an exhausted context window.
+
+The practical recommendation emerging from this research: treat 70% as your effective limit.
+Plan session boundaries, compaction points, and task transitions around staying within this threshold rather than pushing toward capacity.
+
+## The symptoms of context overload
+
+Context overload manifests through observable patterns that experienced practitioners learn to recognize.
+When you notice these symptoms, context management not more detailed prompts is the solution.
+
+### Generic responses replacing specific ones
+
+Early in a session, an agent generates code tailored precisely to your architecture.
+It uses your established patterns, references your existing utilities, and follows your project conventions.
+
+As context fills, responses become more textbook.
+The agent produces technically correct but generic implementations.
+It suggests standard library approaches instead of leveraging your custom solutions.
+Variable names shift from your project's conventions to common defaults.
+
+This happens because as context grows, the agent's attention spreads across more information.
+Your project-specific context becomes proportionally smaller relative to the accumulated history, making it harder for the model to weight appropriately.
+
+### Forgotten decisions
+
+The agent confidently reimplements functionality you discussed and rejected two hours ago.
+It suggests an approach you explicitly ruled out.
+It treats a settled architectural decision as still open for debate.
+
+Context accumulated after a decision pushes that decision further from the "hot" ends of the context window.
+Due to the U-shaped attention curve (covered in Module 3), information in the middle of context receives significantly less attention than information at the beginning or end.
+Early decisions get buried under subsequent discussion.
+
+### Repetitive explanations
+
+The agent explains the same concept multiple times across different responses.
+Each explanation is slightly different, as if encountering the topic fresh.
+Responses grow longer as the agent restates context that should be established.
+
+This repetition wastes tokens on content that provides no new value while pushing the context closer to overload.
+The repetition itself accelerates degradation.
+
+### Inconsistent code
+
+Generated code contradicts earlier implementations in the same session.
+Function signatures change between files.
+Naming conventions drift.
+Error handling approaches vary without clear rationale.
+
+The agent loses track of the consistency it maintained earlier, producing implementations that will require substantial cleanup to harmonize.
+
+### Tool misuse and confabulation
+
+The agent calls tools incorrectly, misremembers their capabilities, or invents parameters that do not exist.
+It references file paths that are close to correct but subtly wrong.
+It quotes code that does not match what exists in the repository.
+
+These errors reflect the model's inability to maintain accurate recall across an overloaded context.
+The pressure of processing too much information leads to confident but incorrect assertions.
+
+## Measuring context health
+
+Rather than waiting for symptoms to become obvious, proactive monitoring helps identify when intervention is needed.
+
+**Token utilization tracking:**
+Most tools provide visibility into context usage.
+In Claude Code, `/status` displays current token usage.
+Monitor this metric throughout sessions, particularly during intensive file reading or verbose tool output.
+
+**Response quality benchmarking:**
+Periodically re-ask a question the agent answered well early in the session.
+If the response quality has degraded noticeably, context overload is affecting performance.
+
+**Consistency checks:**
+After generating code, verify it aligns with earlier implementations.
+Growing inconsistency indicates attention is spreading too thin.
+
+**Semantic drift detection:**
+Compare recent responses against the original task description.
+If the agent's focus has wandered significantly from the stated objective, accumulated context is likely creating confusion.
+
+The quantitative framework introduced in Module 3 applies here: context pollution scores above 0.25 indicate noticeable drift, and scores above 0.45 suggest high risk of task confusion.
+When symptoms or measurements indicate degradation, strategic intervention covered in the following pages becomes necessary.
+
+## The economics of context
+
+Context is not free.
+Beyond the direct costs of API tokens, there are productivity costs to consider.
+
+**Time lost to degradation:**
+An agent working in an overloaded context produces lower-quality code that requires more review and correction.
+The time spent fixing context-induced errors often exceeds the time saved by continuing without a reset.
+
+**Compound errors:**
+Mistakes made in overloaded context compound.
+An incorrect implementation becomes part of the context, influencing subsequent generations.
+The agent builds on its own errors, creating cascading problems that require substantial effort to unravel.
+
+**Cognitive load:**
+Working with an inconsistent agent creates friction.
+Developers must verify more, guide more explicitly, and catch more errors.
+The cognitive benefit of agentic assistance diminishes when every response requires skeptical evaluation.
+
+**Financial costs:**
+Long sessions accumulate substantial token usage.
+A single session that should have been reset twice might cost three to five times more than properly managed shorter sessions while producing worse results.
+
+These economics argue for proactive context management rather than reactive intervention.
+The pages that follow explore the specific techniques strategic resets, summarization patterns, persistent context strategies, and checkpoint-based workflows that make this management practical.
+
+Context accumulation is inevitable.
+Degradation is predictable.
+But with the right techniques, both can be managed to maintain productive, high-quality agentic development sessions.

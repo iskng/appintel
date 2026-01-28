@@ -29,10 +29,10 @@ System locations:
 
 Claude Code operates in one of four permission modes that control agent autonomy:
 
-- **Default mode** — Prompts for permission on first use of each tool. After approving a specific operation, subsequent identical operations proceed without asking.
-- **AcceptEdits mode** — Auto-accepts file modifications. Still asks permission for potentially destructive operations like shell commands.
-- **Plan mode** — Restricts to read-only operations. The agent can analyze files and develop plans but cannot modify files or execute commands.
-- **BypassPermissions mode** — Auto-accepts all operations. Dangerous—can cause data loss and execute arbitrary commands. Reserve for isolated environments.
+- **Default mode**   Prompts for permission on first use of each tool. After approving a specific operation, subsequent identical operations proceed without asking.
+- **AcceptEdits mode**   Auto-accepts file modifications. Still asks permission for potentially destructive operations like shell commands.
+- **Plan mode**   Restricts to read-only operations. The agent can analyze files and develop plans but cannot modify files or execute commands.
+- **BypassPermissions mode**   Auto-accepts all operations. Dangerous can cause data loss and execute arbitrary commands. Reserve for isolated environments.
 
 Press **Shift+Tab** to cycle modes, or use the CLI flag:
 
@@ -74,7 +74,7 @@ Deny rules take precedence over allow rules when both match. This enables broad 
 
 ## Hooks for automation
 
-Hooks are user-defined shell commands that execute at lifecycle events. Unlike CLAUDE.md instructions, hooks provide deterministic control—they always execute regardless of whether the agent "decides" to run them.
+Hooks are user-defined shell commands that execute at lifecycle events. Unlike CLAUDE.md instructions, hooks provide deterministic control they always execute regardless of whether the agent "decides" to run them.
 
 | Event | When it fires | Can block |
 |-------|---------------|-----------|
@@ -169,7 +169,7 @@ Starting with version 2.0.10, PreToolUse hooks can also modify tool inputs. By o
 
 Two commands help verify current configuration:
 
-- `/permissions` — shows current settings
-- `/hooks` — provides an interactive interface for managing hook configuration
+- `/permissions`   shows current settings
+- `/hooks`   provides an interactive interface for managing hook configuration
 
 When behavior seems incorrect, these commands reveal the active configuration affecting the session.

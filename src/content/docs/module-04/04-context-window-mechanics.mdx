@@ -1,0 +1,161 @@
+---
+title: "Context Window Mechanics"
+module: 4
+page: 4
+section: "4.2"
+topic: "Effective vs theoretical limits, the 80% rule, quadratic attention costs, reasoning headroom"
+---
+
+## The gap between marketing and reality
+
+Context window specifications create an illusion of capacity.
+When Claude advertises 200,000 tokens or Codex claims 192,000, these numbers represent theoretical maximums, not practical operating ranges.
+
+The RULER benchmark from NVIDIA tested models against their claimed context limits.
+The results were consistent: models that advertise 32,000+ tokens often cannot maintain satisfactory performance at those lengths.
+Yi-34B, which supports 200,000 tokens theoretically, showed substantial degradation as input length increased toward that limit.
+
+The NoLiMa benchmark pinned down this gap more precisely.
+At 32,000 tokens, 11 of 12 tested models dropped below 50% of their short-context baseline performance.
+GPT-4o declined from 99.3% at short contexts to 69.7% at longer ones.
+These are not edge cases but representative results across model families.
+
+**Effective context** is the longest input where a model maintains at least 85% of its baseline performance.
+For most current models, effective context falls between 30% and 60% of the stated maximum:
+
+| Model | Stated Context | Effective Context | Percentage |
+|:------|:---------------|:------------------|:-----------|
+| Llama 3.1 70B | 128k tokens | ~64k tokens | 50% |
+| Granite-3.1-8B | 128k tokens | ~32k tokens | 25% |
+| GPT-4-0125-preview | 128k tokens | ~64k tokens | 50% |
+| Llama 4 Scout | 10M tokens | 128k-256k tokens | 1-2.5% |
+
+Stated capacity exceeds practical capacity by a factor of two to four, and sometimes far more.
+
+## Why the gap exists
+
+Three architectural factors create this gap.
+
+### Quadratic attention scaling
+
+Self-attention in transformer architectures has O(n²) time and memory complexity, where n is sequence length.
+Doubling the context quadruples the computational cost.
+For a 100,000 token context with typical model dimensions, the attention mechanism computes a 10 billion element matrix.
+At 16-bit precision, that requires approximately 20 gigabytes of memory for attention scores alone, before key-value caches.
+
+FlashAttention and similar optimizations reduce memory pressure from O(n²) to O(n) through tiling techniques.
+These optimizations let longer contexts fit in memory.
+But the total floating-point operations remain quadratic.
+The work still happens; it just fits better.
+
+The practical effect: processing a 100,000 token context costs roughly 156 times more than processing an 8,000 token context, not 12.5 times more.
+This computational reality shapes how models behave under load.
+
+### Training distribution mismatch
+
+Models learn position awareness from training data, and training data is not uniformly distributed across positions.
+Research on effective context length found that position indices at or below 1,024 account for more than 80% of all training positions.
+Position indices at or above 1,536 constitute less than 5%.
+
+Models have extensive experience with nearby positions and limited experience with distant ones.
+When asked to reason across 100,000 tokens, the model must generalize beyond its well-trained range.
+Generalization under distribution shift produces unreliable results.
+
+### Attention dilution
+
+As context grows, attention probability mass spreads thinner.
+In a 10 million token window, a single relevant sentence becomes statistically insignificant against millions of distractor tokens.
+Retrieval becomes, as Factory.ai research put it, "exponentially harder."
+
+The lost-in-the-middle phenomenon documented in Module 2 amplifies this effect.
+Attention concentrates at the beginning and end of context due to causal masking and rotary position encoding decay.
+Middle-positioned information receives systematically less attention regardless of its relevance.
+
+## The 80% guideline revisited
+
+Earlier modules introduced the 80% guideline: treat approximately 160,000 tokens as the ceiling for a 200,000 token window.
+The technical basis for this guideline becomes clearer now.
+
+Multiple research sources converge on similar recommendations:
+
+- Carnegie Mellon LTI research found 23% performance degradation when exceeding 85% capacity
+- Anthropic's engineering team triggers auto-compaction at approximately 75% utilization, reserving 25% for reasoning operations
+- Production systems consistently recommend staying within 70-80% of the practical (not theoretical) limit
+
+The 80% guideline applies to the practical limit, not the stated maximum.
+For Claude Code with its 200,000 token theoretical window and approximately 160,000 token practical limit, the working target becomes 128,000 tokens.
+
+| Context Level | Percentage | Typical Behavior |
+|:--------------|:-----------|:-----------------|
+| Under 50% | Safe zone | Full capability, reliable reasoning |
+| 50-70% | Caution zone | Performance beginning to degrade |
+| 70-85% | Warning zone | Noticeable quality decline |
+| 85-95% | Critical zone | Significant degradation, compaction triggered |
+| Over 95% | Failure zone | Tool intervention required |
+
+These zones are not precise boundaries.
+Different tasks, models, and content types shift the transitions.
+The pattern holds: performance degrades progressively, then drops sharply near the limit.
+
+## Reasoning headroom
+
+Unused context space is not wasted.
+It provides working memory for reasoning operations.
+
+For reasoning models, "thinking tokens" are generated beyond the visible input and output.
+These tokens break down problems, consider alternatives, and work through multi-step logic.
+Depending on complexity, a model may generate hundreds to tens of thousands of reasoning tokens that consume context capacity without appearing in responses.
+
+Claude's extended thinking feature demonstrates this directly.
+Thinking blocks count toward the context window limit.
+The system automatically strips previous thinking blocks from subsequent turns to preserve capacity for ongoing reasoning.
+
+Research on context utilization supports this interpretation.
+When Amazon Science tested models with minimal distractors (just whitespace), performance still degraded substantially.
+The context length itself impairs reasoning, independent of retrieval challenges.
+Adding 30,000 whitespace tokens caused at least 7% performance drops, reaching 48% for some models on arithmetic tasks.
+
+Context headroom enables the internal computation that produces quality output.
+Filling context to capacity leaves no room for the model to think.
+
+## Practical capacity planning
+
+Given these mechanics, how should context be planned?
+
+**Start with actual available capacity.**
+Module 4, Page 1 detailed how context is allocated before the first message.
+System prompts, tool definitions, MCP servers, project documentation, and auto-compact buffers consume roughly half of the theoretical window.
+Planning begins from this reduced baseline, not from stated maximums.
+
+**Apply the 80% guideline to available capacity.**
+If 100,000 tokens remain after baseline allocation, the working target is 80,000 tokens for the session.
+This leaves 20,000 tokens of headroom for reasoning operations.
+
+**Monitor utilization during sessions.**
+Claude Sonnet 4.5 and Haiku 4.5 feature native context awareness, providing explicit feedback on remaining capacity:
+
+```text
+<system_warning>Token usage: 35000/200000; 165000 remaining</system_warning>
+```
+
+This visibility enables informed decisions about when to compact, reset, or conclude a session.
+
+**Budget for peaks, not averages.**
+Some operations spike context usage unpredictably.
+Reading large files, fetching web pages, or executing tools that return verbose output can consume thousands of tokens in a single action.
+Planning for average usage ignores these spikes; planning for peaks accommodates them.
+
+## The cost of ignoring mechanics
+
+Developers who treat context as unlimited storage eventually hit its constraints.
+The failures manifest as symptoms described in earlier pages: generic responses, forgotten decisions, inconsistent code, tool misuse.
+
+These failures compound.
+A single poor response in the middle of a session consumes context with incorrect reasoning, further reducing capacity for recovery.
+Correcting mistakes requires additional turns, which consume more context.
+The session enters a degradation spiral that no amount of prompting can reverse.
+
+Understanding context mechanics prevents these spirals.
+Respecting the 80% guideline, monitoring utilization, and maintaining reasoning headroom turns context from an invisible constraint into a managed resource.
+
+The next page examines prioritization strategies for placing information where attention mechanisms will find it, working with the lost-in-the-middle effect rather than against it.

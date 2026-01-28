@@ -7,14 +7,14 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Each file read, each search result returned, each directory listed—all consume tokens from a finite budget called the **context window**. Understanding how context windows work in practice is essential for effective ASD.
+Each file read, each search result returned, each directory listed all consume tokens from a finite budget called the **context window**. Understanding how context windows work in practice is essential for effective ASD.
 
 ## The 200k token reality
 
 | Tool | Context Window | Notes |
 |------|---------------|-------|
 | Claude Code | ~200,000 tokens | Enterprise: 500k; Beta: 1M |
-| Codex | ~192,000 tokens | — |
+| Codex | ~192,000 tokens |   |
 
 200,000 tokens represents approximately 150,000 words or 400-500 pages of prose. The scale invites a reasonable assumption: larger context windows should enable better understanding of complex codebases.
 
@@ -26,9 +26,9 @@ This assumption is incorrect. Context windows don't function like computer memor
 
 Research from Stanford and Meta ("Lost in the Middle: How Language Models Use Long Contexts," 2024) revealed a distinctive U-shaped performance curve:
 
-- **Primacy bias** — Models perform best when relevant information appears at the beginning of context.
-- **Recency bias** — Models also perform well with information at the end of context.
-- **Middle degradation** — Performance degrades 15-20% when critical information is buried in the middle.
+- **Primacy bias**   Models perform best when relevant information appears at the beginning of context.
+- **Recency bias**   Models also perform well with information at the end of context.
+- **Middle degradation**   Performance degrades 15-20% when critical information is buried in the middle.
 
 In tests, GPT-3.5-Turbo's accuracy with information placed mid-context dropped below its closed-book performance. The model performed worse *with* the documents than *without* them.
 
@@ -36,12 +36,12 @@ This phenomenon stems from transformer attention mechanisms. Rotary Position Emb
 
 ## Why bigger windows ≠ better performance
 
-- **Signal dilution** — More files means more noise. The critical function signature becomes one needle among thousands of lines.
-- **Quadratic attention costs** — Self-attention computation grows with the square of token count, creating practical ceilings.
-- **Working memory bottlenecks** — The model can hold tokens but cannot effectively reason across them beyond a certain point.
+- **Signal dilution**   More files means more noise. The critical function signature becomes one needle among thousands of lines.
+- **Quadratic attention costs**   Self-attention computation grows with the square of token count, creating practical ceilings.
+- **Working memory bottlenecks**   The model can hold tokens but cannot effectively reason across them beyond a certain point.
 
 <Aside type="tip">
-Stay within 80% of the practical limit. For a 200k window, treat ~160k as the ceiling—optimal performance often occurs well below that.
+Stay within 80% of the practical limit. For a 200k window, treat ~160k as the ceiling optimal performance often occurs well below that.
 </Aside>
 
 ## When context windows fill
@@ -84,4 +84,4 @@ Enterprise codebases routinely exceed one million tokens. A monorepo with thousa
 The solution isn't waiting for larger windows. The solution is treating context as a scarce resource requiring deliberate engineering: selecting the minimal set of high-signal tokens that maximize the likelihood of the desired outcome.
 </Aside>
 
-This discipline—**context engineering**—represents a fundamental skill in ASD. A well-managed 50,000 token context often outperforms a carelessly assembled 200,000 token context.
+This discipline **context engineering** represents a fundamental skill in ASD. A well-managed 50,000 token context often outperforms a carelessly assembled 200,000 token context.

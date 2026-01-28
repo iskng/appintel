@@ -35,10 +35,10 @@ The 2025 Stack Overflow Developer Survey found that 66% of developers cite code 
 
 ## Ambiguity agents cannot resolve
 
-- **Informal language** — "Fire up the server" might mean `npm start`, `docker-compose up`, or `python manage.py runserver`. The README doesn't say.
-- **Implicit prerequisites** — READMEs assume readers know Node.js projects need Node.js, or that migrations must run before the app starts.
-- **Selective emphasis** — 500 words on philosophy, 50 on build commands. This inverts agent priorities.
-- **Version assumptions** — "Install React" doesn't specify 17 or 18, but the distinction affects behavior.
+- **Informal language**   "Fire up the server" might mean `npm start`, `docker-compose up`, or `python manage.py runserver`. The README doesn't say.
+- **Implicit prerequisites**   READMEs assume readers know Node.js projects need Node.js, or that migrations must run before the app starts.
+- **Selective emphasis**   500 words on philosophy, 50 on build commands. This inverts agent priorities.
+- **Version assumptions**   "Install React" doesn't specify 17 or 18, but the distinction affects behavior.
 
 ## The tribal knowledge problem
 
@@ -47,7 +47,7 @@ Every codebase contains knowledge that exists nowhere in documentation:
 - "We avoid that library because of a licensing issue discovered two years ago"
 - "Authentication changes require security team review before merging"
 - "This module uses an unusual pattern because of a vendor API limitation"
-- "Don't touch the legacy payment code—it works, nobody knows exactly how"
+- "Don't touch the legacy payment code it works, nobody knows exactly how"
 
 <Aside type="caution">
 When agents encounter code affected by tribal knowledge, they apply generic best practices. Sometimes generic advice matches team practice. Often it conflicts with decisions made for reasons never recorded.
@@ -66,7 +66,7 @@ Research found that agents spent approximately **40% of their time** attempting 
 
 Human developers onboard once and accumulate knowledge indefinitely. Corrections persist. Lessons learned in January still apply in December.
 
-Agents reset to baseline with every new session. The correction made yesterday has no effect today. Each session begins as if a new developer—one with zero institutional history—has joined the team.
+Agents reset to baseline with every new session. The correction made yesterday has no effect today. Each session begins as if a new developer one with zero institutional history has joined the team.
 
 As Pete Hodgson noted: "The state of the art with coding agents today is that every time you start a new chat session your agent is reset to the same knowledge as a brand new hire."
 
@@ -93,10 +93,10 @@ The limitations of READMEs have driven agent-specific documentation formats:
 
 These formats share common characteristics:
 
-- **Executable specificity** — Instead of "run the tests," specify `npm test --coverage` with exact flags.
-- **Hierarchical authority** — When rules conflict, the hierarchy determines which wins.
-- **Boundary definitions** — "Never modify files in `vendor/`" provides guardrails READMEs assume readers will infer.
-- **Session persistence** — CLAUDE.md loads at every session start, ensuring corrections persist.
+- **Executable specificity**   Instead of "run the tests," specify `npm test --coverage` with exact flags.
+- **Hierarchical authority**   When rules conflict, the hierarchy determines which wins.
+- **Boundary definitions**   "Never modify files in `vendor/`" provides guardrails READMEs assume readers will infer.
+- **Session persistence**   CLAUDE.md loads at every session start, ensuring corrections persist.
 
 ## The documentation revelation
 

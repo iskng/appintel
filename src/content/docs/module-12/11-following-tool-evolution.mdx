@@ -1,0 +1,231 @@
+---
+title: "Following tool evolution"
+module: 12
+page: 11
+section: "12.4"
+topic: "Tracking updates, community resources, benchmarks, and the vibe coding phenomenon"
+sidebar:
+  order: 11
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## Following tool evolution
+
+The tools change faster than any course can cover.
+Claude Code shipped 176 updates during 2025, roughly one every two days.
+Codex released major versions quarterly, with a Rust rewrite mid-year that changed performance characteristics entirely.
+
+Specific feature documentation becomes obsolete within months.
+Knowing how to stay current matters more than memorizing current capabilities.
+
+## Tracking changelogs and releases
+
+Each tool maintains official channels for updates.
+
+**Claude Code:**
+The GitHub repository at `github.com/anthropics/claude-code/blob/main/CHANGELOG.md` is the authoritative source.
+Run `/doctor` within Claude Code to check your version and update status.
+Third-party aggregators like ClaudeLog add commentary, but check the official repo when details matter.
+
+**Codex:**
+OpenAI's developer documentation at `developers.openai.com/codex/changelog/` tracks releases.
+Version 0.80.0 in January 2026 added project-level configuration.
+The April 2025 Rust rewrite changed installation and performance enough that older tutorials no longer apply.
+Major releases deserve careful reading; minor releases get a quick skim.
+
+**GitHub Copilot:**
+The GitHub Blog changelog covers both Agent Mode (synchronous, in-editor) and Coding Agent (asynchronous, cloud-based).
+November 2025 introduced BYOK (Bring Your Own Key) for enterprise routing through Azure OpenAI, Bedrock, or Vertex AI.
+
+**Practical monitoring:**
+Subscribe to official release channels rather than chasing every tweet about updates.
+Review changelogs monthly unless you're blocked on a missing feature.
+When a major version ships, carve out time to explore what changed.
+Running `--version` weekly catches auto-updates you might have missed.
+
+<Aside type="tip" title="Changelog discipline">
+Set a monthly calendar reminder.
+Most updates don't need immediate attention, but missing a major feature for months is productivity left on the table.
+</Aside>
+
+## Community resources
+
+The AI coding community clusters in specific places.
+
+**Discord servers:**
+Anthropic's Claude Developers Discord has over 53,000 members.
+Active channels cover usage patterns, troubleshooting, and feature requests.
+OpenAI maintains a similar official Discord.
+Tool-specific communities form around popular extensions; the `awesome-claude-code` repository on GitHub curates skills, hooks, and integrations.
+
+**Reddit and forums:**
+Hacker News surfaces security concerns, productivity research, and experience reports before they hit official channels.
+The community found the 30+ security flaws in AI IDE integrations that led to patches across multiple tools.
+Stack Overflow's 2025 survey (49,000 respondents) provides sentiment data: 84% use AI coding tools, 51% use them daily.
+
+**Why community matters:**
+Discussions reveal problems before documentation acknowledges them.
+When multiple developers report similar issues, patches follow.
+When feature requests gain traction, implementation follows.
+The gap between community complaints and official fixes indicates tool maturity.
+
+## Newsletters worth reading
+
+Three newsletters provide reliable AI coding coverage without drowning you.
+
+**Latent Space:**
+The leading AI engineering newsletter, also a top-10 US tech podcast.
+Technical depth that assumes you're a practitioner, not a curious manager.
+The annual AI Engineering Reading List compiles essential resources.
+
+**Simon Willison's blog:**
+One of the most respected independent voices in AI tool evaluation.
+Documents real experiments with actual cost breakdowns and time measurements.
+His distinction between "vibe coding" and professional AI-assisted development shaped how the industry talks about this stuff.
+Updates multiple times weekly.
+
+**The New Stack:**
+Daily newsletter on AI engineering trends.
+Broader than pure coding tools; covers infrastructure, deployment, and operations.
+Recent focus on the "Agentic CLI Era" and platform engineering.
+
+**Supplementary if you want more:**
+- The Batch (deeplearning.ai): weekly AI research summaries
+- AlphaSignal: compact technical roundups of papers and GitHub releases
+- There's An AI For That (TAAFT): practical AI tool curation with 1.7M+ subscribers
+
+<Aside type="note" title="Curation matters">
+Newsletter subscriptions accumulate faster than reading time.
+Three focused sources cover the AI coding space comprehensively.
+More subscriptions create noise without proportional signal.
+</Aside>
+
+## Benchmarks and leaderboards
+
+Benchmarks measure capability in standardized ways. They're imperfect, but they're what we have.
+
+**SWE-bench:**
+The standard benchmark for code-generation agents.
+Real GitHub issues across 40+ repositories in 9 languages.
+January 2026 SWE-bench Pro scores: Claude Opus 4.5 at 45.89%, GPT-5 High at 41.78%, Gemini 3 Pro at 43.30%.
+
+**SWE-bench Verified:**
+500 human-validated samples provide cleaner measurement.
+Top entries exceed 75%, substantially higher than the full benchmark.
+The gap between Verified and standard scores shows how much data quality affects apparent capability.
+
+**SWE-bench-Live:**
+Monthly updates with real, recent GitHub issues.
+1,319 tasks with 50 new additions monthly.
+A 300-instance lite version enables personal experimentation.
+The "live" approach prevents training data contamination.
+
+**Code Arena (LM Arena):**
+Launched November 2025, focused on real-world application building.
+Persistent coding sessions rather than isolated snippets.
+Human voting produces rankings less susceptible to benchmark gaming.
+
+**Where to check:**
+- LLM-Stats.com: comparative rankings across models
+- LM Arena leaderboard: human-preference rankings
+- Epoch AI database: aggregated benchmark data with methodology notes
+
+The gap between public benchmarks and private codebase performance persists.
+Models achieving 70%+ on cleaned benchmarks drop to 14-17% on realistic conditions.
+Watching leaderboards informs expectations but won't predict your specific outcomes.
+
+## The vibe coding phenomenon
+
+In February 2025, Andrej Karpathy posted: "There's a new kind of coding I call 'vibe coding', where you fully give in to the vibes, embrace exponentials, and forget that the code even exists."
+
+The post got 4.5 million views.
+Collins Dictionary named "vibe coding" Word of the Year 2025.
+By March, 25% of Y Combinator's Winter batch reported 95% AI-generated codebases.
+
+Karpathy's original context specified "throwaway weekend projects."
+That caveat got lost.
+
+**The hangover:**
+By late 2025, the backlash arrived.
+Coinbase CEO Brian Armstrong faced ridicule after claiming nearly half the exchange's code was AI-generated.
+Veracode research found 45% of AI-generated code contains security vulnerabilities.
+Malicious actors exploited hallucinated package names through "slopsquatting," registering non-existent packages that AI confidently recommends.
+
+Stack Overflow's 2025 survey captured the sentiment shift: 46% of developers actively distrust AI accuracy, up from 31% in 2024.
+Only 3% report high trust.
+The enthusiasm curve peaked and descended.
+
+**What replaced it:**
+By 2026, the conversation shifted from code generation to system orchestration.
+Simon Willison drew the line: professional AI-assisted development means reviewing, testing, and understanding the code. Vibe coding means wholesale acceptance without comprehension.
+
+The first academic workshop on vibe coding (VibeX 2026) convened at EASE 2026, moving the phenomenon from industry meme to research subject.
+
+<Aside type="caution" title="The vibe coding lesson">
+Karpathy was right: AI can generate functional code without developer comprehension.
+What 2025 taught us: functional code without comprehension creates debt that compounds faster than generation speed saves.
+</Aside>
+
+## Active experimentation
+
+Staying current requires doing, not just reading.
+
+**Weekly habit:**
+Pick one new capability from the changelog.
+Apply it to real work, not synthetic tests.
+Note whether it actually helped.
+
+**Personal benchmarking:**
+The SWE-bench-lite 300-instance subset enables personal capability testing.
+Run a handful of issues through your tool.
+Compare results to published scores.
+Gaps indicate configuration or usage problems.
+
+**Version comparisons:**
+When major updates ship, test before and after on similar tasks.
+Objective comparison reveals whether upgrades improve your workflows.
+Not every upgrade helps every user.
+
+**Verify newsletter claims:**
+When publications report new capabilities, test independently.
+Published demonstrations use optimal conditions.
+Real integration surfaces edge cases.
+
+## Making this sustainable
+
+**Set update frequency by tool importance:**
+Daily tools get weekly changelog checks.
+Secondary tools get monthly review.
+Experimental tools get attention when specific needs arise.
+
+**Prioritize by impact:**
+Major version numbers signal potential breaking changes.
+Security patches warrant immediate attention.
+New features can wait.
+
+**Protect experimentation time:**
+Block 30 minutes weekly for trying new capabilities.
+Without protected time, improvement gets crowded out by deadlines.
+Small consistent investment compounds.
+
+**Track what actually works:**
+Note which updates improved your workflow.
+Track which hyped features underperformed.
+Personal data calibrates newsletter enthusiasm.
+
+## What endures, what shifts
+
+The tools that define enterprise AI development in 2028 may not exist today.
+The commands, configurations, and capabilities in this course will change.
+
+Context engineering principles apply regardless of tool.
+Verification requirements increase as capability increases.
+The judgment to know when AI helps and when it hurts remains the core skill.
+
+Available capabilities will expand.
+Failure modes will shift as models improve.
+Best practices will adapt.
+
+The newsletters, benchmarks, and communities exist to surface signal from noise.
+Experimentation translates that signal into personal capability.

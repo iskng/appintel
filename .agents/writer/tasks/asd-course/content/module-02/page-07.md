@@ -21,7 +21,7 @@ Maintaining these files in sync became a burden, and inconsistencies led to diff
 AGENTS.md emerged as the solution: a vendor-neutral, cross-tool standard for providing project context to AI coding agents.
 The specification was formalized through collaboration between OpenAI, Google, Sourcegraph, and others in mid-2025.
 By December 2025, the Linux Foundation announced the Agentic AI Foundation (AAIF) to steward AGENTS.md alongside other interoperability standards.
-The founding members—including Anthropic, AWS, Google, Microsoft, and OpenAI—signaled broad industry consensus on the need for standardization.
+The founding members including Anthropic, AWS, Google, Microsoft, and OpenAI signaled broad industry consensus on the need for standardization.
 
 As of January 2026, over 60,000 open-source repositories include AGENTS.md files.
 More than 25 AI coding tools support the format natively, including Codex, Cursor, Cline, GitHub Copilot, Google Jules, and Gemini CLI.
@@ -29,7 +29,7 @@ More than 25 AI coding tools support the format natively, including Codex, Curso
 ## How AGENTS.md works
 
 AGENTS.md is a plain Markdown file placed at the repository root.
-There is no required schema, no JSON configuration, and no proprietary syntax—just natural language instructions in standard Markdown format.
+There is no required schema, no JSON configuration, and no proprietary syntax just natural language instructions in standard Markdown format.
 This simplicity is intentional: the file should be readable by humans and useful to agents without parsing complexity.
 
 ### File discovery and hierarchy
@@ -50,7 +50,7 @@ OpenAI's own Codex repository contains 88 AGENTS.md files, one at the root and o
 ### The override mechanism
 
 AGENTS.md includes a feature absent from CLAUDE.md: the `AGENTS.override.md` file.
-In any directory, if both files exist, the override file replaces—not supplements—the standard file for that location.
+In any directory, if both files exist, the override file replaces not supplements the standard file for that location.
 
 This mechanism handles temporary situations:
 - Release freezes requiring stricter change controls
@@ -114,10 +114,10 @@ The two formats serve similar purposes but reflect different design philosophies
 
 ### Philosophical differences
 
-AGENTS.md emphasizes operational guidance—how to build, test, and validate changes.
+AGENTS.md emphasizes operational guidance how to build, test, and validate changes.
 The specification describes it as an "execution playbook."
 
-CLAUDE.md emphasizes contextual behavior—how to reason about the codebase, what patterns to follow, what mistakes to avoid.
+CLAUDE.md emphasizes contextual behavior how to reason about the codebase, what patterns to follow, what mistakes to avoid.
 It functions more as a behavioral guide than a procedure manual.
 
 In practice, content overlaps significantly.
@@ -171,7 +171,7 @@ The `project_doc_fallback_filenames` setting enables gradual migration.
 Teams with existing CLAUDE.md files can add it to the fallback list, allowing Codex to use their current documentation during transition.
 
 The `project_doc_max_bytes` setting prevents instruction bloat.
-When combined content exceeds this limit, loading stops—encouraging concise documentation.
+When combined content exceeds this limit, loading stops encouraging concise documentation.
 
 When Codex behaves unexpectedly, check `~/.codex/log/codex-tui.log` to verify which instruction files were loaded.
 Common issues include unexpected override files, size limit truncation, or fallback filenames loading outdated content.

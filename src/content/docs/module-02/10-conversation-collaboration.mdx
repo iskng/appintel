@@ -7,16 +7,16 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-The interaction between developer and agent is not command-and-response—it resembles collaboration between colleagues where both parties contribute to outcomes. Understanding this collaborative dynamic transforms how developers approach agent work.
+The interaction between developer and agent is not command-and-response it resembles collaboration between colleagues where both parties contribute to outcomes. Understanding this collaborative dynamic transforms how developers approach agent work.
 
 ## Session lifecycle
 
 Agent sessions have distinct phases that require different management strategies:
 
-- **Initiation** — Establishes working context. Claude Code loads CLAUDE.md files automatically; Codex scans for AGENTS.md files.
-- **Active conversation** — Builds shared understanding through turns. Each exchange adds to context: files read, commands executed, decisions made.
-- **Degradation** — The "lost in the middle" effect reduces attention to mid-context information. Long sessions accumulate contradictory instructions.
-- **Termination** — Intentional resets preserve momentum by capturing decisions. Forced termination risks losing ephemeral context.
+- **Initiation**   Establishes working context. Claude Code loads CLAUDE.md files automatically; Codex scans for AGENTS.md files.
+- **Active conversation**   Builds shared understanding through turns. Each exchange adds to context: files read, commands executed, decisions made.
+- **Degradation**   The "lost in the middle" effect reduces attention to mid-context information. Long sessions accumulate contradictory instructions.
+- **Termination**   Intentional resets preserve momentum by capturing decisions. Forced termination risks losing ephemeral context.
 
 ## Session commands
 
@@ -44,7 +44,7 @@ claude --resume  # Interactive session picker
 | `/rewind` | Restores previous states (or press Escape twice) |
 
 <Aside type="tip">
-Manual compaction is preferable to waiting for automatic compaction—choosing when to compress provides control over what survives.
+Manual compaction is preferable to waiting for automatic compaction choosing when to compress provides control over what survives.
 </Aside>
 
 ## The feedback loop
@@ -68,7 +68,7 @@ Boris Cherny emphasizes: "Give Claude a way to verify its work. If Claude has th
 
 ## Context provision strategies
 
-**Upfront context** accelerates initial responses but risks overwhelming the agent. Works well for stable project knowledge—architecture patterns, coding conventions, key file locations.
+**Upfront context** accelerates initial responses but risks overwhelming the agent. Works well for stable project knowledge architecture patterns, coding conventions, key file locations.
 
 **Autonomous exploration** lets the agent navigate using search and read tools. Suits discovery tasks where relevant files are not known in advance. Adds latency but produces targeted context.
 

@@ -20,7 +20,7 @@ Starting a Codex session follows a similar pattern to Claude Code.
    codex
    ```
 
-This opens a full-screen terminal UI—a distinct visual style from Claude Code's inline interface.
+This opens a full-screen terminal UI a distinct visual style from Claude Code's inline interface.
 
 Alternatively, pass an initial prompt directly:
 
@@ -32,11 +32,11 @@ Codex reads your project structure, analyzes relevant files, and presents its un
 
 ## Understanding the three modes
 
-- **Suggest Mode** (`--suggest`) — Requires approval for every action. Shows proposed edits and commands, prompting `"Allow? [y/N/e/a]"` before proceeding. Best for learning or sensitive codebases.
+- **Suggest Mode** (`--suggest`)   Requires approval for every action. Shows proposed edits and commands, prompting `"Allow? [y/N/e/a]"` before proceeding. Best for learning or sensitive codebases.
 
-- **Auto-Edit Mode** (`--auto-edit`) — Allows automatic file modifications but still prompts before shell commands. Balances speed with safety for active development.
+- **Auto-Edit Mode** (`--auto-edit`)   Allows automatic file modifications but still prompts before shell commands. Balances speed with safety for active development.
 
-- **Full-Auto Mode** (`--full-auto`) — Handles everything autonomously: file edits, commands, and iteration. Reserve for well-defined tasks in isolated environments.
+- **Full-Auto Mode** (`--full-auto`)   Handles everything autonomously: file edits, commands, and iteration. Reserve for well-defined tasks in isolated environments.
 
 <Aside type="note">
 Switch modes mid-session using the `/approvals` slash command.
@@ -52,12 +52,12 @@ codex --suggest "add input validation to the login function"
 
 Codex reads the relevant files, proposes a diff showing exact changes, and waits for approval:
 
-- `y` — Apply the change
-- `e` — Open an editor to modify the proposal
-- `N` — Reject it
+- `y`   Apply the change
+- `e`   Open an editor to modify the proposal
+- `N`   Reject it
 
 <Aside type="tip">
 Create a Git commit before experimenting with auto modes. This provides an easy revert path if results are unexpected.
 </Aside>
 
-The interaction is more transactional than Claude Code's conversational flow. Codex presents discrete actions for approval rather than extended dialogue—a design reflecting its sandbox-first security philosophy.
+The interaction is more transactional than Claude Code's conversational flow. Codex presents discrete actions for approval rather than extended dialogue a design reflecting its sandbox-first security philosophy.

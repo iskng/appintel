@@ -1,0 +1,270 @@
+---
+title: "Measuring your own productivity"
+module: 12
+page: 10
+section: "12.3"
+topic: "Quantifying AI impact, avoiding self-deception, and honest assessment techniques"
+sidebar:
+  order: 10
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## Measuring your own productivity
+
+The habits from the previous page require honest feedback.
+Without measurement, improvement becomes guesswork.
+
+This page addresses a specific challenge: developer perception of AI productivity benefits diverges sharply from measured reality.
+Accurate self-assessment requires methods that bypass the subjective biases documented throughout this module.
+
+## The perception-reality gap
+
+The METR study established the baseline paradox: developers expected 24% speedup, experienced 19% slowdown, and reported believing they were 20% faster afterward.
+This 39-percentage-point gap between perception and reality isn't an outlier—it's a consistent pattern across productivity research.
+
+JetBrains' State of Developer Ecosystem 2025 found nearly 9 in 10 developers report saving at least one hour weekly with AI tools.
+19% report saving 8+ hours per week—up from 9% the previous year.
+These self-reported figures sound impressive.
+
+Controlled measurements tell different stories.
+GitHub and Accenture studies show 55% faster task completion in test environments, but those same organizations see single-digit percentage improvements in actual delivery metrics.
+The gap between perceived individual gains and measured organizational outcomes is consistent across studies.
+
+Why the disconnect?
+Code generation feels productive.
+A prompt produces dozens of lines instantly.
+The sensation of rapid progress triggers productivity feelings that persist through subsequent review, debugging, and correction—even when those phases consume more time than manual implementation would have.
+
+<Aside type="caution" title="Self-reports are unreliable">
+When developers report time savings, they typically estimate generation speed without accounting for verification, correction, and review overhead.
+Measured productivity requires tracking the full cycle.
+</Aside>
+
+## What not to measure
+
+Certain metrics correlate with AI usage but not with productivity.
+
+**Lines of code.**
+Major technology companies stopped using this metric decades ago because it doesn't account for problem-solving, architecture decisions, or code quality.
+In AI contexts, more lines often means more technical debt.
+When developers know they're measured on volume, they optimize for quantity over quality.
+
+Gitclear analysis found an 8x increase in duplicated code blocks and 2x increase in code churn in AI-heavy codebases from 2020 to 2024.
+Volume metrics captured this as productivity.
+Quality metrics captured it as debt.
+
+**Tasks completed.**
+Raw task counts miss the downstream effects.
+Faros AI research found high-AI adoption teams completed 21% more tasks while PR review time increased 91%.
+Bug counts increased 9% despite higher task throughput.
+The tasks got done.
+The code got worse.
+
+**AI suggestion acceptance rate.**
+METR found developers accepted less than 44% of AI-generated suggestions.
+That figure is neither good nor bad—it depends entirely on what was rejected and why.
+High acceptance rates might indicate productivity.
+They might also indicate insufficient verification.
+
+**Generation speed.**
+A developer can generate a pull request with AI in 7 minutes.
+Maintainer time to review, understand, test, and validate averages 85 minutes.
+Measuring generation speed misses the 12x downstream cost.
+
+## What to measure instead
+
+Effective metrics track outcomes, not activities.
+
+**Cycle time: idea to production.**
+Track elapsed time from task creation to code running in production.
+This metric captures the full lifecycle including review, testing, and deployment.
+If AI accelerates generation but creates bottlenecks downstream, cycle time reveals the problem.
+
+**Deployment frequency.**
+How often code ships to production.
+This DORA metric matters because it's hard to game—code either ships or doesn't.
+Organizations achieving high deployment frequency have resolved the review and testing bottlenecks that absorb generation speed gains.
+
+**Change failure rate.**
+What percentage of deployments require rollback or hotfix?
+This quality metric catches the beautiful-but-wrong problem.
+Code that looks good but breaks in production appears here.
+Track this specifically for AI-touched code versus manually written code.
+
+**Time to restore service.**
+When failures happen, how quickly does the team recover?
+This metric captures maintainability.
+Code that nobody understands—the vibe-coded messes—takes longer to debug.
+
+These four metrics form the DORA framework that predicts organizational software delivery performance.
+They measure what matters to the business rather than what feels productive to individual developers.
+
+## The DX Core 4 framework
+
+For comprehensive assessment, the DX Core 4 framework combines DORA metrics with developer experience measures.
+Testing across 300+ organizations showed 3-12% engineering efficiency increases when organizations tracked these dimensions.
+
+**Speed: diffs per engineer.**
+Primary metric: pull request volume.
+Secondary metrics: lead time, deployment frequency, perceived delivery rate.
+This dimension captures throughput without encouraging volume-over-quality trade-offs.
+
+**Effectiveness: Developer Experience Index (DXI).**
+A validated 14-question survey assessing job satisfaction, autonomy, and tool quality.
+More reliable than self-reported productivity claims because it measures experience rather than estimates.
+
+**Quality: change failure rate.**
+Primary metric tracks production failures.
+Secondary metrics include recovery time and perceived software quality.
+This dimension catches AI-generated code that passes review but fails in production.
+
+**Impact: business outcomes.**
+Code shipped to production, feature development time allocation, user satisfaction.
+These metrics connect development activity to organizational goals.
+
+The framework's value: organizations that tracked these four dimensions saw 14% increases in R&D time spent on feature development.
+Measurement improved focus.
+
+## Honest self-assessment techniques
+
+Beyond organizational metrics, personal measurement requires techniques that bypass the perception-reality gap.
+
+**Time tracking, not estimation.**
+Use a timer.
+Start when you begin a task.
+Stop when it's actually done—merged, deployed, verified working.
+Don't rely on memory or estimation.
+The METR study's subjects genuinely believed they were faster despite objective slowdown.
+
+**Track acceptance and correction separately.**
+When using AI-generated code, note:
+- How many suggestions you accept outright
+- How many you modify before accepting
+- How many you reject entirely
+- How much time modifications require
+
+METR found developers accepted less than 44% of suggestions.
+The time spent evaluating rejected suggestions and correcting accepted ones doesn't appear in generation speed—but it's real cost.
+
+**Compare similar tasks.**
+Developers are bad at estimating absolute time but reasonable at comparison.
+When you complete a task with AI assistance, note the total time.
+When you complete a similar task without AI, note that too.
+Pattern emerges across multiple samples.
+
+**Measure the full lifecycle.**
+Generation time is seductive because it's short.
+Review time, debugging time, and fix-for-fix time extend the real cost.
+Track from task start to task complete—not from prompt to code output.
+
+**Check your intuition against reality.**
+Before measuring, write down what you expect.
+After measuring, compare.
+The gap between expectation and measurement reveals calibration errors.
+Repeat until expectations match reality.
+
+<Aside type="tip" title="The weekly retrospective">
+Reserve 15 minutes weekly to review actual time spent versus perceived time spent.
+Patterns that surprise you indicate areas where intuition needs recalibration.
+</Aside>
+
+## The hidden productivity paradox
+
+A specific pattern emerges in productivity research: 66% of developers report spending more time fixing "almost-right" AI code than they save in generation.
+
+The mechanism operates through confidence.
+Code that's 90% correct requires substantial effort to complete.
+But because it looks nearly done, developers accept it rather than regenerating or writing manually.
+The correction phase stretches as edge cases, error handling, and integration issues emerge.
+
+GetDX research found PR review time increased 91% in high-AI adoption teams despite 21% more completed tasks.
+PR sizes increased 154%—larger PRs require deeper review.
+The productivity at generation created overhead at review.
+
+The paradox: individual developers feel faster.
+Organization throughput stays flat or declines.
+Unless measurement captures both levels, the paradox remains invisible.
+
+## Metrics specific to AI workflows
+
+Beyond traditional productivity metrics, AI workflows create new measurement needs.
+
+**Suggestion acceptance rate over time.**
+Track monthly.
+Declining acceptance may indicate the model struggles with your codebase.
+Rising acceptance may indicate improved prompting.
+Or it may indicate reduced scrutiny.
+Trend direction matters less than understanding what drives it.
+
+**Incident rate by code origin.**
+Tag production incidents by whether the code involved was AI-generated, AI-assisted, or manually written.
+If AI-touched code causes disproportionate incidents, that signal should influence workflow decisions.
+
+**Rework rate.**
+Track how often AI-generated code requires modification in subsequent commits.
+Code that ships then needs immediate fixes represents hidden generation cost.
+
+**Context effectiveness.**
+Note when AI assistance helps versus hinders.
+Patterns emerge: certain task types, codebase areas, or complexity levels may consistently benefit while others don't.
+This data informs where to apply AI and where to skip it.
+
+## What the enterprise data shows
+
+Organizations with mature measurement practices report specific figures.
+
+Accenture's 30,000-developer Copilot deployment measured 8.69% more pull requests per developer, 15% higher merge rates, and 84% more successful builds.
+Note the metric choices: outcomes, not estimates.
+
+The "Intuition to Evidence" study tracking 300 engineers for a year found 31.8% reduction in PR review cycle time and 28% increase in code shipment volume—but only for organizations that specifically targeted AI at the review bottleneck.
+The AI tool provided structured feedback, addressing the constraint that absorbed generation speed gains elsewhere.
+
+IBM internal testing found 59% time savings on documentation tasks and 56% on code explanation.
+These represent categories where AI consistently delivers value.
+Organizations that measured category-specific impact learned where to focus.
+
+Fidelity Investments doubled production speed for new applications while reducing incident identification time by 80%.
+Their $2.5 billion technology spend includes deliberate measurement of AI tool impact across their portfolio.
+
+## Building measurement habits
+
+Measurement requires consistency to provide value.
+
+**Weekly: time allocation review.**
+How did actual time divide between AI-assisted and manual work?
+Where did time go beyond initial expectations?
+What tasks took longer than anticipated?
+
+**Monthly: metric check.**
+Review DORA metrics: deployment frequency, lead time, change failure rate, time to restore.
+Track trend direction.
+Improvement should be visible if AI integration is working.
+
+**Quarterly: honest assessment.**
+Is AI actually helping?
+Not "does it feel helpful"—what do the numbers show?
+If metrics haven't improved, investigate why.
+Perception of productivity without metric improvement means something is absorbing the gains.
+
+**Annually: workflow audit.**
+How has the overall workflow changed?
+What bottlenecks have emerged or resolved?
+Where should AI integration expand or contract based on evidence rather than enthusiasm?
+
+## The measurement discipline
+
+Honest measurement protects against the confidence calibration problem applied to self-assessment.
+Developers who feel productive without measuring are vulnerable to the same perception-reality gap the METR study documented.
+
+The habits from the previous page—think before prompt, ask don't copy, quality control reflexes—become improvable when measured.
+Without measurement, they become rituals.
+With measurement, they become feedback loops.
+
+Track time.
+Track outcomes.
+Compare expectation to reality.
+Adjust based on evidence rather than sensation.
+
+The tools evolve rapidly.
+The only way to know whether they're helping your specific work is to measure your specific outcomes.

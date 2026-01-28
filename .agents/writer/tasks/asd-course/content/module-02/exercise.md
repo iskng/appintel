@@ -94,7 +94,7 @@ Does it know how to verify the change works?
 
 Record your observations.
 Note any hesitation, incorrect assumptions, or need for clarification.
-These gaps represent the inference boundary—what the agent cannot determine from code alone.
+These gaps represent the inference boundary what the agent cannot determine from code alone.
 
 ## Part 2: Create CLAUDE.md
 

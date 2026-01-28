@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Extended sessions eventually require transitions—either to fresh context or to parallel workstreams. This section addresses the practical patterns for recognizing when transitions are needed and executing them cleanly.
+Extended sessions eventually require transitions either to fresh context or to parallel workstreams. This section addresses the practical patterns for recognizing when transitions are needed and executing them cleanly.
 
 ## Recognizing context degradation
 
@@ -20,7 +20,7 @@ Observable symptoms of degradation:
 - Explicit instructions fail to stick
 </Aside>
 
-These symptoms reflect the "lost in the middle" phenomenon—as context accumulates, information positioned between the beginning and end receives less attention.
+These symptoms reflect the "lost in the middle" phenomenon as context accumulates, information positioned between the beginning and end receives less attention.
 
 ### Technical indicators
 
@@ -89,7 +89,7 @@ The request for failed approaches is often the most valuable component. New sess
 3. Write integration tests
 ```
 
-This structure transfers maximum context in minimum tokens—typically 500-800 words compared to 10,000+ tokens to replay the full conversation.
+This structure transfers maximum context in minimum tokens typically 500-800 words compared to 10,000+ tokens to replay the full conversation.
 
 ## Starting fresh versus continuing
 
@@ -139,7 +139,7 @@ Each worktree has independent file state. Changes in one worktree do not affect 
 
 1. Create worktrees for independent features
 2. Start sessions in separate terminal windows or tabs
-3. Work interleaved—when one session runs tests, switch to another
+3. Work interleaved when one session runs tests, switch to another
 4. Merge completed work back to the main branch
 5. Remove worktrees after merging
 
@@ -149,7 +149,7 @@ Practitioner experience suggests 3-5 parallel sessions typically outperforms hig
 
 ### Subagents for investigation
 
-When the main session needs information that requires extensive exploration, delegate to subagents rather than consuming main context. Subagents return condensed results—summaries and key findings—rather than full investigation histories.
+When the main session needs information that requires extensive exploration, delegate to subagents rather than consuming main context. Subagents return condensed results summaries and key findings rather than full investigation histories.
 
 ## The transition execution
 

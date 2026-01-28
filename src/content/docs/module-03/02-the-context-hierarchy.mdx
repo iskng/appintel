@@ -19,7 +19,7 @@ It includes documentation files, code organization, naming conventions, and arch
 This layer exists before any conversation begins and remains constant regardless of what tasks an agent performs.
 
 **Conversation context** persists within a single session.
-It accumulates as dialogue progresses—the questions asked, the code explored, the decisions made.
+It accumulates as dialogue progresses the questions asked, the code explored, the decisions made.
 When the session ends or resets, this context disappears.
 
 **Prompt context** exists only for the current turn.
@@ -58,15 +58,15 @@ The hierarchy reflects how agents process information and where failures most co
 
 Project context should contain information that remains stable across sessions:
 
-- **Architecture and technology stack** — How the system is organized, what frameworks it uses, how components communicate
-- **Development commands** — Build steps, test commands, linting configurations
-- **Code conventions** — Naming patterns, file organization, import ordering
-- **Constraints** — Files that should not be modified, security boundaries
-- **Workflow preferences** — Branching strategies, commit formats, PR conventions
+- **Architecture and technology stack**   How the system is organized, what frameworks it uses, how components communicate
+- **Development commands**   Build steps, test commands, linting configurations
+- **Code conventions**   Naming patterns, file organization, import ordering
+- **Constraints**   Files that should not be modified, security boundaries
+- **Workflow preferences**   Branching strategies, commit formats, PR conventions
 
 <Aside type="tip">
 Studies of CLAUDE.md files across thousands of repositories show effective files average 485-535 words.
-Brevity correlates with effectiveness—150 focused lines outperform 300 verbose lines.
+Brevity correlates with effectiveness 150 focused lines outperform 300 verbose lines.
 </Aside>
 
 Project context is the most cost-effective form of context engineering.
@@ -77,13 +77,13 @@ Information placed here loads automatically into every conversation, eliminating
 Conversation context accumulates during sessions.
 Different information types have different effective lifespans:
 
-**High persistence** — Explicit decisions, validated code changes, error solutions.
+**High persistence**   Explicit decisions, validated code changes, error solutions.
 These concrete outcomes anchor subsequent work.
 
-**Medium persistence** — Exploratory discussions, alternative approaches, troubleshooting sequences.
+**Medium persistence**   Exploratory discussions, alternative approaches, troubleshooting sequences.
 These may compress during context management.
 
-**Low persistence** — Repetitive explanations, verbose descriptions already acted upon.
+**Low persistence**   Repetitive explanations, verbose descriptions already acted upon.
 These compress heavily when context approaches limits.
 
 <Aside type="caution">
@@ -97,10 +97,10 @@ Understanding what persists helps structure conversations for maximum retained c
 
 Effective prompts provide what the agent needs for the immediate task but cannot obtain from project or conversation context:
 
-- **The specific request** — Clear, actionable language
-- **Task-specific data** — Input values, file paths, edge cases unique to this request
-- **Output requirements** — Format constraints, structure expectations
-- **Temporal constraints** — Urgency indicators, priority signals
+- **The specific request**   Clear, actionable language
+- **Task-specific data**   Input values, file paths, edge cases unique to this request
+- **Output requirements**   Format constraints, structure expectations
+- **Temporal constraints**   Urgency indicators, priority signals
 
 Information that persists across tasks belongs at higher layers.
 Project conventions restated in every prompt waste tokens and risk inconsistency.
@@ -113,11 +113,11 @@ The three layers form a cascade where each level builds on those below.
 ### Loading order
 
 <Steps>
-1. **Project context loads first** — CLAUDE.md files, code structure, naming patterns establish baseline knowledge.
+1. **Project context loads first**   CLAUDE.md files, code structure, naming patterns establish baseline knowledge.
 
-2. **Conversation context accumulates** — Each exchange adds to session history that the agent references.
+2. **Conversation context accumulates**   Each exchange adds to session history that the agent references.
 
-3. **Prompt context arrives last** — The immediate instruction combines with existing context to generate a response.
+3. **Prompt context arrives last**   The immediate instruction combines with existing context to generate a response.
 </Steps>
 
 Project context shapes interpretation of everything that follows.
@@ -139,7 +139,7 @@ Project context sets defaults; conversation context establishes adjustments; pro
 The three layers compete for space in the same context window.
 
 **Project context** consumes tokens on every request.
-Keep this layer focused—essential information only.
+Keep this layer focused essential information only.
 
 **Conversation context** grows during sessions.
 Long conversations may require compaction or reset to prevent crowding.

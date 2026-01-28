@@ -13,23 +13,23 @@ The Rust rewrite eliminated Node.js dependencies, enabling zero-dependency insta
 
 Codex operates across three surfaces:
 
-- **Terminal CLI** — Command-line interface for local development
-- **IDE Extension** — Integration with VS Code and other editors
-- **Cloud Agent** — Accessible through ChatGPT for browser-based workflows
+- **Terminal CLI**   Command-line interface for local development
+- **IDE Extension**   Integration with VS Code and other editors
+- **Cloud Agent**   Accessible through ChatGPT for browser-based workflows
 
 The same underlying agent handles all three surfaces, maintaining consistent behavior whether invoked from a command line or a browser.
 
 ## The sandbox-first model
 
 <Aside type="note">
-Codex treats sandboxing as foundational, not optional. Every command executes within OS-level containment—Seatbelt on macOS, Landlock on Linux—before any code runs.
+Codex treats sandboxing as foundational, not optional. Every command executes within OS-level containment Seatbelt on macOS, Landlock on Linux before any code runs.
 </Aside>
 
 Three sandbox modes control access:
 
 | Mode | Behavior |
 |------|----------|
-| `read-only` | No writes, no network access—the default |
+| `read-only` | No writes, no network access the default |
 | `workspace-write` | Writes allowed within the project directory only |
 | `danger-full-access` | Unrestricted access, intended for isolated containers |
 
@@ -47,7 +47,7 @@ Codex separates *what* the agent can do from *when* it needs permission. Approva
 | `never` | Runs all commands without pausing |
 
 <Aside type="tip">
-The `--full-auto` flag combines `workspace-write` sandboxing with `on-request` approval—a pragmatic middle ground for routine development tasks.
+The `--full-auto` flag combines `workspace-write` sandboxing with `on-request` approval a pragmatic middle ground for routine development tasks.
 </Aside>
 
 ## Project context and extensibility

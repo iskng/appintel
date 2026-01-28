@@ -8,11 +8,11 @@ topic: "config.toml; sandbox modes; approval policies; AGENTS.md discovery; ente
 
 ## Codex configuration fundamentals
 
-Where Claude Code uses JSON settings files, Codex configures through TOML—a format designed for human readability with explicit typing.
+Where Claude Code uses JSON settings files, Codex configures through TOML a format designed for human readability with explicit typing.
 The primary configuration file lives at `~/.codex/config.toml`, controlling model selection, security posture, and operational behavior across all projects.
 
 Codex's security model separates into two distinct layers: **sandbox modes** that define technical capabilities, and **approval policies** that control human oversight.
-Understanding this separation is essential—sandbox mode determines what Codex *can* do, while approval policy determines when it *must ask*.
+Understanding this separation is essential sandbox mode determines what Codex *can* do, while approval policy determines when it *must ask*.
 
 ### Configuration file structure
 
@@ -57,7 +57,7 @@ codex --sandbox read-only
 ```
 
 **Workspace-write mode** permits modifications within the active workspace.
-Codex can edit files, run commands, and create new files—but only within the current directory and standard temporary locations.
+Codex can edit files, run commands, and create new files but only within the current directory and standard temporary locations.
 This is the default for version-controlled projects.
 
 ```bash
@@ -66,8 +66,8 @@ codex --sandbox workspace-write
 
 Three critical restrictions apply even in workspace-write mode:
 
-1. `.git/` remains read-only—Codex cannot commit, modify history, or alter repository state without escalation
-2. `.codex/` remains read-only—configuration cannot be modified by the agent itself
+1. `.git/` remains read-only Codex cannot commit, modify history, or alter repository state without escalation
+2. `.codex/` remains read-only configuration cannot be modified by the agent itself
 3. Network access is disabled by default
 
 The `.git/` restriction is intentional security design.
@@ -82,7 +82,7 @@ codex --sandbox danger-full-access
 codex --yolo
 ```
 
-This mode should only run in already-isolated environments—dedicated VMs, containers, or CI runners with no sensitive data.
+This mode should only run in already-isolated environments dedicated VMs, containers, or CI runners with no sensitive data.
 The `--yolo` alias explicitly signals its risky nature.
 
 ### Approval policies
@@ -104,7 +104,7 @@ This is the balanced default for typical development.
 The agent runs completely unattended, though sandbox restrictions still apply unless using danger-full-access mode.
 Reserve this for fully automated pipelines in isolated environments.
 
-The `--full-auto` flag provides a convenient shortcut combining on-request approval with workspace-write sandbox—appropriate for most development workflows:
+The `--full-auto` flag provides a convenient shortcut combining on-request approval with workspace-write sandbox appropriate for most development workflows:
 
 ```bash
 codex --full-auto
@@ -128,7 +128,7 @@ At each level, Codex checks for AGENTS.md variants in order:
 2. `AGENTS.md`
 3. Fallback filenames like `TEAM_GUIDE.md` or `.agents.md`
 
-Files concatenate with blank lines separating them, with closer directories taking precedence—their instructions appear later in the combined context.
+Files concatenate with blank lines separating them, with closer directories taking precedence their instructions appear later in the combined context.
 
 This discovery pattern supports monorepo architectures naturally.
 A root-level AGENTS.md can specify organization-wide conventions, while subdirectory files provide module-specific guidance.
@@ -195,7 +195,7 @@ codex --profile secure
 ```
 
 Profiles are particularly useful for security-sensitive contexts.
-A secure profile for reviewing third-party code, a dev profile for daily work, and a ci profile for automated pipelines—each optimized for its purpose.
+A secure profile for reviewing third-party code, a dev profile for daily work, and a ci profile for automated pipelines each optimized for its purpose.
 
 ### Network access configuration
 
@@ -249,4 +249,4 @@ network_access = false
 Combined with an AGENTS.md specifying build commands, code conventions, and testing requirements, this configuration provides a secure development environment with appropriate automation.
 
 The fundamental difference from Claude Code's approach: Codex separates the *what* (AGENTS.md instructions) from the *how* (config.toml settings) more explicitly, with sandbox modes providing technical boundaries independent of approval policies.
-Both tools ultimately aim for the same goal—productive development within appropriate guardrails—but arrive through different configuration philosophies.
+Both tools ultimately aim for the same goal productive development within appropriate guardrails but arrive through different configuration philosophies.

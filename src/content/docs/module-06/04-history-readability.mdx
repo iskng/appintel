@@ -1,0 +1,208 @@
+---
+title: "History Readability and Squashing"
+module: 6
+page: 4
+section: "6.1"
+topic: "Managing high-volume commits and maintaining readable git history"
+sidebar:
+  order: 4
+---
+
+## The history noise problem
+
+Agentic development produces more commits.
+Each verification checkpoint, each correction, each agent iteration creates a commit.
+A git log that should tell a coherent story reads like a stream of consciousness instead.
+
+Consider a typical agent-assisted feature implementation.
+The agent writes initial code, commits.
+Tests fail, agent fixes, commits.
+Linter complains, agent adjusts, commits.
+Edge case discovered, agent handles it, commits.
+Style inconsistency noticed, agent corrects, commits.
+What should be one logical change becomes five or more commits before anyone notices.
+
+This noise degrades git history in several ways.
+`git log` becomes difficult to scan reviewers and future maintainers must wade through incremental fixes to understand what actually changed.
+`git bisect` loses precision because more commits mean more candidates to test, and many of those commits represent incomplete or broken states.
+Blame attribution fragments across multiple authors (human, agent, human again), obscuring accountability for what was really a single change.
+
+The solution is deliberate history management.
+Commits during development serve as checkpoints for rollback.
+Commits in the permanent history should represent meaningful, reviewable units of change.
+These are different purposes, and ASD makes that distinction unavoidable.
+
+## The squash-before-PR pattern
+
+The most effective pattern for ASD git hygiene: commit often during development, squash before requesting review.
+
+During implementation, let the agent commit freely.
+These checkpoint commits provide rollback points when the agent goes astray.
+They preserve the full history of attempts and corrections.
+They reduce risk during iterative development.
+
+Before creating a pull request, consolidate.
+Use interactive rebase to combine related commits into logical units.
+Transform the stream of corrections into a coherent narrative of intentional changes.
+
+```bash
+# View current commit history
+git log --oneline -15
+
+# Interactive rebase to squash last N commits
+git rebase -i HEAD~N
+```
+
+In the interactive rebase editor, the typical pattern:
+
+```text
+pick abc1234 Add user validation endpoint
+squash def5678 Fix type error in validation
+squash ghi9012 Handle empty string edge case
+squash jkl3456 Add missing test for null input
+squash mno7890 Fix linter warning
+```
+
+One commit that represents the complete, reviewed feature instead of five commits documenting the messy path to get there.
+
+> **Caution:** Only squash commits that have not been pushed to shared branches.
+Rewriting history on branches others have pulled causes synchronization problems.
+The golden rule: never rebase commits that exist on the remote unless you are the only contributor to that branch.
+
+## Squash merge at the platform level
+
+Most development platforms offer squash merge as an alternative to standard merge commits.
+GitHub, GitLab, and Azure DevOps all provide this option when closing pull requests.
+
+Squash merge combines all PR commits into a single commit on the target branch.
+The original commits remain visible in the pull request history, but the main branch sees only one consolidated change.
+
+This gives you both: full history preserved in the PR for detailed review and audit, clean history on main for readability, and a single commit to revert if the entire feature causes problems.
+
+### Platform configuration
+
+**GitHub:** Navigate to Settings → General → Pull Requests.
+Select "Allow squash merging" and optionally set it as the default.
+Configure commit message format: PR title only, PR title with commit details, or PR title and description.
+
+**GitLab:** Navigate to Settings → Merge requests.
+Choose from "Do not allow," "Allow," "Encourage" (selected by default), or "Require" for squashing behavior.
+
+**Azure DevOps:** In branch policies, configure the merge strategy.
+"Squash merge" is available alongside standard merge and rebase options.
+
+For teams adopting ASD, requiring squash merge provides consistent history management without relying on individual developer discipline.
+
+## When not to squash
+
+Squashing is not always appropriate.
+
+### Shared feature branches
+
+When multiple developers work on the same branch, squashing rewrites history others depend on.
+Each developer's local branch diverges from the rewritten remote, creating merge conflicts and confusion.
+
+Squash only on branches where you are the sole contributor, or coordinate explicitly with collaborators before rebasing.
+
+### Audit and compliance requirements
+
+Some organizations require complete audit trails for regulatory compliance.
+Financial services, healthcare, and government contractors often need to demonstrate exactly what changed, when, and by whom.
+
+Use squash merge at the PR level, which preserves full commit history within the PR while maintaining clean main branch history.
+Auditors can access the detailed history through the PR link embedded in the squash commit message.
+
+### Debugging complex issues
+
+When tracking down a subtle bug, `git bisect` benefits from granular commits.
+A single squashed commit with +2000/-500 changes provides no information about which specific change introduced the problem.
+
+Weigh debugging convenience against history clarity.
+For critical paths where bisection is likely, preserve granularity.
+For straightforward features, squash.
+
+### Attribution matters
+
+When commit authorship affects credit, recognition, or IP assignment, squashing obscures individual contributions.
+Open source projects with contributor agreements, academic research code, or legally sensitive contexts may require preserved attribution.
+
+## Fixup commits and autosquash
+
+Git provides tooling specifically for the "fix this later" workflow that ASD makes common.
+
+When you discover a problem with an earlier commit, create a fixup commit:
+
+```bash
+# Create a fixup commit targeting a specific SHA
+git commit --fixup abc1234
+
+# Create a squash commit (preserves message for editing)
+git commit --squash abc1234
+
+# Find commit by message content
+git commit --fixup :/validation-endpoint
+```
+
+The fixup commit stores metadata indicating which commit it should be combined with.
+When ready to clean up:
+
+```bash
+git rebase -i --autosquash main
+```
+
+Git automatically reorders the todo list, placing fixup commits immediately after their targets and marking them for squashing.
+No manual reordering required.
+
+Enable autosquash by default:
+
+```bash
+git config --global rebase.autosquash true
+```
+
+With this setting, interactive rebase always respects fixup and squash commit markers.
+
+## AI-powered commit reorganization
+
+Manual rebasing requires understanding what each commit does and how commits relate.
+As commit volume increases, this cognitive overhead becomes prohibitive.
+
+**GitKraken Commit Composer** (version 11.3, August 2025) analyzes staged changes or existing commits and suggests a reorganized commit structure.
+The tool groups related changes, generates descriptive messages, and produces a clean history without manual interactive rebase.
+
+**GitButler** takes a different approach.
+Rather than reorganizing after the fact, it tracks changes during development and automatically sorts them into virtual branches.
+Claude Code hooks integrate directly: changes from each agent session automatically route to appropriate branches, maintaining clean history from the start.
+
+**Jujutsu (jj)** is an alternative version control system compatible with Git.
+Its changeset-based model makes history manipulation simpler than Git's commit-based approach.
+`jj squash` moves changes to the parent commit; `jj squash -i` provides an interactive interface for line-level selection.
+Subsequent changes automatically rebase.
+
+These tools reduce the manual overhead of history management.
+Clean git history becomes practical even at ASD commit volumes.
+
+## Practical workflow
+
+For most ASD projects, this workflow balances checkpoint safety with history clarity:
+
+1. **During development:** Let agents commit at natural checkpoints.
+Configure Claude Code to commit after each completed subtask.
+Use descriptive but informal messages these are temporary.
+
+2. **Before review:** Run `git rebase -i --autosquash` to consolidate.
+Combine correction chains into single commits.
+Rewrite commit messages to reflect intent, not iteration.
+
+3. **At merge:** Use squash merge at the platform level.
+The PR preserves full history for audit.
+Main branch receives a single coherent commit.
+
+4. **For shared work:** Coordinate with collaborators.
+Agree on squash points.
+Never rebase commits others have pulled.
+
+The goal is comprehensible commits, not minimal commits.
+Each commit in the permanent history should represent a change that a reviewer can understand in isolation, that a maintainer can reason about months later, and that a bisect can meaningfully evaluate.
+
+History is documentation.
+Write it for its readers.

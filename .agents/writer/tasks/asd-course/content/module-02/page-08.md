@@ -8,7 +8,7 @@ topic: "Settings files hierarchy; permission modes; hooks for automation"
 
 ## Settings beyond CLAUDE.md
 
-CLAUDE.md provides project-level guidance—what to build, how to test, what conventions to follow.
+CLAUDE.md provides project-level guidance what to build, how to test, what conventions to follow.
 But Claude Code's behavior extends beyond project instructions into configuration that controls how the agent operates: what permissions it requests, what actions it can take automatically, and what automation hooks trigger during its lifecycle.
 
 These settings live in JSON configuration files separate from CLAUDE.md.
@@ -34,7 +34,7 @@ System-level managed settings live in protected locations that require administr
 - **Windows**: `C:\ProgramData\ClaudeCode\managed-settings.json`
 
 Settings at this level cannot be overridden.
-Security teams use managed settings to enforce boundaries that individual developers cannot circumvent—blocking access to credential files, restricting dangerous commands, or disabling MCP servers entirely.
+Security teams use managed settings to enforce boundaries that individual developers cannot circumvent blocking access to credential files, restricting dangerous commands, or disabling MCP servers entirely.
 
 Project settings in `.claude/settings.json` check into source control, ensuring the entire team shares the same configuration.
 This is where teams encode agreed-upon permission patterns: which test commands run without prompting, which directories remain off-limits, what automation hooks apply.
@@ -52,7 +52,7 @@ Claude Code operates in one of four permission modes that control agent autonomy
 The mode determines when the agent pauses for human approval versus proceeding autonomously.
 
 **Default mode** prompts for permission on first use of each tool.
-After approving a specific operation—like running `npm test`—subsequent identical operations proceed without asking.
+After approving a specific operation like running `npm test` subsequent identical operations proceed without asking.
 This mode balances safety with workflow fluidity, avoiding repeated prompts for common operations while requiring explicit approval for novel actions.
 
 **AcceptEdits mode** auto-accepts file modifications.
@@ -65,7 +65,7 @@ The agent can analyze files, search codebases, and develop plans, but cannot mod
 This mode is invaluable for architecture review, impact analysis, and developing implementation strategies before granting execution permission.
 
 **BypassPermissions mode** auto-accepts all operations.
-This mode is dangerous—it can cause data loss, execute arbitrary commands, and make irreversible changes.
+This mode is dangerous it can cause data loss, execute arbitrary commands, and make irreversible changes.
 Reserve it for hardened container environments or fully isolated development sandboxes.
 The `disableBypassPermissionsMode: "disable"` setting prevents even users with full access from entering this mode.
 
@@ -100,7 +100,7 @@ These patterns use glob-style matching for commands and file paths.
 ```
 
 Allow rules grant automatic permission for matching operations.
-The `Bash(npm run test:*)` pattern permits any test command without prompting—`npm run test:unit`, `npm run test:integration`, or any other test variant.
+The `Bash(npm run test:*)` pattern permits any test command without prompting `npm run test:unit`, `npm run test:integration`, or any other test variant.
 
 Deny rules block operations entirely.
 Unlike allow rules which skip prompts, deny rules prevent execution even if explicitly requested.
@@ -118,7 +118,7 @@ The pattern syntax follows tool names with optional argument matchers:
 ### Hooks for automation
 
 Hooks are user-defined shell commands that execute at lifecycle events.
-Unlike CLAUDE.md instructions that guide agent decision-making, hooks provide deterministic control—they always execute regardless of whether the agent "decides" to run them.
+Unlike CLAUDE.md instructions that guide agent decision-making, hooks provide deterministic control they always execute regardless of whether the agent "decides" to run them.
 
 Claude Code supports six hook events:
 
@@ -152,7 +152,7 @@ Hooks configure in settings files:
 ```
 
 This PostToolUse hook runs Prettier after any file edit or write, ensuring consistent formatting without relying on the agent to remember to format.
-The matcher syntax filters which tools trigger the hook—this one fires for Edit or Write operations but ignores Bash or Read.
+The matcher syntax filters which tools trigger the hook this one fires for Edit or Write operations but ignores Bash or Read.
 
 **PreToolUse hooks** can block operations by exiting with code 2.
 The stderr from a blocking hook feeds back to the agent, explaining why the operation was rejected:
@@ -172,7 +172,7 @@ exit 0
 ```
 
 Starting with version 2.0.10, PreToolUse hooks can also modify tool inputs.
-By outputting JSON with an `updatedInput` field, hooks can transform dangerous commands into safer equivalents—converting `rm -rf` to `rm -i`, or adding missing flags to commands.
+By outputting JSON with an `updatedInput` field, hooks can transform dangerous commands into safer equivalents converting `rm -rf` to `rm -i`, or adding missing flags to commands.
 
 **PostToolUse hooks** excel at deterministic post-processing.
 Common applications include:
@@ -228,4 +228,4 @@ The settings file blocks dangerous operations; the CLAUDE.md file explains prefe
 The `/permissions` command shows current settings, and `/hooks` provides an interactive interface for managing hook configuration.
 When behavior seems incorrect, these commands reveal the active configuration affecting the session.
 
-The next section examines Codex configuration, which follows similar principles with different mechanics—config.toml instead of settings.json, sandbox modes instead of permission modes, and AGENTS.md as the primary instruction mechanism.
+The next section examines Codex configuration, which follows similar principles with different mechanics config.toml instead of settings.json, sandbox modes instead of permission modes, and AGENTS.md as the primary instruction mechanism.

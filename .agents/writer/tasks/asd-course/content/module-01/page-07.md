@@ -20,7 +20,7 @@ claude login
 ```
 
 This opens a browser for authentication with claude.ai credentials.
-Subscription users receive bundled usage—the specific allocation depends on the plan tier.
+Subscription users receive bundled usage the specific allocation depends on the plan tier.
 Max plans (5x and 20x tiers) provide substantially higher usage limits than Pro.
 
 ### API key authentication
@@ -35,7 +35,7 @@ API keys are created at console.anthropic.com.
 Usage is billed directly against the API account with no monthly limits beyond available credits.
 
 > **Important:** Claude Code prioritizes API keys over subscriptions.
-> If `ANTHROPIC_API_KEY` is set in the environment, Claude Code uses it—even when logged in with a subscription—and bills accordingly.
+> If `ANTHROPIC_API_KEY` is set in the environment, Claude Code uses it even when logged in with a subscription and bills accordingly.
 > To use subscription access, ensure the environment variable is unset.
 
 ### Verifying authentication

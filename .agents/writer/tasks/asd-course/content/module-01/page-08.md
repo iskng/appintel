@@ -37,7 +37,7 @@ The cask installs a native binary without Node.js dependencies.
 npm install -g @openai/codex
 ```
 
-This method requires Node.js 22 or later—earlier versions fail during installation.
+This method requires Node.js 22 or later earlier versions fail during installation.
 
 **Native binary:**
 

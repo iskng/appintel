@@ -25,7 +25,7 @@ As of January 2026:
 
 ## How AGENTS.md works
 
-AGENTS.md is a plain Markdown file placed at the repository root. There is no required schema, no JSON configuration, and no proprietary syntax—just natural language instructions in standard Markdown format.
+AGENTS.md is a plain Markdown file placed at the repository root. There is no required schema, no JSON configuration, and no proprietary syntax just natural language instructions in standard Markdown format.
 
 ### File discovery and hierarchy
 
@@ -43,7 +43,7 @@ OpenAI's own Codex repository contains 88 AGENTS.md files, one at the root and o
 
 ### The override mechanism
 
-AGENTS.md includes a feature absent from CLAUDE.md: the `AGENTS.override.md` file. In any directory, if both files exist, the override file **replaces**—not supplements—the standard file.
+AGENTS.md includes a feature absent from CLAUDE.md: the `AGENTS.override.md` file. In any directory, if both files exist, the override file **replaces** not supplements the standard file.
 
 This handles temporary situations:
 - Release freezes requiring stricter change controls
@@ -52,10 +52,10 @@ This handles temporary situations:
 
 ## Recommended content
 
-- **Commands** — Build, test, and deployment with exact flags: `npm test -- --coverage --bail`
-- **Testing** — Frameworks, coverage requirements: "Use vitest; maintain 80% coverage"
-- **Architecture** — Project structure, key directories: "src/api/ handles all REST endpoints"
-- **Boundaries** — Always do, ask first, never do: "Never modify vendor/ or generated/"
+- **Commands**   Build, test, and deployment with exact flags: `npm test -- --coverage --bail`
+- **Testing**   Frameworks, coverage requirements: "Use vitest; maintain 80% coverage"
+- **Architecture**   Project structure, key directories: "src/api/ handles all REST endpoints"
+- **Boundaries**   Always do, ask first, never do: "Never modify vendor/ or generated/"
 
 ### The three-tier authority structure
 
@@ -93,7 +93,7 @@ This transforms ambiguous situations into explicit decisions.
 | Adoption | 60,000+ repositories | Claude Code users |
 
 <Aside type="note">
-AGENTS.md emphasizes operational guidance—how to build, test, and validate changes. CLAUDE.md emphasizes contextual behavior—how to reason about the codebase. In practice, content overlaps significantly.
+AGENTS.md emphasizes operational guidance how to build, test, and validate changes. CLAUDE.md emphasizes contextual behavior how to reason about the codebase. In practice, content overlaps significantly.
 </Aside>
 
 ## Current interoperability status

@@ -18,10 +18,10 @@ The same underlying agent handles all three, maintaining consistent behavior whe
 ### The sandbox-first model
 
 Codex treats sandboxing as foundational, not optional.
-Every command executes within OS-level containment—Seatbelt on macOS, Landlock on Linux—before any code runs.
+Every command executes within OS-level containment Seatbelt on macOS, Landlock on Linux before any code runs.
 Three sandbox modes control access:
 
-- **read-only**: No writes, no network access—the default
+- **read-only**: No writes, no network access the default
 - **workspace-write**: Writes allowed within the project directory only
 - **danger-full-access**: Unrestricted access, intended for isolated containers
 
@@ -39,7 +39,7 @@ Approval policies control when execution pauses for human review:
 | `on-request` | Pauses when special permissions are needed |
 | `never` | Runs all commands without pausing |
 
-The `--full-auto` flag combines `workspace-write` sandboxing with `on-request` approval—a pragmatic middle ground for routine development tasks.
+The `--full-auto` flag combines `workspace-write` sandboxing with `on-request` approval a pragmatic middle ground for routine development tasks.
 
 ### Project context and extensibility
 

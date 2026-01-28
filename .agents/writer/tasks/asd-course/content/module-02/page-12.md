@@ -8,7 +8,7 @@ topic: "Recognizing context degradation; handoff summaries; starting fresh vs co
 
 ## Session transition patterns
 
-Extended sessions eventually require transitions—either to fresh context or to parallel workstreams.
+Extended sessions eventually require transitions either to fresh context or to parallel workstreams.
 The previous sections established session management commands and multi-turn strategies.
 This section addresses the practical patterns for recognizing when transitions are needed and executing them cleanly.
 
@@ -23,7 +23,7 @@ The agent begins cycling through the same suggestions repeatedly, unable to inte
 Responses become generic where they were previously specific.
 Earlier decisions get contradicted or forgotten entirely.
 The agent makes up file names, APIs, or patterns that do not exist in the codebase.
-Explicit instructions fail to stick—corrections work momentarily, then old patterns return.
+Explicit instructions fail to stick corrections work momentarily, then old patterns return.
 
 These symptoms reflect the "lost in the middle" phenomenon discussed in earlier sections.
 As context accumulates, information positioned between the beginning and end receives less attention.
@@ -159,7 +159,7 @@ Failed attempts, error messages, and dead-end explorations consume capacity with
 After three failed approaches to the same problem, consider starting fresh with a different strategy rather than continuing in compromised context.
 
 The presence of correction patterns in recent history signals potential problems.
-If the conversation shows repeated "no, not that—do this instead" exchanges, accumulated confusion may be hampering progress.
+If the conversation shows repeated "no, not that do this instead" exchanges, accumulated confusion may be hampering progress.
 
 **Compact versus clear:**
 
@@ -209,7 +209,7 @@ The shared git history enables coordination while isolation prevents conflicts.
 
 1. Create worktrees for independent features
 2. Start sessions in separate terminal windows or tabs
-3. Work interleaved—when one session runs tests, switch to another
+3. Work interleaved when one session runs tests, switch to another
 4. Merge completed work back to the main branch
 5. Remove worktrees after merging
 
@@ -237,7 +237,7 @@ The parallelization strategy matches the nature of the work.
 **Subagents for investigation:**
 
 When the main session needs information that requires extensive exploration, delegate to subagents rather than consuming main context.
-Subagents return condensed results—summaries and key findings—rather than full investigation histories.
+Subagents return condensed results summaries and key findings rather than full investigation histories.
 
 This approach achieves parallelization without the overhead of worktree management.
 The main session continues with its focused context while subagents explore.
@@ -281,6 +281,6 @@ The agent mental model established across this module provides the foundation fo
 Understanding how agents perceive codebases, the practical reality of context windows, and the essential role of project documentation transforms the developer from user to collaborator.
 
 Configuration through CLAUDE.md and AGENTS.md files, combined with settings management and conversation strategies, creates the conditions for effective agent work.
-Session lifecycle awareness—from initiation through degradation to transition—enables sustained productivity across extended projects.
+Session lifecycle awareness from initiation through degradation to transition enables sustained productivity across extended projects.
 
 These fundamentals prepare for the next phase: context engineering, where the abstract understanding of agent perception becomes practical technique for structuring information that produces superior outcomes.

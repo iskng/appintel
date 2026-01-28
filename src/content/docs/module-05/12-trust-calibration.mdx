@@ -1,0 +1,181 @@
+---
+title: "Trust calibration over time"
+module: 5
+page: 12
+section: "5.4"
+topic: "Building calibrated judgment through deliberate practice"
+sidebar:
+  order: 12
+---
+
+## The adoption-trust paradox
+
+A striking pattern emerged in the 2025 Stack Overflow Developer Survey: 84% of developers use or plan to use AI coding tools, yet trust has collapsed.
+Only 33% trust the accuracy of AI outputs, down from 43% the year before.
+A mere 3% report high trust.
+Meanwhile, 46% actively distrust what these tools produce.
+
+Developers adopt because the tools provide value, but adoption does not imply confidence.
+The gap between usage and trust creates a hidden cost: developers who use tools they distrust waste time second-guessing correct output or, worse, accept incorrect output because skepticism fatigue sets in.
+
+Calibrated trust closes this gap.
+A developer with well-calibrated judgment accepts high-quality output quickly and catches low-quality output before it causes problems.
+Miscalibrated trust fails in both directions.
+Over-trust introduces bugs and security vulnerabilities.
+Under-trust negates the productivity gains that motivated adoption in the first place.
+
+## The perception gap
+
+The METR study from July 2025 quantified something practitioners had sensed: experienced developers using AI tools on familiar codebases took 19% longer to complete tasks than those working without AI assistance.
+
+The perception gap proved even more striking.
+Before starting, developers predicted AI would make them 24% faster.
+After finishing, they still believed it made them 20% faster.
+A 39-percentage-point gap between perceived and actual performance.
+That is how poorly calibrated developer trust can be.
+
+Several factors contributed.
+Experienced developers already knew the solution paths, so AI added friction rather than removing it.
+Time saved generating boilerplate disappeared into review, iteration, and discarding output that missed the mark.
+High familiarity with the codebase meant implicit knowledge the agent could not access, leading to repeated corrections.
+
+The lesson is not that AI tools lack value.
+The lesson is that context matters enormously.
+AI assistance provides the largest gains when developers lack familiarity with a codebase, language, or domain.
+For tasks where the developer could write the code faster than explain what to write, traditional approaches win.
+
+Calibrated trust means knowing which situation applies before choosing an approach.
+
+## Over-trust and automation bias
+
+Over-trust shows up as automation bias: accepting AI output without appropriate scrutiny because it came from a sophisticated system.
+A 2024 Stanford study found that developers using AI assistance introduced more security vulnerabilities, not fewer.
+SQL injection, weak input validation, and improper error handling appeared more frequently in AI-assisted code.
+The tool generated insecure patterns, and developers accepted them.
+
+Agent output arrives formatted correctly, syntactically valid, and often accompanied by confident explanations.
+These surface signals trigger acceptance heuristics that bypass deeper evaluation.
+When code looks professional and the agent expresses confidence, developers skip the verification steps they would apply to code from an unknown contributor.
+
+Over-trust carries compounding risk.
+Each accepted vulnerability becomes part of the codebase, where future AI sessions may learn to replicate it.
+The 45% security flaw rate in AI-generated code documented by Veracode represents not just agent limitations but developer over-reliance.
+
+Warning signs of over-trust:
+
+- Committing AI-generated code without running it
+- Accepting security-sensitive logic without manual review
+- Trusting agent assertions about edge case handling without verification
+- Skipping tests because "the AI probably got it right"
+
+## Under-trust and missed opportunity
+
+Under-trust shows up differently: rejecting or heavily modifying output that required no changes, or avoiding AI tools for tasks where they would genuinely accelerate work.
+The 46% of developers who actively distrust AI tools includes many who could benefit but whose skepticism prevents effective use.
+
+The cost is invisible.
+No metric tracks features that would have shipped faster with AI assistance but were written manually out of excessive caution.
+No dashboard shows the productivity left on the table.
+
+Under-trust often follows a bad experience.
+A developer who accepted flawed output, discovered the problem in production, and endured the consequences learns excessive skepticism.
+Trust drops faster from failures than it builds from successes.
+One memorable failure outweighs dozens of quiet successes in shaping future behavior.
+
+The challenge is distinguishing appropriate skepticism from over-correction.
+AI tools do produce flawed output; the 1.7x issue multiplier documented throughout this module is real.
+But they also produce correct output that arrives faster than manual implementation.
+The goal is not to trust or distrust wholesale but to calibrate trust to match output quality.
+
+## The expertise paradox
+
+Research on human-AI collaboration reveals a counterintuitive pattern: experts rely less on AI advice than novices, sometimes resulting in lower accuracy than less-experienced collaborators who follow AI guidance more readily.
+
+In dermatology, a 2024 study found that specialist reliance on AI decision support decreased with experience.
+Experts applied their own judgment even when AI recommendations were correct.
+The pattern likely extends to software development.
+Senior developers who could instantly assess AI output quality may dismiss useful suggestions because their expertise makes verification feel unnecessary.
+
+Novices face the opposite problem.
+Limited error-detection skills make it difficult to identify when AI output is wrong.
+Novices over-rely because they cannot tell good output from bad.
+
+Neither extreme calibrates well.
+Calibrated trust requires both domain expertise to evaluate correctness and understanding of AI limitations to know when extra scrutiny is warranted.
+A senior developer who understands where agents struggle applies appropriate skepticism to those areas while accepting output in areas where agents excel.
+A junior developer who learns the agent's error patterns can compensate for limited domain expertise with targeted verification.
+
+## Building calibrated judgment
+
+Calibration develops through deliberate practice, not passive exposure.
+
+Track outcomes explicitly.
+When accepting AI output, note what happens.
+Did it work as expected?
+Did issues emerge later?
+Over time, patterns become clear: which types of tasks produce reliable output, which produce frequent errors, which context signals predict quality.
+Practitioners who track outcomes develop accurate intuitions.
+Those who accept or reject without tracking learn nothing.
+
+Verify before trusting.
+The verification loop principle from earlier in this module applies to calibration.
+Giving agents ways to verify their work before completion improves output quality 2-3x, but it also improves the developer's calibration.
+Watching an agent catch its own errors through verification teaches where errors occur.
+Watching verification pass teaches where the agent can be trusted.
+
+Calibrate by domain, not globally.
+Trust should vary by task type.
+An agent that excels at generating test cases may struggle with security-sensitive authentication logic.
+An agent that produces reliable boilerplate may falter on complex algorithmic work.
+Global trust ("I trust this tool" or "I distrust this tool") prevents calibration.
+Domain-specific trust ("I trust this tool for test generation but verify authentication code manually") enables it.
+
+## Trust as dynamic judgment
+
+Trust calibration is not a destination but an ongoing process.
+Agent capabilities change with model updates.
+Codebase familiarity changes as the agent accumulates project context.
+Task complexity varies across the work.
+
+Effective practitioners treat trust as a continuous variable, not a binary switch.
+For a familiar task type with strong verification in place, high trust is appropriate.
+For an unfamiliar task type touching security-critical code, low trust and manual review are warranted.
+The judgment shifts with context.
+
+The 2025 Stack Overflow finding that 75% of developers would still ask humans for help "when I don't trust AI's answers" suggests appropriate calibration is emerging.
+Developers are learning when to trust and when to verify.
+
+The 66% who report spending more time fixing "almost-right" AI-generated code than they save suggest calibration remains incomplete.
+Accepting almost-right output costs more than the time saved generating it.
+Better calibration would reject that output earlier or provide feedback that prevents it.
+
+## Detection enables calibration
+
+The skills covered in this module serve calibration directly.
+
+A developer who can quickly identify specification misunderstanding errors knows to verify agent comprehension before implementation begins.
+A developer who recognizes the fix loop of death pattern knows to redirect early rather than iterate indefinitely.
+A developer who has seen package confabulation knows to verify dependencies before installation.
+
+Each detection skill becomes a calibration heuristic.
+The seven error types from earlier in this module map to trust calibration decisions.
+Conditional errors occur frequently, so trust output less when complex branching is involved.
+Package confabulation rates vary by model and context, so verify dependencies when using models with higher confabulation rates or when working outside common package ecosystems.
+
+Detection without calibration produces constant vigilance, which is exhausting and unsustainable.
+Calibration without detection produces false confidence, which introduces defects.
+The combination produces efficient, sustainable workflows where verification effort concentrates where it matters most.
+
+## The calibration investment
+
+Developing calibrated trust requires upfront investment.
+Early sessions demand more verification than later ones.
+Tracking outcomes takes time that could be spent writing code.
+Learning agent error patterns requires attention that could go elsewhere.
+
+The investment compounds.
+A developer with well-calibrated trust makes faster accept/reject decisions, writes more targeted feedback, and knows when to abandon a session and when to persist.
+These efficiencies accumulate across hundreds of sessions.
+
+The alternative is the adoption-trust paradox: using tools without trusting them, or trusting tools without understanding them.
+Neither works.

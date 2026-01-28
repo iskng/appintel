@@ -10,7 +10,7 @@ topic: "Codebase exploration tools and patterns"
 
 Understanding how agents perceive your project is fundamental to effective ASD.
 Agents cannot see your codebase the way developers do.
-They navigate through specific tools that read files, search patterns, and traverse directories—each with distinct strengths and constraints.
+They navigate through specific tools that read files, search patterns, and traverse directories each with distinct strengths and constraints.
 
 ### Claude Code's navigation toolkit
 
@@ -55,7 +55,7 @@ The output is typically formatted as a tree structure, and Claude Code's permiss
 For complex codebase questions, Claude Code deploys a specialized **Explore sub-agent**.
 This read-only agent uses Glob, Grep, Read, and limited Bash commands to investigate codebases without making changes.
 
-The Explore agent operates with fresh context—it does not inherit the main conversation's history.
+The Explore agent operates with fresh context it does not inherit the main conversation's history.
 After completing its investigation, it returns a summary to the main agent.
 This architecture prevents context pollution: the main agent receives distilled findings rather than raw search results that would consume valuable tokens.
 
@@ -74,7 +74,7 @@ Three sandbox modes control access:
 | danger-full-access | All files | All directories | Allowed |
 
 The default `workspace-write` mode permits reading any file but restricts writes to the current working directory and explicitly allowed paths.
-Notably, `.git/` and `.codex/` directories remain read-only even in workspace-write mode—explaining why git commit operations require explicit approval.
+Notably, `.git/` and `.codex/` directories remain read-only even in workspace-write mode explaining why git commit operations require explicit approval.
 
 These constraints are enforced at the operating system level.
 On macOS, Codex uses Seatbelt profiles via `sandbox-exec`.
@@ -90,7 +90,7 @@ The configuration respects `.gitignore` by default, automatically filtering buil
 Both tools employ similar high-level strategies for navigating unfamiliar code.
 
 **Just-in-time retrieval** loads files on demand rather than pre-indexing the entire codebase.
-Agents maintain lightweight references—file paths, search queries, directory names—and dynamically load content as tasks require.
+Agents maintain lightweight references file paths, search queries, directory names and dynamically load content as tasks require.
 This keeps context focused and current, though it trades speed for accuracy.
 
 **Iterative refinement** characterizes effective agent search behavior.
@@ -113,7 +113,7 @@ Explicit, descriptive naming reduces agent confusion.
 
 Project organization affects exploration efficiency.
 Agents navigating flat directories with hundreds of files spend more tokens than those working with logical hierarchies.
-Standard conventions—components in `src/components`, tests in `tests/`—help agents locate relevant code faster.
+Standard conventions components in `src/components`, tests in `tests/` help agents locate relevant code faster.
 
 Search-friendly code practices benefit agent navigation.
 Consistent function naming, clear error messages, and distinctive identifiers make grep-based exploration more effective.
@@ -121,4 +121,4 @@ The agent searching for "authentication failed" benefits from error messages tha
 
 These are not style preferences.
 They directly impact how effectively agents can understand and modify code.
-The next section examines context windows in practice—including why larger windows do not automatically translate to better agent understanding.
+The next section examines context windows in practice including why larger windows do not automatically translate to better agent understanding.
