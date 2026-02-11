@@ -1,0 +1,165 @@
+---
+title: "How Claude Code Is Different from Chat AI"
+description: "What makes Claude Code different from ChatGPT and Claude.ai, and why that difference matters for your work."
+module: 1
+page: 2
+section: "1.2"
+topic: "Deep comparison of Claude Code vs. chat-based AI tools"
+---
+
+## The copy-paste loop
+
+You've probably hit this wall before.
+
+You upload a spreadsheet to ChatGPT or Claude.ai.
+You ask a question about the data.
+The AI gives you an answer in the chat window: a table, a summary, some text.
+Now you need that answer somewhere useful. In a report, in a slide deck, in another spreadsheet.
+
+So you copy the text, switch to your document, paste it in, and realize the formatting is wrong.
+You go back to the chat, ask the AI to reformat it.
+Copy, paste, adjust.
+The AI forgot your original instruction about excluding certain rows.
+You explain again.
+Copy, paste, fix.
+
+This back-and-forth has a name.
+People call it the **copy-paste loop**, and it's the main frustration with chat-based AI tools for real work.
+
+The AI is smart enough to do the analysis.
+But it can't touch your files.
+So you become the middleman — copying answers out of a chat window and pasting them into the places where they actually belong.
+
+Claude Code doesn't have this problem.
+It reads your files directly, does the work, and saves the results right back to your computer.
+No copying.
+No pasting.
+No reformatting.
+
+## A task done two ways
+
+Here's a concrete example.
+
+Say you have a spreadsheet of customer feedback — 500 rows of survey responses.
+You need to categorize them by topic, count how many mention each issue, and write a summary for your team.
+
+**With chat AI:**
+
+1. Open ChatGPT or Claude.ai
+2. Try to upload the spreadsheet (hope it's not too large)
+3. Ask: "Categorize this feedback by topic"
+4. Get a text response in the chat window
+5. Copy the response
+6. Paste it into a Google Doc
+7. Realize the categories need adjusting — go back to the chat
+8. Ask for changes, get a new response
+9. Copy, paste, reformat
+10. Ask for a count of each category — get another text response
+11. Copy, paste
+12. Ask for a summary paragraph — get more text
+13. Copy, paste, edit for tone
+14. Combine everything in your document
+
+That's a lot of switching, copying, and pasting.
+And if the spreadsheet is large, the chat AI may only process part of your data.
+You might get answers based on a fraction of your actual responses and never know it.
+
+**With Claude Code:**
+
+1. Open Claude Code in the folder where your spreadsheet lives
+2. Type: "Read the customer feedback spreadsheet, categorize every response by topic, count the mentions, and save a summary report as a new file"
+3. Claude Code reads the file, processes all 500 rows, and saves a categorized report as a new file in your folder
+4. You open the report and review it
+5. You tell Claude Code: "Change the categories to match these five themes instead." It updates the file.
+
+Five steps instead of fourteen. And the result is a file on your computer, ready to share.
+
+## How Claude Code actually works
+
+With chat AI, you ask a question, the AI generates one response, and it stops.
+If you want more, you ask a follow-up.
+The AI responds again.
+You're driving every step, one message at a time.
+
+Claude Code works differently.
+When you give it a task, it enters a cycle:
+
+1. **Read** — It looks at the relevant files and figures out what it's working with
+2. **Act** — It takes a step toward completing your task (editing a file, creating something new, running a calculation)
+3. **Check** — It looks at what it just did and confirms it worked
+4. Then it loops back and does the next step, and the next, until the job is done.
+
+This is why Claude Code feels less like a chatbot and more like a colleague working on a project.
+You say "organize these files by date."
+Claude Code reads the files, checks their dates, creates folders, and moves everything into place.
+All from that one request.
+
+With chat AI, you'd need to manage each of those steps yourself.
+Claude Code handles the whole chain on its own.
+It pauses to ask your permission before doing something significant, like deleting or changing files.
+
+## What chat AI can't see
+
+There's a practical limitation worth understanding.
+
+Chat AI runs on a computer somewhere in the cloud, not on your machine.
+When you upload a file to ChatGPT, that file gets copied to a temporary workspace.
+The AI works with the copy.
+When the conversation ends, the copy disappears.
+The AI never touched the original file on your computer.
+Any results live only inside the chat window until you copy them out.
+
+Claude Code runs on your machine.
+It sees your actual folders and files.
+When it creates a report, that report is a real file sitting in your real folder.
+When it edits a spreadsheet, it's editing the actual file.
+
+This is also why Claude Code can handle bigger tasks.
+Chat AI is limited by how much data it can hold in a single conversation.
+Paste in a large spreadsheet and it may only "see" part of it.
+Claude Code can work with much larger files because it writes and runs small analysis scripts behind the scenes, processing data in chunks rather than trying to hold everything at once.
+
+## Forget "Code" — think "Local"
+
+You may have noticed: most of what we've described has nothing to do with writing code.
+Organizing files, analyzing spreadsheets, generating reports. These are tasks anyone does.
+
+The name "Claude Code" trips people up.
+It sounds like a tool for programmers, and that keeps non-developers from ever trying it.
+
+A better way to think about it: **Claude Local**.
+
+Claude.ai is Claude in the cloud.
+Claude Code is Claude on your computer.
+One lives in a browser tab and can only talk.
+The other lives on your machine and can act.
+
+The real distinction is this: cloud AI that gives advice versus local AI that does work.
+
+Once you see it that way, the question stops being "Am I technical enough for this?" and becomes "What do I want Claude to do on my computer today?"
+
+## When to use which
+
+Both tools have their place.
+Here's a quick way to decide.
+
+**Use Claude.ai or ChatGPT when:**
+- You want to brainstorm, draft, or think through a problem
+- You need a quick answer to a question
+- You're working with text you can paste directly
+- You don't need the result saved as a file
+- You're on a device where you can't install anything (like a work computer with restrictions)
+
+**Use Claude Code when:**
+- You're working with files on your computer (spreadsheets, documents, folders of files)
+- The task involves multiple steps that build on each other
+- You want the result saved as a file, not just displayed in a chat
+- The data is too large to paste into a chat window
+- The task is something you'd describe to a colleague: "Take this folder and..."
+
+They're not competitors.
+They're different tools for different kinds of work, the way a phone call and a meeting in person both have their place.
+
+Here's a good rule of thumb: if the task involves files on your computer and you want the result to be files on your computer, Claude Code is probably what you want.
+
+Next up: the terminal, which is where Claude Code lives.

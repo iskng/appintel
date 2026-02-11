@@ -1,0 +1,11 @@
+var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/search/route.js")
+R.c("server/chunks/[root-of-the-server]__46cd9709._.js")
+R.c("server/chunks/courses_claude-code-nontechnical_content_docs_module-01_5ac3ca01._.js")
+R.c("server/chunks/courses_claude-code-nontechnical_content_docs_module-02_7907fec1._.js")
+R.c("server/chunks/courses_claude-code-nontechnical_content_docs_94505b72._.js")
+R.c("server/chunks/courses_claude-code-nontechnical_21932cb4._.js")
+R.c("server/chunks/[externals]__1ca49b84._.js")
+R.c("server/chunks/b52da_a2a360e9._.js")
+R.c("server/chunks/54574_de-code-nontechnical__next-internal_server_app_api_search_route_actions_1674a79c.js")
+R.m("[project]/courses/claude-code-nontechnical/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/courses/claude-code-nontechnical/app/api/search/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
+module.exports=R.m("[project]/courses/claude-code-nontechnical/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/courses/claude-code-nontechnical/app/api/search/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports

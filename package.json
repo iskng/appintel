@@ -3,8 +3,9 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "bunx --bun astro dev",
-    "start": "bunx --bun astro dev",
+    "dev": "cd courses/claude-code-nontechnical && bun run dev",
+    "dev:asd": "bunx --bun astro dev",
+    "start": "cd courses/claude-code-nontechnical && bun run dev",
     "build": "bunx --bun astro build",
     "preview": "bunx --bun astro preview",
     "astro": "bunx --bun astro"

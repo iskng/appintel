@@ -1,0 +1,15 @@
+{
+  "title": "Welcome to Claude Code",
+  "pages": [
+    "index",
+    "01-what-claude-code-is",
+    "02-how-claude-code-is-different",
+    "03-the-terminal-is-not-scary",
+    "04-opening-and-navigating-the-terminal",
+    "05-installing-claude-code",
+    "06-your-first-conversation",
+    "07-the-feedback-loop",
+    "08-what-you-can-and-cant-do",
+    "09-exercise"
+  ]
+}

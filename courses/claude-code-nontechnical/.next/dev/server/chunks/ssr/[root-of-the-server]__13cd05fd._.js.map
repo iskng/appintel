@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 14, "column": 0}, "map": {"version":3,"sources":["file:///Users/user/Documents/writing/appintel/courses/claude-code-nontechnical/app/%28home%29/page.tsx"],"sourcesContent":["import Link from 'next/link';\n\nexport default function HomePage() {\n  return (\n    <main className=\"flex flex-1 flex-col items-center justify-center px-4 text-center\">\n      <h1 className=\"mb-4 text-4xl font-bold\">Claude Code for Non-Developers</h1>\n      <p className=\"mb-8 max-w-lg text-lg text-fd-muted-foreground\">\n        A practical guide to using Claude Code for real work — no programming\n        experience required.\n      </p>\n      <Link\n        href=\"/docs\"\n        className=\"rounded-lg bg-fd-primary px-6 py-3 text-fd-primary-foreground transition-colors hover:bg-fd-primary/90\"\n      >\n        Start the course\n      </Link>\n    </main>\n  );\n}\n"],"names":[],"mappings":";;;;;AAAA;;;AAEe,SAAS;IACtB,qBACE,2RAAC;QAAK,WAAU;;0BACd,2RAAC;gBAAG,WAAU;0BAA0B;;;;;;0BACxC,2RAAC;gBAAE,WAAU;0BAAiD;;;;;;0BAI9D,2RAAC,uOAAI;gBACH,MAAK;gBACL,WAAU;0BACX;;;;;;;;;;;;AAKP"}}]
+}

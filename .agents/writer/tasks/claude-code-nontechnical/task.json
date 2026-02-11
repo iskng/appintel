@@ -1,0 +1,13 @@
+{
+  "task": "claude-code-nontechnical",
+  "agent": "writer",
+  "stage": "plan",
+  "status": "pending",
+  "queue_rank": null,
+  "held": false,
+  "description": "A practical course teaching non-developers how to use Claude Code - 8 modules covering terminal basics, data analysis, automation, building simple tools, role-specific workflows, safety, and personal workflow development",
+  "added_at": "2026-02-07T00:00:00Z",
+  "updated_at": "2026-02-08T23:44:55Z",
+  "last_session": "1770594038-49508",
+  "last_error": null
+}

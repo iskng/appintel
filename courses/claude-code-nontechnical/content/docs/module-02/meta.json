@@ -1,0 +1,15 @@
+{
+  "title": "Thinking in Conversations",
+  "pages": [
+    "index",
+    "01-what-claude-code-can-see-and-do",
+    "02-giving-good-instructions",
+    "03-reviewing-what-claude-code-did",
+    "04-asking-for-changes",
+    "05-when-conversations-go-wrong",
+    "06-managing-conversations",
+    "07-keeping-context-with-claude-md",
+    "08-putting-it-all-together",
+    "09-exercise"
+  ]
+}

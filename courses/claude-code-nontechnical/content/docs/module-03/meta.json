@@ -1,0 +1,15 @@
+{
+  "title": "Working with Data",
+  "pages": [
+    "index",
+    "01-exploring-data-files",
+    "02-asking-questions",
+    "03-cleaning-messy-data",
+    "04-transforming-combining",
+    "05-charts-visualizations",
+    "06-building-reports",
+    "07-when-analysis-goes-wrong",
+    "08-data-toolkit",
+    "09-exercise"
+  ]
+}

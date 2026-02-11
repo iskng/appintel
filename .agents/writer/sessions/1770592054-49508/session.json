@@ -1,0 +1,13 @@
+{
+  "session_id": "1770592054-49508",
+  "task": "claude-code-nontechnical",
+  "agent": "writer",
+  "stage": "write",
+  "status": "finished",
+  "started_at": "2026-02-08T23:07:34Z",
+  "finished_at": "2026-02-08T23:13:32Z",
+  "next_stage": "edit",
+  "pid": 49508,
+  "host": "Bs-MacBook-Pro.local",
+  "repo_root": "/Users/user/Documents/writing/appintel"
+}

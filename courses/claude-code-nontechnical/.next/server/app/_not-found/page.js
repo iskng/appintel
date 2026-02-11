@@ -1,0 +1,13 @@
+var R=require("../../chunks/ssr/[turbopack]_runtime.js")("server/app/_not-found/page.js")
+R.c("server/chunks/ssr/[root-of-the-server]__5bab3849._.js")
+R.c("server/chunks/ssr/b52da_next_dist_be5e8278._.js")
+R.c("server/chunks/ssr/b52da_next_dist_esm_build_templates_app-page_d741963f.js")
+R.c("server/chunks/ssr/[root-of-the-server]__b6c305b0._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__ae45f4e2._.js")
+R.c("server/chunks/ssr/b52da_next_dist_dfa0d2ee._.js")
+R.c("server/chunks/ssr/courses_claude-code-nontechnical_a42b5409._.js")
+R.c("server/chunks/ssr/b52da_next_dist_client_components_f1229107._.js")
+R.c("server/chunks/ssr/b52da_next_dist_client_components_builtin_forbidden_6df1a877.js")
+R.c("server/chunks/ssr/cf6a5_ude-code-nontechnical__next-internal_server_app__not-found_page_actions_2602ca05.js")
+R.m(23937)
+module.exports=R.m(23937).exports

@@ -1,0 +1,15 @@
+{
+  "title": "Automating Repetitive Tasks",
+  "pages": [
+    "index",
+    "01-spotting-automation-opportunities",
+    "02-your-first-automation",
+    "03-bulk-file-operations",
+    "04-text-document-processing",
+    "05-mail-merge-templates",
+    "06-saving-slash-commands",
+    "07-when-automation-goes-wrong",
+    "08-automation-toolkit",
+    "09-exercise"
+  ]
+}

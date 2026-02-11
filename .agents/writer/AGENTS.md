@@ -1,11 +1,13 @@
-# Agent Instructions - Agentic Software Development Course
+# Agent Instructions - Writing Projects
 
 > Writing tools, structure, and learnings for this project.
 > **Keep brief. NO status updates.**
 
 ## Project Structure
 
-**IMPORTANT: Content lives in TWO locations:**
+**There are TWO separate courses with different site frameworks:**
+
+### ASD Course (Astro/Starlight)
 
 ```
 # LIVE SITE CONTENT (write new content here)
@@ -20,20 +22,46 @@ src/content/docs/
     └── ...
 
 # PLANNING & REFERENCE (do not write content here)
+.agents/writer/tasks/asd-course/
+```
+
+### Claude Code for Non-Developers (Fumadocs/Next.js)
+
+```
+# LIVE SITE CONTENT (write new content here)
+courses/claude-code-nontechnical/content/docs/
+├── index.mdx                          # Course intro page
+├── meta.json                          # Root sidebar ordering
+├── module-01/
+│   ├── index.mdx                      # Module overview
+│   ├── 01-topic-name.mdx             # Numbered pages (MDX format)
+│   └── meta.json                      # Module sidebar ordering
+└── module-02/
+    └── ...
+
+# PLANNING & REFERENCE (do not write content here)
+.agents/writer/tasks/claude-code-nontechnical/
+```
+
+**Key difference:** Fumadocs uses `meta.json` files for sidebar ordering (not frontmatter `sidebar.order`). Each folder needs a `meta.json` with a `pages` array listing items in display order.
+
+### Shared planning structure
+
+```
 .agents/writer/
 ├── AGENTS.md                          # This file
 ├── queue.jsonl                        # Task queue
-└── tasks/asd-course/
-    ├── content/                       # DEPRECATED - old drafts, use src/content/docs/ instead
-    ├── outline/
-    │   ├── overview.md                # Project overview, goals, audience
-    │   └── structure.md               # Full outline/table of contents
-    ├── style/
-    │   ├── voice.md                   # Voice, tone, person, formality
-    │   └── terminology.md             # Glossary, consistent terms
-    ├── research/
-    │   └── notes.md                   # Key facts and findings
-    └── editorial_plan.md              # Current task list
+└── tasks/
+    ├── asd-course/                    # ASD course planning
+    └── claude-code-nontechnical/      # Non-dev course planning
+        ├── outline/
+        │   ├── overview.md
+        │   └── structure.md
+        ├── style/
+        │   └── voice.md
+        ├── research/
+        │   └── notes.md
+        └── editorial_plan.md
 ```
 
 ## Quick Reference

@@ -1,0 +1,3 @@
+module.exports=[87366,a=>{"use strict";let b=new Map;async function c(a,{api:c="/api/search",locale:d,tag:e}){let f=new URL(c,window.location.origin);f.searchParams.set("query",a),d&&f.searchParams.set("locale",d),e&&f.searchParams.set("tag",Array.isArray(e)?e.join(","):e);let g=f.toString(),h=b.get(g);if(h)return h;let i=await fetch(f);if(!i.ok)throw Error(await i.text());let j=await i.json();return b.set(g,j),j}a.s(["fetchDocs",()=>c])}];
+
+//# sourceMappingURL=b52da_fumadocs-core_dist_fetch-jqX0pB_v_e66b2430.js.map

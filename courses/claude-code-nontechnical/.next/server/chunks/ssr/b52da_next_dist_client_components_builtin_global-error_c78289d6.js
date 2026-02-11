@@ -1,0 +1,3 @@
+module.exports=[92203,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(86879);a.n(d("[project]/courses/claude-code-nontechnical/node_modules/next/dist/client/components/builtin/global-error.js <module evaluation>"))},28289,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(86879);a.n(d("[project]/courses/claude-code-nontechnical/node_modules/next/dist/client/components/builtin/global-error.js"))},48918,a=>{"use strict";a.i(92203);var b=a.i(28289);a.n(b)}];
+
+//# sourceMappingURL=b52da_next_dist_client_components_builtin_global-error_c78289d6.js.map
